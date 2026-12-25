@@ -63,6 +63,7 @@ impl crate::descriptor::Described for AvailabilityStatus {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct CanvasMetadata {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -316,6 +317,7 @@ impl crate::component::MetadataType for CanvasMetadata {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-externalaimodel.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ExternalAIModel {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -586,6 +588,7 @@ impl crate::component::MetadataType for ExternalAIModel {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-externalauthidentityprovider.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ExternalAuthIdentityProvider {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -828,6 +831,7 @@ impl crate::component::MetadataType for ExternalAuthIdentityProvider {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ExternalAuthIdentityProviderParameter {
     #[serde(
         rename = "description",
@@ -1017,6 +1021,7 @@ impl crate::descriptor::Described for ExternalAuthIdentityProviderParameter {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-externalclientapplication.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ExternalClientApplication {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -1402,6 +1407,7 @@ impl crate::component::MetadataType for ExternalClientApplication {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-externaldataconnector.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ExternalDataConnector {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -1787,6 +1793,7 @@ impl crate::descriptor::Described for ExternalDataSrcDescType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ExternalDataSrcDescriptor {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -2084,6 +2091,7 @@ impl crate::component::MetadataType for ExternalDataSrcDescriptor {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ExternalDataTranField {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -2573,6 +2581,7 @@ impl crate::component::MetadataType for ExternalDataTranField {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-externaldatatranobject.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ExternalDataTranObject {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -2933,6 +2942,7 @@ impl crate::descriptor::Described for ExternalModelStatus {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-extlclntappconfigurablepolicies.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ExtlClntAppConfigurablePolicies {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -3484,6 +3494,7 @@ impl crate::descriptor::Described for ExtlClntAppManagedType {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-extlclntappmobileconfigurablepolicies.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ExtlClntAppMobileConfigurablePolicies {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -3721,6 +3732,7 @@ impl crate::descriptor::Described for ExtlClntAppNameIdFormatType {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-extlclntappoauthconfigurablepolicies.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ExtlClntAppOauthConfigurablePolicies {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -4613,6 +4625,7 @@ impl crate::component::MetadataType for ExtlClntAppOauthConfigurablePolicies {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ExtlClntAppOauthPoliciesAttribute {
     #[serde(rename = "formula", default)]
     pub formula: String,
@@ -4709,6 +4722,7 @@ impl crate::descriptor::Described for ExtlClntAppOauthPoliciesAttribute {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-extlclntapppushconfigurablepolicies.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ExtlClntAppPushConfigurablePolicies {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -4930,6 +4944,7 @@ impl crate::descriptor::Described for ExtlClntAppSamlBindingType {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-extlclntappsamlconfigurablepolicies.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ExtlClntAppSamlConfigurablePolicies {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -5512,6 +5527,7 @@ impl crate::component::MetadataType for ExtlClntAppSamlConfigurablePolicies {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ExtlClntAppSamlConfigurablePoliciesAttribute {
     #[serde(rename = "formula", default)]
     pub formula: String,

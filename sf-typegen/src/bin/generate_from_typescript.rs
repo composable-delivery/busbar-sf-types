@@ -27,6 +27,10 @@
 //!   --api-versions <file>    the API versions each type, field and enum value is declared in,
 //!                            which the descriptors state (default
 //!                            sf-typegen/schema/api-versions.json; used when the file exists)
+//!   --api-version-evidence <file>  what retrieves hold at a version although the history
+//!                            shows it absent there (default
+//!                            sf-typegen/schema/api-version-evidence.toml; used when the file
+//!                            exists)
 //!   --requirements <file>    the scratch org features each metadata type needs, which place a
 //!                            component in a category before any name pattern (default
 //!                            sf-typegen/schema/type-requirements.json; used when the file
@@ -56,7 +60,7 @@
 
 use anyhow::{bail, Context, Result};
 use serde::Deserialize;
-use sf_typegen::api_versions::ApiVersionHistory;
+use sf_typegen::api_versions::{ApiVersionEvidence, ApiVersionHistory};
 use sf_typegen::categorizer::Categorizer;
 use sf_typegen::declarations::{
     DeclarationSource, DeclarationSources, FieldTarget, FormatterError, Generation, OutputCrate,
@@ -84,6 +88,7 @@ struct Options {
     omissions: PathBuf,
     text_kinds: PathBuf,
     api_versions: PathBuf,
+    api_version_evidence: PathBuf,
     requirements: PathBuf,
     requirement_categories: PathBuf,
     baseline: PathBuf,
@@ -106,6 +111,7 @@ impl Options {
             omissions: PathBuf::from("sf-typegen/schema/omissions.toml"),
             text_kinds: PathBuf::from("sf-typegen/schema/text-kinds.toml"),
             api_versions: PathBuf::from("sf-typegen/schema/api-versions.json"),
+            api_version_evidence: PathBuf::from("sf-typegen/schema/api-version-evidence.toml"),
             requirements: PathBuf::from(REQUIREMENTS_FILE),
             requirement_categories: PathBuf::from(REQUIREMENT_CATEGORIES_FILE),
             baseline: PathBuf::from(BASELINE_FILE),
@@ -138,6 +144,7 @@ impl Options {
                 "--omissions" => options.omissions = value,
                 "--text-kinds" => options.text_kinds = value,
                 "--api-versions" => options.api_versions = value,
+                "--api-version-evidence" => options.api_version_evidence = value,
                 "--requirements" => options.requirements = value,
                 "--requirement-categories" => options.requirement_categories = value,
                 "--baseline" => options.baseline = value,
@@ -220,8 +227,18 @@ fn main() -> Result<()> {
     if options.api_versions.is_file() {
         let text = std::fs::read_to_string(&options.api_versions)
             .with_context(|| format!("reading {}", options.api_versions.display()))?;
-        let history = ApiVersionHistory::from_json(&text)
+        let mut history = ApiVersionHistory::from_json(&text)
             .with_context(|| format!("parsing {}", options.api_versions.display()))?;
+        if options.api_version_evidence.is_file() {
+            let path = &options.api_version_evidence;
+            let text = std::fs::read_to_string(path)
+                .with_context(|| format!("reading {}", path.display()))?;
+            let evidence = ApiVersionEvidence::from_toml(&text)
+                .with_context(|| format!("parsing {}", path.display()))?;
+            history = history
+                .with_evidence(&evidence)
+                .with_context(|| format!("applying {}", path.display()))?;
+        }
         sources = sources.with_api_versions(history);
     }
     sources = sources.with_requirement_files(

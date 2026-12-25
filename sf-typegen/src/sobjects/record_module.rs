@@ -38,6 +38,68 @@ pub(super) struct Peer {
     pub(super) variants: std::collections::BTreeMap<String, String>,
 }
 
+/// The most fields a record has while `Deserialize` is derived for it. serde's derived
+/// implementation nests one scope for each field, and `rustc` overflows its stack writing the
+/// debug information of a thousand, so a larger record gets an implementation of
+/// `struct_reader::ReadFields`.
+const DERIVED_FIELDS_LIMIT: usize = 256;
+
+/// One field of a struct whose `Deserialize` is written here.
+struct ReadField<'f> {
+    ident: &'f str,
+    wire: &'f str,
+    required: bool,
+}
+
+/// The `impl Deserialize` and `impl ReadFields` of the struct `name`, whose value before any
+/// entry is read is `unset`.
+fn write_deserialize(
+    out: &mut String,
+    reader: &str,
+    name: &str,
+    unset: &str,
+    fields: &[ReadField<'_>],
+) {
+    let _ = writeln!(
+        out,
+        "impl<'de> serde::Deserialize<'de> for {name} {{\n    fn deserialize<D: \
+         serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {{\n        \
+         {reader}::deserialize_fields(deserializer)\n    }}\n}}\n"
+    );
+    let _ = writeln!(
+        out,
+        "impl<'de> {reader}::ReadFields<'de> for {name} {{\n    const NAME: \
+         &'static str = \"{name}\";\n    const FIELDS: &'static [&'static str] = &["
+    );
+    for field in fields {
+        let _ = writeln!(out, "        \"{}\",", field.wire);
+    }
+    let required: Vec<String> = fields
+        .iter()
+        .enumerate()
+        .filter(|(_, field)| field.required)
+        .map(|(index, _)| index.to_string())
+        .collect();
+    let _ = writeln!(
+        out,
+        "    ];\n    const REQUIRED: &'static [usize] = &[{}];\n",
+        required.join(", ")
+    );
+    let _ = writeln!(out, "    fn unset() -> Self {{\n        {unset}\n    }}\n");
+    out.push_str(
+        "    fn read_field<A: serde::de::MapAccess<'de>>(\n        &mut self,\n        index: \
+         usize,\n        map: &mut A,\n    ) -> Result<(), A::Error> {\n        match index {\n",
+    );
+    for (index, field) in fields.iter().enumerate() {
+        let _ = writeln!(
+            out,
+            "            {index} => self.{} = map.next_value()?,",
+            field.ident
+        );
+    }
+    out.push_str("            _ => {}\n        }\n        Ok(())\n    }\n}\n\n");
+}
+
 /// The widest a generated doc comment line is, indentation included.
 const DOC_WIDTH: usize = 100;
 
@@ -437,6 +499,14 @@ impl<'a> ObjectPlan<'a> {
         match self.target {
             SObjectTarget::BusbarSfTypes => "super",
             SObjectTarget::DependentCrate => "::busbar_sf_types::sobjects",
+        }
+    }
+
+    /// The path of the `struct_reader` module, as the module names it.
+    fn struct_reader(&self) -> &'static str {
+        match self.target {
+            SObjectTarget::BusbarSfTypes => "crate::struct_reader",
+            SObjectTarget::DependentCrate => "::busbar_sf_types::struct_reader",
         }
     }
 
@@ -979,6 +1049,21 @@ impl<'a> ObjectPlan<'a> {
         })
     }
 
+    /// Whether the `Deserialize` of a struct of `fields` is written rather than derived. A
+    /// struct with a `multipicklist` field keeps the derive, which reads its adapter.
+    fn writes_deserialize(&self, fields: &[&FieldPlan<'_>]) -> bool {
+        fields.len() > DERIVED_FIELDS_LIMIT && !self.uses_serde_as(fields)
+    }
+
+    /// `derive`, a `#[derive(…)]` line, less `Deserialize` when that is `written`.
+    fn without_deserialize(&self, derive: String, written: bool) -> String {
+        if written {
+            derive.replace(&format!(", {}", self.path("Deserialize")), "")
+        } else {
+            derive
+        }
+    }
+
     /// What a field holds, for its doc comment: `a reference to `User``.
     fn holds(&self, field: &FieldPlan<'_>) -> String {
         let facts = field.field;
@@ -1159,6 +1244,7 @@ impl<'a> ObjectPlan<'a> {
         if self.uses_serde_as(&all) {
             out.push_str("#[serde_with::serde_as]\n");
         }
+        let written = self.writes_deserialize(&all) && !self.has_secret();
         if self.has_secret() {
             let _ = writeln!(
                 out,
@@ -1166,13 +1252,31 @@ impl<'a> ObjectPlan<'a> {
                 self.path("Deserialize")
             );
         } else {
-            out.push_str(&self.serde_derive(self.equality(&all, Side::Record), false));
+            let derive = self.serde_derive(self.equality(&all, Side::Record), false);
+            out.push_str(&self.without_deserialize(derive, written));
             out.push_str("#[cfg_attr(feature = \"schemars\", derive(schemars::JsonSchema))]\n");
         }
         out.push_str("#[non_exhaustive]\n");
         let _ = writeln!(out, "pub struct {record} {{");
         self.write_struct_fields(out, &all, !self.has_secret());
         out.push_str("}\n\n");
+        if written {
+            let fields: Vec<ReadField<'_>> = all
+                .iter()
+                .map(|field| ReadField {
+                    ident: &field.ident,
+                    wire: &field.field.name,
+                    required: false,
+                })
+                .collect();
+            write_deserialize(
+                out,
+                self.struct_reader(),
+                record,
+                "Self::default()",
+                &fields,
+            );
+        }
         if with_impl {
             self.write_record_impl(out, record, &all);
         }
@@ -1307,7 +1411,9 @@ impl<'a> ObjectPlan<'a> {
         if self.uses_serde_as(&kept) {
             out.push_str("#[serde_with::serde_as]\n");
         }
-        out.push_str(&self.serde_derive(self.equality(&kept, Side::New), !required.is_empty()));
+        let written = self.writes_deserialize(&kept);
+        let derive = self.serde_derive(self.equality(&kept, Side::New), !required.is_empty());
+        out.push_str(&self.without_deserialize(derive, written));
         out.push_str("#[cfg_attr(feature = \"schemars\", derive(schemars::JsonSchema))]\n");
         out.push_str("#[non_exhaustive]\n");
         let _ = writeln!(out, "pub struct New{record} {{");
@@ -1342,6 +1448,24 @@ impl<'a> ObjectPlan<'a> {
             }
         }
         out.push_str("}\n\n");
+        if written {
+            let fields: Vec<ReadField<'_>> = kept
+                .iter()
+                .map(|field| ReadField {
+                    ident: &field.ident,
+                    wire: &field.field.name,
+                    required: field.role == NewFieldRole::Required,
+                })
+                .collect();
+            // A required field's type has a `Default` or the generated crate does not compile.
+            let unset: Vec<String> = fields
+                .iter()
+                .map(|field| format!("{}: Default::default(),", field.ident))
+                .collect();
+            let unset = format!("Self {{ {} }}", unset.join(" "));
+            let new = format!("New{record}");
+            write_deserialize(out, self.struct_reader(), &new, &unset, &fields);
+        }
         let _ = writeln!(out, "impl New{record} {{");
         out.push_str(
             "    /// Returns a create with the required fields, in describe order, and no other \

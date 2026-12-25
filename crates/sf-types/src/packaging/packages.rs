@@ -63,6 +63,7 @@ impl crate::descriptor::Described for APIAccessLevel {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct Attributes {
     #[serde(rename = "type", default)]
     pub r#type: String,
@@ -297,6 +298,7 @@ impl crate::descriptor::Described for InstallValidationStatus {
 /// `Debug` writes `[REDACTED]` for the values that grant access. Serialization writes them.
 #[derive(Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct InstalledPackage {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -499,6 +501,7 @@ impl crate::component::MetadataType for InstalledPackage {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct InstalledPackageBundleVersion {
     #[serde(rename = "Id", default)]
     pub id: String,
@@ -807,6 +810,7 @@ impl crate::traits::ToolingType for InstalledPackageBundleVersion {
 impl crate::traits::JsonSerializable for InstalledPackageBundleVersion {}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct InstalledPackageBundleVersionComponent {
     #[serde(rename = "ExpectedPackageName", default)]
     pub expected_package_name: String,
@@ -977,6 +981,7 @@ impl crate::traits::ToolingType for InstalledPackageBundleVersionComponent {
 impl crate::traits::JsonSerializable for InstalledPackageBundleVersionComponent {}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct InstalledPackages {
     #[serde(rename = "Id", default)]
     pub id: String,
@@ -1216,6 +1221,7 @@ impl crate::traits::ToolingType for InstalledPackages {
 impl crate::traits::JsonSerializable for InstalledPackages {}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct InstalledSubscriberPackage {
     #[serde(rename = "Id", default)]
     pub id: String,
@@ -1391,6 +1397,7 @@ impl crate::traits::ToolingType for InstalledSubscriberPackage {
 impl crate::traits::JsonSerializable for InstalledSubscriberPackage {}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct InstalledSubscriberPackageVersion {
     #[serde(rename = "Id", default)]
     pub id: String,
@@ -2087,6 +2094,7 @@ impl crate::traits::JsonSerializable for InstalledSubscriberPackageVersion {}
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-package.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct Package {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -2447,6 +2455,7 @@ impl crate::component::MetadataType for Package {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct Package1Display {
     #[serde(rename = "MetadataPackageVersionId", default)]
     pub metadata_package_version_id: String,
@@ -2662,6 +2671,7 @@ impl crate::traits::ToolingType for Package1Display {
 impl crate::traits::JsonSerializable for Package1Display {}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct Package2 {
     #[serde(rename = "Id", default)]
     pub id: String,
@@ -3169,6 +3179,7 @@ impl crate::traits::JsonSerializable for Package2 {}
 /// `Debug` writes `[REDACTED]` for the values that grant access. Serialization writes them.
 #[derive(Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct Package2Version {
     #[serde(rename = "Id", default)]
     pub id: String,
@@ -4222,6 +4233,7 @@ impl crate::traits::ToolingType for Package2Version {
 impl crate::traits::JsonSerializable for Package2Version {}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct Package2VersionCodeCoverage {
     #[serde(rename = "apexCodeCoveragePercentage", default)]
     pub apex_code_coverage_percentage: f64,
@@ -4299,6 +4311,7 @@ impl crate::descriptor::Described for Package2VersionCodeCoverage {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct Package2VersionCodeCoveragePercentages {
     #[serde(rename = "codeCovPercentages", default)]
     pub code_cov_percentages: serde_json::Value,
@@ -4375,6 +4388,7 @@ impl crate::descriptor::Described for Package2VersionCodeCoveragePercentages {
 /// `Debug` writes `[REDACTED]` for the values that grant access. Serialization writes them.
 #[derive(Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct Package2VersionCreateRequest {
     #[serde(rename = "Id", default)]
     pub id: String,
@@ -4927,6 +4941,7 @@ impl crate::traits::ToolingType for Package2VersionCreateRequest {
 impl crate::traits::JsonSerializable for Package2VersionCreateRequest {}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct Package2VersionCreateRequestError {
     #[serde(rename = "Id", default)]
     pub id: String,
@@ -5168,6 +5183,7 @@ impl crate::traits::ToolingType for Package2VersionCreateRequestError {
 impl crate::traits::JsonSerializable for Package2VersionCreateRequestError {}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PackageAncestryNodeData {
     #[serde(rename = "data", default)]
     pub data: serde_json::Value,
@@ -5272,6 +5288,7 @@ impl crate::traits::JsonSerializable for PackageAncestryNodeData {}
 /// `Debug` writes `[REDACTED]` for the values that grant access. Serialization writes them.
 #[derive(Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PackageAncestryOptions {
     #[serde(rename = "packageId", default)]
     pub package_id: String,
@@ -5401,6 +5418,7 @@ impl crate::traits::ToolingType for PackageAncestryOptions {
 impl crate::traits::JsonSerializable for PackageAncestryOptions {}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PackageBundleVersionCreateRequestResult {
     #[serde(rename = "PackageBundleId", default)]
     pub package_bundle_id: String,
@@ -5746,6 +5764,7 @@ impl crate::traits::ToolingType for PackageBundleVersionCreateRequestResult {
 impl crate::traits::JsonSerializable for PackageBundleVersionCreateRequestResult {}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PackageCreateOptions {
     #[serde(rename = "name", default)]
     pub name: String,
@@ -6059,6 +6078,7 @@ impl crate::descriptor::Described for PackageIdType {
 /// `Debug` writes `[REDACTED]` for the values that grant access. Serialization writes them.
 #[derive(Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PackageInstallCreateRequest {
     #[serde(rename = "SubscriberPackageVersionKey", default)]
     pub subscriber_package_version_key: String,
@@ -6683,6 +6703,7 @@ impl crate::descriptor::Described for PackageInstallCreateRequestUpgradeType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PackageInstallOptions {
     #[serde(
         rename = "publishFrequency",
@@ -7672,6 +7693,7 @@ impl crate::descriptor::Described for PackageInstallRequestStatus {
 /// `Debug` writes `[REDACTED]` for the values that grant access. Serialization writes them.
 #[derive(Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PackageOptions {
     #[serde(rename = "connection", default)]
     pub connection: serde_json::Value,
@@ -7802,6 +7824,7 @@ impl crate::traits::ToolingType for PackageOptions {
 impl crate::traits::JsonSerializable for PackageOptions {}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PackagePushRequestAbortQueryOptions {
     #[serde(rename = "packagePushRequestId", default)]
     pub package_push_request_id: String,
@@ -7883,6 +7906,7 @@ impl crate::traits::ToolingType for PackagePushRequestAbortQueryOptions {
 impl crate::traits::JsonSerializable for PackagePushRequestAbortQueryOptions {}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PackagePushRequestJobCountByStatusResult {
     #[serde(rename = "expr0", default)]
     pub expr_0: f64,
@@ -7955,6 +7979,7 @@ impl crate::traits::ToolingType for PackagePushRequestJobCountByStatusResult {
 impl crate::traits::JsonSerializable for PackagePushRequestJobCountByStatusResult {}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PackagePushRequestListQueryOptions {
     #[serde(rename = "packageId", default)]
     pub package_id: String,
@@ -8199,6 +8224,7 @@ impl crate::descriptor::Described for PackagePushRequestListQueryOptionsStatus {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PackagePushRequestListResult {
     #[serde(rename = "Id", default)]
     pub id: String,
@@ -8492,6 +8518,7 @@ impl crate::traits::ToolingType for PackagePushRequestListResult {
 impl crate::traits::JsonSerializable for PackagePushRequestListResult {}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PackagePushRequestListResultPackageVersion {
     #[serde(rename = "Name", default)]
     pub name: String,
@@ -8610,6 +8637,7 @@ impl crate::descriptor::Described for PackagePushRequestListResultPackageVersion
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PackagePushRequestReportJobFailuresResult {
     #[serde(rename = "ErrorMessage", default)]
     pub error_message: String,
@@ -8807,6 +8835,7 @@ impl crate::traits::ToolingType for PackagePushRequestReportJobFailuresResult {
 impl crate::traits::JsonSerializable for PackagePushRequestReportJobFailuresResult {}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PackagePushRequestReportQueryOptions {
     #[serde(rename = "packagePushRequestId", default)]
     pub package_push_request_id: String,
@@ -8888,6 +8917,7 @@ impl crate::traits::ToolingType for PackagePushRequestReportQueryOptions {
 impl crate::traits::JsonSerializable for PackagePushRequestReportQueryOptions {}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PackagePushRequestReportResult {
     #[serde(rename = "PackageVersion", default)]
     pub package_version: PackagePushRequestReportResultPackageVersion,
@@ -9160,6 +9190,7 @@ impl crate::traits::ToolingType for PackagePushRequestReportResult {
 impl crate::traits::JsonSerializable for PackagePushRequestReportResult {}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PackagePushRequestReportResultPackageVersion {
     #[serde(rename = "MetadataPackage", default)]
     pub metadata_package: PackagePushRequestReportResultPackageVersionMetadataPackage,
@@ -9335,6 +9366,7 @@ impl crate::descriptor::Described for PackagePushRequestReportResultPackageVersi
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PackagePushRequestReportResultPackageVersionMetadataPackage {
     #[serde(rename = "Name", default)]
     pub name: String,
@@ -9430,6 +9462,7 @@ impl crate::descriptor::Described for PackagePushRequestReportResultPackageVersi
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PackagePushScheduleQueryOptions {
     #[serde(rename = "packageVersionId", default)]
     pub package_version_id: String,
@@ -9556,6 +9589,7 @@ impl crate::traits::ToolingType for PackagePushScheduleQueryOptions {
 impl crate::traits::JsonSerializable for PackagePushScheduleQueryOptions {}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PackagePushScheduleResult {
     #[serde(rename = "PushRequestId", default)]
     pub push_request_id: String,
@@ -9749,6 +9783,7 @@ impl crate::descriptor::Described for PackageType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PackageTypeMembers {
     #[serde(rename = "members", default)]
     pub members: Vec<String>,
@@ -9849,6 +9884,7 @@ impl crate::traits::ToolingType for PackageTypeMembers {
 impl crate::traits::JsonSerializable for PackageTypeMembers {}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PackageUpdateOptions {
     #[serde(rename = "Id", default)]
     pub id: String,
@@ -10085,6 +10121,7 @@ impl crate::traits::JsonSerializable for PackageUpdateOptions {}
 /// `Debug` writes `[REDACTED]` for the values that grant access. Serialization writes them.
 #[derive(Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PackageUploadRequest {
     #[serde(rename = "Id", default)]
     pub id: String,
@@ -10609,6 +10646,7 @@ impl crate::traits::ToolingType for PackageUploadRequest {
 impl crate::traits::JsonSerializable for PackageUploadRequest {}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PackageVersion {
     #[serde(rename = "majorNumber", default)]
     pub major_number: i32,
@@ -10752,6 +10790,7 @@ impl crate::traits::ToolingType for PackageVersion {
 impl crate::traits::JsonSerializable for PackageVersion {}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PackageVersionCreateEventData {
     #[serde(rename = "id", default)]
     pub id: String,
@@ -10949,6 +10988,7 @@ impl crate::traits::ToolingType for PackageVersionCreateEventData {
 impl crate::traits::JsonSerializable for PackageVersionCreateEventData {}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PackageVersionCreateReportProgress {
     #[serde(rename = "Id", default)]
     pub id: String,
@@ -11484,6 +11524,7 @@ impl crate::traits::JsonSerializable for PackageVersionCreateReportProgress {}
 /// `Debug` writes `[REDACTED]` for the values that grant access. Serialization writes them.
 #[derive(Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PackageVersionCreateRequest {
     #[serde(rename = "Package2Id", default)]
     pub package_2_id: String,
@@ -11912,6 +11953,7 @@ impl crate::traits::ToolingType for PackageVersionCreateRequest {
 impl crate::traits::JsonSerializable for PackageVersionCreateRequest {}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PackageVersionCreateRequestError {
     #[serde(rename = "Message", default)]
     pub message: String,
@@ -11986,6 +12028,7 @@ impl crate::traits::ToolingType for PackageVersionCreateRequestError {
 impl crate::traits::JsonSerializable for PackageVersionCreateRequestError {}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PackageVersionCreateRequestOptions {
     #[serde(rename = "path", default)]
     pub path: String,
@@ -12194,6 +12237,7 @@ impl crate::traits::ToolingType for PackageVersionCreateRequestOptions {
 impl crate::traits::JsonSerializable for PackageVersionCreateRequestOptions {}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PackageVersionCreateRequestQueryOptions {
     #[serde(
         rename = "createdlastdays",
@@ -12422,6 +12466,7 @@ impl crate::descriptor::Described for PackageVersionCreateRequestQueryOptionsSta
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PackageVersionCreateRequestResult {
     #[serde(rename = "Id", default)]
     pub id: String,
@@ -12932,6 +12977,7 @@ impl crate::traits::JsonSerializable for PackageVersionCreateRequestResult {}
 /// `Debug` writes `[REDACTED]` for the values that grant access. Serialization writes them.
 #[derive(Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PackageVersionDependencyOptions {
     #[serde(rename = "packageVersionId", default)]
     pub package_version_id: String,
@@ -13195,6 +13241,7 @@ impl crate::descriptor::Described for PackageVersionDependencyOptionsEdgeDirecti
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PackageVersionListOptions {
     #[serde(rename = "orderBy", default, skip_serializing_if = "Option::is_none")]
     pub order_by: Option<String>,
@@ -13501,6 +13548,7 @@ impl crate::traits::ToolingType for PackageVersionListOptions {
 impl crate::traits::JsonSerializable for PackageVersionListOptions {}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PackageVersionListResult {
     #[serde(rename = "Id", default)]
     pub id: String,
@@ -14271,6 +14319,7 @@ impl crate::traits::ToolingType for PackageVersionListResult {
 impl crate::traits::JsonSerializable for PackageVersionListResult {}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PackageVersionListResultCodeCoverage {
     #[serde(rename = "apexCodeCoveragePercentage", default)]
     pub apex_code_coverage_percentage: f64,
@@ -14348,6 +14397,7 @@ impl crate::descriptor::Described for PackageVersionListResultCodeCoverage {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PackageVersionListResultPackage2 {
     #[serde(rename = "Name", default)]
     pub name: String,
@@ -14470,6 +14520,7 @@ impl crate::descriptor::Described for PackageVersionListResultPackage2 {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PackageVersionMetadataDownloadOptions {
     #[serde(rename = "subscriberPackageVersionId", default)]
     pub subscriber_package_version_id: String,
@@ -14582,6 +14633,7 @@ impl crate::traits::JsonSerializable for PackageVersionMetadataDownloadOptions {
 /// `Debug` writes `[REDACTED]` for the values that grant access. Serialization writes them.
 #[derive(Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PackageVersionOptions {
     #[serde(rename = "connection", default)]
     pub connection: serde_json::Value,
@@ -14711,6 +14763,7 @@ impl crate::traits::ToolingType for PackageVersionOptions {
 impl crate::traits::JsonSerializable for PackageVersionOptions {}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PackageVersionUninstallRequestError {
     #[serde(rename = "Id", default)]
     pub id: String,
@@ -14961,6 +15014,7 @@ impl crate::traits::JsonSerializable for PackageVersionUninstallRequestError {}
 /// `Debug` writes `[REDACTED]` for the values that grant access. Serialization writes them.
 #[derive(Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PackageVersionUpdateOptions {
     #[serde(
         rename = "InstallKey",
@@ -15161,6 +15215,7 @@ impl crate::traits::ToolingType for PackageVersionUpdateOptions {
 impl crate::traits::JsonSerializable for PackageVersionUpdateOptions {}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PkgBundleVersionCreateReq {
     #[serde(rename = "PackageBundleId", default)]
     pub package_bundle_id: String,
@@ -15370,6 +15425,7 @@ impl crate::descriptor::Described for PkgBundleVersionCreateReq {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct SubscriberPackage {
     #[serde(rename = "Id", default)]
     pub id: String,
@@ -15550,6 +15606,7 @@ impl crate::traits::ToolingType for SubscriberPackage {
 impl crate::traits::JsonSerializable for SubscriberPackage {}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct SubscriberPackageCspTrustedSite {
     #[serde(rename = "endpointUrl", default)]
     pub endpoint_url: String,
@@ -15624,6 +15681,7 @@ impl crate::traits::ToolingType for SubscriberPackageCspTrustedSite {
 impl crate::traits::JsonSerializable for SubscriberPackageCspTrustedSite {}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct SubscriberPackageCspTrustedSites {
     #[serde(rename = "settings", default)]
     pub settings: Vec<SubscriberPackageCspTrustedSite>,
@@ -15701,6 +15759,7 @@ impl crate::traits::ToolingType for SubscriberPackageCspTrustedSites {
 impl crate::traits::JsonSerializable for SubscriberPackageCspTrustedSites {}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct SubscriberPackageDependencies {
     #[serde(rename = "ids", default)]
     pub ids: Vec<SubscriberPackageDependenciesIds>,
@@ -15776,6 +15835,7 @@ impl crate::traits::ToolingType for SubscriberPackageDependencies {
 impl crate::traits::JsonSerializable for SubscriberPackageDependencies {}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct SubscriberPackageDependenciesIds {
     #[serde(rename = "subscriberPackageVersionId", default)]
     pub subscriber_package_version_id: String,
@@ -15853,6 +15913,7 @@ impl crate::descriptor::Described for SubscriberPackageDependenciesIds {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct SubscriberPackageDestinationProfile {
     #[serde(rename = "description", default)]
     pub description: String,
@@ -16047,6 +16108,7 @@ impl crate::traits::ToolingType for SubscriberPackageDestinationProfile {
 impl crate::traits::JsonSerializable for SubscriberPackageDestinationProfile {}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct SubscriberPackageInstallError {
     #[serde(rename = "message", default)]
     pub message: String,
@@ -16121,6 +16183,7 @@ impl crate::traits::ToolingType for SubscriberPackageInstallError {
 impl crate::traits::JsonSerializable for SubscriberPackageInstallError {}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct SubscriberPackageInstallErrors {
     #[serde(rename = "errors", default)]
     pub errors: Vec<SubscriberPackageInstallError>,
@@ -16198,6 +16261,7 @@ impl crate::traits::ToolingType for SubscriberPackageInstallErrors {
 impl crate::traits::JsonSerializable for SubscriberPackageInstallErrors {}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct SubscriberPackageProfileMapping {
     #[serde(rename = "source", default)]
     pub source: String,
@@ -16299,6 +16363,7 @@ impl crate::traits::ToolingType for SubscriberPackageProfileMapping {
 impl crate::traits::JsonSerializable for SubscriberPackageProfileMapping {}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct SubscriberPackageProfileMappings {
     #[serde(rename = "profileMappings", default)]
     pub profile_mappings: Vec<SubscriberPackageProfileMapping>,
@@ -16376,6 +16441,7 @@ impl crate::traits::ToolingType for SubscriberPackageProfileMappings {
 impl crate::traits::JsonSerializable for SubscriberPackageProfileMappings {}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct SubscriberPackageProfiles {
     #[serde(rename = "destinationProfiles", default)]
     pub destination_profiles: Vec<SubscriberPackageDestinationProfile>,
@@ -16480,6 +16546,7 @@ impl crate::traits::ToolingType for SubscriberPackageProfiles {
 impl crate::traits::JsonSerializable for SubscriberPackageProfiles {}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct SubscriberPackageRemoteSiteSetting {
     #[serde(rename = "secure", default)]
     pub secure: bool,
@@ -16577,6 +16644,7 @@ impl crate::traits::ToolingType for SubscriberPackageRemoteSiteSetting {
 impl crate::traits::JsonSerializable for SubscriberPackageRemoteSiteSetting {}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct SubscriberPackageRemoteSiteSettings {
     #[serde(rename = "settings", default)]
     pub settings: Vec<SubscriberPackageRemoteSiteSetting>,
@@ -16650,6 +16718,7 @@ impl crate::descriptor::Described for SubscriberPackageRemoteSiteSettings {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct SubscriberPackageSourceProfile {
     #[serde(rename = "label", default)]
     pub label: String,
@@ -17482,6 +17551,7 @@ impl crate::traits::JsonSerializable for SubscriberPackageVersion {}
 /// `Debug` writes `[REDACTED]` for the values that grant access. Serialization writes them.
 #[derive(Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct SubscriberPackageVersionOptions {
     #[serde(rename = "connection", default)]
     pub connection: serde_json::Value,
@@ -17615,6 +17685,7 @@ impl crate::traits::ToolingType for SubscriberPackageVersionOptions {
 impl crate::traits::JsonSerializable for SubscriberPackageVersionOptions {}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct SubscriberPackageVersionUninstallRequest {
     #[serde(rename = "Id", default)]
     pub id: String,

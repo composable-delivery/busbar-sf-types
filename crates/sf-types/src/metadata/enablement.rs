@@ -180,6 +180,7 @@ impl crate::descriptor::Described for EnablementFilterOperator {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-enablementmeasuredefinition.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct EnablementMeasureDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -401,6 +402,7 @@ impl crate::component::MetadataType for EnablementMeasureDefinition {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct EnablementMeasureFilterDefinition {
     #[serde(rename = "fieldApiName", default)]
     pub field_api_name: String,
@@ -545,6 +547,7 @@ impl crate::descriptor::Described for EnablementMeasureFilterDefinition {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct EnablementMeasureRelatedObjectDefinition {
     #[serde(
         rename = "filterLogic",
@@ -690,6 +693,7 @@ impl crate::descriptor::Described for EnablementMeasureRelatedObjectDefinition {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct EnablementMeasureSourceObjectDefinition {
     #[serde(
         rename = "aggregateFieldApiName",
@@ -1001,6 +1005,7 @@ impl crate::descriptor::Described for EnablementMeasureSourceObjectDefinition {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-enablementprogramdefinition.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct EnablementProgramDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -1320,6 +1325,7 @@ impl crate::component::MetadataType for EnablementProgramDefinition {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct EnablementProgramSection {
     #[serde(rename = "developerName", default)]
     pub developer_name: String,
@@ -1465,6 +1471,7 @@ impl crate::descriptor::Described for EnablementProgramSection {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct EnablementProgramTask {
     #[serde(
         rename = "customSubCategoryName",
@@ -1773,6 +1780,7 @@ impl crate::descriptor::Described for EnablementProgramTask {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct EnablementProgramTaskCmsContent {
     #[serde(rename = "apiName", default)]
     pub api_name: String,
@@ -1870,6 +1878,7 @@ impl crate::descriptor::Described for EnablementProgramTaskCmsContent {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct EnablementProgramTaskCustomContent {
     #[serde(rename = "content", default, skip_serializing_if = "Option::is_none")]
     pub content: Option<String>,
@@ -1938,6 +1947,7 @@ impl crate::descriptor::Described for EnablementProgramTaskCustomContent {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct EnablementProgramTaskExercise {
     #[serde(
         rename = "cmsContent",
@@ -2106,6 +2116,7 @@ impl crate::descriptor::Described for EnablementProgramTaskExercise {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct EnablementProgramTaskExternalContent {
     #[serde(rename = "externalId", default)]
     pub external_id: String,
@@ -2205,6 +2216,7 @@ impl crate::descriptor::Described for EnablementProgramTaskExternalContent {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct EnablementProgramTaskFeedbackContent {
     #[serde(
         rename = "inviteeCount",
@@ -2365,6 +2377,7 @@ impl crate::descriptor::Described for EnablementProgramTaskFeedbackContent {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct EnablementProgramTaskMilestone {
     #[serde(
         rename = "compositeMilestoneType",
@@ -2603,6 +2616,7 @@ impl crate::descriptor::Described for EnablementProgramTaskMilestone {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct EnablementProgramTaskMilestoneMeasure {
     #[serde(rename = "measureDefinitionDeveloperName", default)]
     pub measure_definition_developer_name: String,
@@ -2843,6 +2857,7 @@ impl crate::descriptor::Described for EnblProgramMeasureStatus {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-enblprogramtasksubcategory.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct EnblProgramTaskSubCategory {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -3031,6 +3046,7 @@ impl crate::component::MetadataType for EnblProgramTaskSubCategory {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-learningitemtype.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct LearningItemType {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,

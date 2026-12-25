@@ -5,10 +5,8 @@
 //! and values are invented. `permission_set_assignment` has its own response in
 //! `schema_agreement`; it is repeated here so that every record is read without `schemars`.
 //!
-//! `PermissionSet` is missing. With Rust 1.100.1 on aarch64 macOS, a test crate that
-//! deserializes that record, of over 1,400 fields, ends `rustc` with `SIGBUS` at the default
-//! stack size. Its response reads with `RUST_MIN_STACK=33554432`, which no test here can set
-//! for its own compilation.
+//! `PermissionSet` and `NewPermissionSet`, of over 1,400 fields, are read at the default stack
+//! size of `rustc`: with a derived `Deserialize`, compiling this crate ended it with `SIGBUS`.
 
 use serde::de::DeserializeOwned;
 use serde_json::{json, Map, Value};
@@ -130,6 +128,57 @@ fn package_install_request() {
         }),
     );
     assert!(record.password.is_none());
+}
+
+#[cfg(feature = "sobject-permission-set")]
+#[test]
+fn permission_set() {
+    use busbar_sf_types::sobjects::permission_set::PermissionSet;
+    let record: PermissionSet = read(
+        "PermissionSet",
+        "0PS000000000001",
+        json!({
+            "Name": "Example",
+            "PermissionsApiEnabled": true,
+            "PermissionsViewSetupAuditTrail": false,
+            "Description": null
+        }),
+    );
+    assert_eq!(record.name.as_deref(), Some("Example"));
+    assert_eq!(record.permissions_api_enabled, Some(true));
+    assert!(record.label.is_none());
+    let again: PermissionSet =
+        serde_json::from_value(serde_json::to_value(&record).expect("serializes")).expect("reads");
+    assert_eq!(again, record);
+    let twice = serde_json::from_str::<PermissionSet>(r#"{"Name": "a", "Name": "b"}"#);
+    let error = twice.expect_err("refused").to_string();
+    assert!(error.contains("duplicate field `Name`"), "{error}");
+}
+
+/// Every required field is named by the refusal of a create that lacks it.
+#[cfg(feature = "sobject-permission-set")]
+#[test]
+fn new_permission_set() {
+    use busbar_sf_types::sobjects::permission_set::NewPermissionSet;
+    let mut fields = json!({ "Name": "Example", "Label": "Example" });
+    let create = loop {
+        match serde_json::from_value::<NewPermissionSet>(fields.clone()) {
+            Ok(create) => break create,
+            Err(error) => {
+                let error = error.to_string();
+                let missing = error
+                    .strip_prefix("missing field `")
+                    .and_then(|rest| rest.strip_suffix('`'))
+                    .unwrap_or_else(|| panic!("{error}"));
+                fields[missing] = json!(false);
+            }
+        }
+    };
+    assert!(fields.as_object().expect("an object").len() > 1_000);
+    assert_eq!(create.name, "Example");
+    assert!(create.license_id.is_none());
+    let written = serde_json::to_value(&create).expect("serializes");
+    assert_eq!(written, fields);
 }
 
 #[cfg(feature = "sobject-permission-set-assignment")]

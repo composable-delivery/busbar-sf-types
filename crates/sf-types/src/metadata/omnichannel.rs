@@ -2,6 +2,7 @@
 //! Omni-Channel routing, Presence, Skills.
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PresenceConfigAssignments {
     #[serde(rename = "profiles", default, skip_serializing_if = "Option::is_none")]
     pub profiles: Option<PresenceConfigProfileAssignments>,
@@ -96,6 +97,7 @@ impl crate::descriptor::Described for PresenceConfigAssignments {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PresenceConfigProfileAssignments {
     #[serde(rename = "profile", default)]
     pub profile: Vec<String>,
@@ -164,6 +166,7 @@ impl crate::descriptor::Described for PresenceConfigProfileAssignments {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PresenceConfigUserAssignments {
     #[serde(rename = "user", default)]
     pub user: Vec<String>,
@@ -233,6 +236,7 @@ impl crate::descriptor::Described for PresenceConfigUserAssignments {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-presencedeclinereason.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PresenceDeclineReason {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -341,6 +345,7 @@ impl crate::component::MetadataType for PresenceDeclineReason {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-presenceuserconfig.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PresenceUserConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -972,6 +977,7 @@ impl crate::component::MetadataType for PresenceUserConfig {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-skill.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct Skill {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -1159,6 +1165,7 @@ impl crate::component::MetadataType for Skill {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct SkillAssignments {
     #[serde(rename = "profiles", default, skip_serializing_if = "Option::is_none")]
     pub profiles: Option<SkillProfileAssignments>,
@@ -1252,6 +1259,7 @@ impl crate::descriptor::Described for SkillAssignments {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct SkillProfileAssignments {
     #[serde(rename = "profile", default)]
     pub profile: Vec<String>,
@@ -1320,6 +1328,7 @@ impl crate::descriptor::Described for SkillProfileAssignments {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct SkillType {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -1424,6 +1433,7 @@ impl crate::component::MetadataType for SkillType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct SkillUserAssignments {
     #[serde(rename = "user", default)]
     pub user: Vec<String>,

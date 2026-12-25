@@ -62,6 +62,6 @@ The crate has its own version, which does not follow the version of `@salesforce
 
 ## One version of the types
 
-The types are those of one API version. The `api-versions` feature holds, as a table, the types, fields and enum values that an org is known not to declare at an earlier supported version, so a document can be [checked as the version its package states](../how-to/check-as-an-api-version.md) against the one set of types. Most types, fields and values have no entry in the table, because their history is not known, and are accepted at every supported version.
+The types are those of one API version. The `api-versions` feature holds, as a table, the types, fields and enum values that an org is known not to declare at an earlier supported version, so a document can be [checked as the version its package states](../how-to/check-as-an-api-version.md) against the one set of types. A describe reply can leave out what an org declares, so `sf-typegen/schema/api-version-evidence.toml` states what a retrieve holds at a version all the same, and the generator widens the table's ranges to include it. Most types, fields and values have no entry in the table, because their history is not known, and are accepted at every supported version.
 
 [Contributing](../../CONTRIBUTING.md) says how to regenerate the crate and where corrections and descriptions are needed.

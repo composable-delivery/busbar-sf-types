@@ -66,6 +66,7 @@ impl crate::descriptor::Described for CapacityType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PublicGroups {
     #[serde(rename = "publicGroup", default)]
     pub public_group: Vec<String>,
@@ -140,6 +141,7 @@ impl crate::descriptor::Described for PublicGroups {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-queue.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct Queue {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -452,6 +454,7 @@ impl crate::component::MetadataType for Queue {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct QueueMembers {
     #[serde(
         rename = "publicGroups",
@@ -646,6 +649,7 @@ impl crate::descriptor::Described for QueueMembers {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-queueroutingconfig.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct QueueRoutingConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -1189,6 +1193,7 @@ impl crate::component::MetadataType for QueueRoutingConfig {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct QueueRoutingConfigSkill {
     #[serde(rename = "skill", default, skip_serializing_if = "Option::is_none")]
     pub skill: Option<String>,
@@ -1257,6 +1262,7 @@ impl crate::descriptor::Described for QueueRoutingConfigSkill {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct QueueSobject {
     #[serde(rename = "sobjectType", default)]
     pub sobject_type: String,
@@ -1326,6 +1332,7 @@ impl crate::descriptor::Described for QueueSobject {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct RoleAndSubordinates {
     #[serde(rename = "roleAndSubordinate", default)]
     pub role_and_subordinate: Vec<String>,
@@ -1398,6 +1405,7 @@ impl crate::descriptor::Described for RoleAndSubordinates {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct RoleAndSubordinatesInternal {
     #[serde(rename = "roleAndSubordinateInternal", default)]
     pub role_and_subordinate_internal: Vec<String>,
@@ -1470,6 +1478,7 @@ impl crate::descriptor::Described for RoleAndSubordinatesInternal {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct Roles {
     #[serde(rename = "role", default)]
     pub role: Vec<String>,
@@ -1600,6 +1609,7 @@ impl crate::descriptor::Described for RoutingModel {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct Users {
     #[serde(rename = "user", default)]
     pub user: Vec<String>,

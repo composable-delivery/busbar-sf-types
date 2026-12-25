@@ -198,6 +198,7 @@ impl crate::descriptor::Described for PinnedAction {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct RecordActionDefaultItem {
     #[serde(rename = "action", default)]
     pub action: String,
@@ -420,6 +421,7 @@ impl crate::descriptor::Described for RecordActionDefaultItem {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-recordactiondeployment.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct RecordActionDeployment {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -799,6 +801,7 @@ impl crate::component::MetadataType for RecordActionDeployment {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct RecordActionDeploymentChannel {
     #[serde(rename = "channel")]
     pub channel: ChannelSource,
@@ -933,6 +936,7 @@ impl crate::descriptor::Described for RecordActionDeploymentChannel {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct RecordActionDeploymentContext {
     #[serde(rename = "entityName", default)]
     pub entity_name: String,
@@ -1041,6 +1045,7 @@ impl crate::descriptor::Described for RecordActionDeploymentContext {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct RecordActionRecommendation {
     #[serde(
         rename = "defaultStrategy",
@@ -1274,6 +1279,7 @@ impl crate::descriptor::Described for RecordActionRecommendation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct RecordActionSelectableItem {
     #[serde(rename = "action", default)]
     pub action: String,

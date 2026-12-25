@@ -41,7 +41,7 @@ The crate documentation and README of 0.0.1 named the dependency `sf-generated-t
 - `descriptor::OrgSupport` reads one org's `describeMetadata` result and list of settings components, and names the types of a set that the org does not declare (`metadata_api` with `registry`).
 - `sobjects` holds typed records of ten standard objects (`sobject-…`, one feature for each object; `all-sobjects` for all of them).
 - `settings::scratch_def::ScratchOrgSettings` has one field for each settings type (`scratch-org-settings`).
-- `schema_registry::schema_for_type` returns the JSON Schema of a type by name (`schemars`). The schemas state no `additionalProperties`, so one admits a key that the type's reader refuses.
+- `schema_registry::schema_for_type` returns the JSON Schema of a type by name (`schemars`). The schema of a struct states `additionalProperties: false`, as its reader refuses a key that the type does not declare.
 - `record_id::RecordId` and `record_id::KeyPrefix` are checked record IDs and key prefixes (no feature).
 - `values` holds checked values: `DurationDays` and `Features` (no feature), `Username`, `OrgName` and `TextPattern` (`text-pattern`), `Origin` (`origin`).
 - `text` holds the types of a string field whose text is the name of an object, the path of a field or a formula: `ObjectName`, `FieldPath` and `Formula` (no feature).

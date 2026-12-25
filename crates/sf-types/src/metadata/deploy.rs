@@ -2,6 +2,7 @@
 //! Deploy Options, Deploy Details, Deploy Problems.
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DeployOptions {
     #[serde(rename = "allowMissingFiles", default)]
     pub allow_missing_files: bool,

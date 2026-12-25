@@ -2,6 +2,7 @@
 //! The `settings` object of a scratch org definition, typed.
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ScratchOrgSettings {
     #[serde(
         rename = "aiReplyRecommendationsSettings",

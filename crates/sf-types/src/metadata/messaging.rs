@@ -189,6 +189,7 @@ impl crate::descriptor::Described for ChannelMode {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-chatterextension.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ChatterExtension {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -828,6 +829,7 @@ impl crate::descriptor::Described for ConvIntelligenceService {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-convintelligencesignalrule.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ConvIntelligenceSignalRule {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -1210,6 +1212,7 @@ impl crate::component::MetadataType for ConvIntelligenceSignalRule {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ConvIntelligenceSignalSubRule {
     #[serde(rename = "operandValue", default)]
     pub operand_value: String,
@@ -1610,6 +1613,7 @@ impl crate::descriptor::Described for ConvMsgExternalRejectionReason {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ConvMsgExternalTemplateVersion {
     #[serde(rename = "accountIdentifier", default)]
     pub account_identifier: String,
@@ -2333,6 +2337,7 @@ impl crate::descriptor::Described for ConversationMessageCollectionType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ConversationMessageConstant {
     #[serde(rename = "compositeValues", default)]
     pub composite_values: Vec<ConversationMessageConstantCompositeValue>,
@@ -2542,6 +2547,7 @@ impl crate::descriptor::Described for ConversationMessageConstant {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ConversationMessageConstantCompositeValue {
     #[serde(rename = "constantItems", default)]
     pub constant_items: Vec<ConversationMessageConstant>,
@@ -2640,6 +2646,7 @@ impl crate::descriptor::Described for ConversationMessageConstantCompositeValue 
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ConversationMessageConstantPrimitiveValue {
     #[serde(
         rename = "contentAssetName",
@@ -3012,6 +3019,7 @@ impl crate::descriptor::Described for ConversationMessageContentCategory {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-conversationmessagedefinition.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ConversationMessageDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -3613,6 +3621,7 @@ impl crate::descriptor::Described for ConversationMessageFormatType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ConversationMessageHandler {
     #[serde(rename = "activeRequestDurationMinutes", default)]
     pub active_request_duration_minutes: i32,
@@ -3831,6 +3840,7 @@ impl crate::descriptor::Described for ConversationMessageHandlerType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ConversationMessageLayout {
     #[serde(rename = "externalTemplates", default)]
     pub external_templates: Vec<ConvMsgExternalTemplateVersion>,
@@ -4024,6 +4034,7 @@ impl crate::descriptor::Described for ConversationMessageLayout {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ConversationMessageLayoutCompositeValue {
     #[serde(rename = "compositeTypeName", default)]
     pub composite_type_name: String,
@@ -4157,6 +4168,7 @@ impl crate::descriptor::Described for ConversationMessageLayoutCompositeValue {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ConversationMessageLayoutItem {
     #[serde(rename = "collectionType")]
     pub collection_type: ConversationMessageCollectionType,
@@ -4320,6 +4332,7 @@ impl crate::descriptor::Described for ConversationMessageLayoutItem {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ConversationMessageLayoutPrimitiveValue {
     #[serde(
         rename = "contentAssetName",
@@ -4791,6 +4804,7 @@ impl crate::descriptor::Described for ConversationMessageLayoutVariant {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ConversationMessageMergeField {
     #[serde(rename = "formulaTemplate", default)]
     pub formula_template: String,
@@ -5015,6 +5029,7 @@ impl crate::descriptor::Described for ConversationMessageMergeFieldType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ConversationMessageOptionsParameter {
     #[serde(
         rename = "compositeTypeDetails",
@@ -5244,6 +5259,7 @@ impl crate::descriptor::Described for ConversationMessageOptionsParameterType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ConversationMessageParameter {
     #[serde(
         rename = "compositeTypeDetails",
@@ -5391,6 +5407,7 @@ impl crate::descriptor::Described for ConversationMessageParameter {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ConversationMessageParameterCompositeDetails {
     #[serde(rename = "compositeChildItems", default)]
     pub composite_child_items: Vec<ConversationMessageParameterCompositeDetails>,
@@ -5621,6 +5638,7 @@ impl crate::descriptor::Described for ConversationMessageParameterCompositeDetai
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ConversationMessageParameterPrimitiveDetails {
     #[serde(rename = "isList", default, skip_serializing_if = "Option::is_none")]
     pub is_list: Option<bool>,
@@ -6089,6 +6107,7 @@ impl crate::descriptor::Described for ConversationMessageValueType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ConvertPackageOptions {
     #[serde(
         rename = "installationKey",
@@ -6385,6 +6404,7 @@ impl crate::descriptor::Described for ConvertPackageOptions {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct EmbeddedMessagingChannel {
     #[serde(
         rename = "allowedFileTypes",
@@ -7091,6 +7111,7 @@ impl crate::descriptor::Described for EndUserIdleAction {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ExtConvParticipantIntegDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -7724,6 +7745,7 @@ impl crate::descriptor::Described for ExternalBotType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ExternalConversationBotDef {
     #[serde(
         rename = "additionalInfo",
@@ -7908,6 +7930,7 @@ impl crate::descriptor::Described for ExternalConversationBotDef {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct MessagingAuthorization {
     #[serde(rename = "authIdentifier", default)]
     pub auth_identifier: String,
@@ -8174,6 +8197,7 @@ impl crate::descriptor::Described for MessagingAuthorizationType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct MessagingAutoResponse {
     #[serde(rename = "autoResponseContentType")]
     pub auto_response_content_type: AutoResponseContentType,
@@ -8518,6 +8542,7 @@ impl crate::descriptor::Described for MessagingAutoResponseType {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-messagingchannel.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct MessagingChannel {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -9491,6 +9516,7 @@ impl crate::component::MetadataType for MessagingChannel {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct MessagingChannelActionParameterMapping {
     #[serde(rename = "actionParameterName", default)]
     pub action_parameter_name: String,
@@ -9631,6 +9657,7 @@ impl crate::descriptor::Described for MessagingChannelConsentType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct MessagingChannelCustomParameter {
     #[serde(rename = "actionParameterMappings", default)]
     pub action_parameter_mappings: Vec<MessagingChannelActionParameterMapping>,
@@ -9854,6 +9881,7 @@ impl crate::descriptor::Described for MessagingChannelCustomParameter {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct MessagingChannelStandardParameter {
     #[serde(rename = "actionParameterMappings", default)]
     pub action_parameter_mappings: Vec<MessagingChannelActionParameterMapping>,
@@ -10151,6 +10179,7 @@ impl crate::descriptor::Described for MessagingChannelType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct MessagingChannelUsage {
     #[serde(
         rename = "channelConsentType",
@@ -10339,6 +10368,7 @@ impl crate::descriptor::Described for MessagingChannelUsageDeploymentType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct MessagingKeyword {
     #[serde(rename = "keyword", default)]
     pub keyword: Vec<String>,
@@ -10534,6 +10564,7 @@ impl crate::descriptor::Described for MessagingKeywordType {
 /// `Debug` writes `[REDACTED]` for the values that grant access. Serialization writes them.
 #[derive(Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct MessagingMobileAppChannel {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -10955,6 +10986,7 @@ impl crate::component::MetadataType for MessagingMobileAppChannel {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct MessagingMobileAppChannelButton {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -11142,6 +11174,7 @@ impl crate::component::MetadataType for MessagingMobileAppChannelButton {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct MessagingMobileAppChannelButtonSet {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,

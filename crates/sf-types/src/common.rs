@@ -66,6 +66,7 @@ impl crate::descriptor::Described for AccessMethod {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-actionoverride.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ActionOverride {
     #[serde(
         rename = "actionName",
@@ -560,6 +561,7 @@ impl crate::descriptor::Described for AdvAcctFcstMeasureType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AdvAcctForecastMeasureDef {
     #[serde(rename = "advAcctForecastMeasureDefName", default)]
     pub adv_acct_forecast_measure_def_name: String,
@@ -842,6 +844,7 @@ impl crate::descriptor::Described for AdvAcctForecastMeasureDef {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AdvAcctFrcstDisplayGroup {
     #[serde(rename = "advAcctFrcstDisplayGroupName", default)]
     pub adv_acct_frcst_display_group_name: String,
@@ -1112,6 +1115,7 @@ impl crate::descriptor::Described for AdvAcctFrcstDisplayGroupType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AdvAcctFrcstDplyGroupItem {
     #[serde(rename = "advAcctFrcstDplyGroupItemName", default)]
     pub adv_acct_frcst_dply_group_item_name: String,
@@ -1370,6 +1374,7 @@ impl crate::descriptor::Described for ApplicationSourceType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BotDialog {
     #[serde(
         rename = "botDialogGroup",
@@ -1671,6 +1676,7 @@ impl crate::descriptor::Described for BotDialog {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BotInvocation {
     #[serde(
         rename = "invocationActionName",
@@ -1817,6 +1823,7 @@ impl crate::descriptor::Described for BotInvocation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BotInvocationMapping {
     #[serde(rename = "parameterName", default)]
     pub parameter_name: String,
@@ -2097,6 +2104,7 @@ impl crate::descriptor::Described for BotInvocationMappingType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BotMessage {
     #[serde(rename = "message", default)]
     pub message: String,
@@ -2199,6 +2207,7 @@ impl crate::descriptor::Described for BotMessage {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BotNavigation {
     #[serde(rename = "botNavigationLinks", default)]
     pub bot_navigation_links: Vec<BotNavigationLink>,
@@ -2301,6 +2310,7 @@ impl crate::descriptor::Described for BotNavigation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BotNavigationLink {
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
@@ -2526,6 +2536,7 @@ impl crate::descriptor::Described for BotNavigationType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BotQuickReplyOption {
     #[serde(rename = "literalValue", default)]
     pub literal_value: String,
@@ -2695,6 +2706,7 @@ impl crate::descriptor::Described for BotQuickReplyType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BotStep {
     #[serde(
         rename = "booleanFilter",
@@ -3161,6 +3173,7 @@ impl crate::descriptor::Described for BotStep {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BotStepCondition {
     #[serde(rename = "leftOperandName", default)]
     pub left_operand_name: String,
@@ -3578,6 +3591,7 @@ impl crate::descriptor::Described for BotType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BotVariableOperand {
     #[serde(
         rename = "disableAutoFill",
@@ -3800,6 +3814,7 @@ impl crate::descriptor::Described for BotVariableOperand {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BotVariableOperation {
     #[serde(
         rename = "askCollectIfSet",
@@ -4806,6 +4821,7 @@ impl crate::descriptor::Described for CanvasOptions {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ConversationContextVariable {
     #[serde(
         rename = "SObjectType",
@@ -5053,6 +5069,7 @@ impl crate::descriptor::Described for ConversationContextVariable {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ConversationContextVariableMapping {
     #[serde(rename = "SObjectType", default)]
     pub s_object_type: String,
@@ -5323,6 +5340,7 @@ impl crate::descriptor::Described for ConversationDefinitionLogicalOperatorType 
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ConversationDefinitionRichMessage {
     #[serde(
         rename = "executionType",
@@ -5466,6 +5484,7 @@ impl crate::descriptor::Described for ConversationDefinitionRichMessage {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ConversationDefinitionStepGoalMapping {
     #[serde(rename = "goalName", default)]
     pub goal_name: String,
@@ -5759,6 +5778,7 @@ impl crate::descriptor::Described for ConversationMessageExecutionType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ConversationRecordLookup {
     #[serde(rename = "SObjectType", default)]
     pub s_object_type: String,
@@ -6096,6 +6116,7 @@ impl crate::descriptor::Described for ConversationRecordLookup {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ConversationRecordLookupCondition {
     #[serde(rename = "leftOperand", default)]
     pub left_operand: String,
@@ -6304,6 +6325,7 @@ impl crate::descriptor::Described for ConversationRecordLookupCondition {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ConversationRecordLookupField {
     #[serde(rename = "fieldName", default)]
     pub field_name: String,
@@ -6374,6 +6396,7 @@ impl crate::descriptor::Described for ConversationRecordLookupField {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ConversationSystemMessage {
     #[serde(rename = "systemMessageMappings", default)]
     pub system_message_mappings: Vec<ConversationSystemMessageMapping>,
@@ -6477,6 +6500,7 @@ impl crate::descriptor::Described for ConversationSystemMessage {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ConversationSystemMessageMapping {
     #[serde(rename = "mappingType")]
     pub mapping_type: ConversationMappingType,
@@ -6727,6 +6751,7 @@ impl crate::descriptor::Described for ConversationSystemMessageType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ConversationVariable {
     #[serde(
         rename = "SObjectType",
@@ -9215,6 +9240,7 @@ impl crate::descriptor::Described for DevicePlatformType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct EmbeddedServiceCustomLabel {
     #[serde(
         rename = "customLabel",
@@ -9343,6 +9369,7 @@ impl crate::descriptor::Described for EmbeddedServiceCustomLabel {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct EmbeddedServiceCustomization {
     #[serde(rename = "customizationName", default)]
     pub customization_name: String,
@@ -12503,6 +12530,7 @@ impl crate::descriptor::Described for EmbeddedServiceLabelKey {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct EmbeddedServiceResource {
     #[serde(rename = "resource", default)]
     pub resource: String,
@@ -13399,6 +13427,7 @@ impl crate::descriptor::Described for FeedItemType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FilterItem {
     #[serde(rename = "field", default)]
     pub field: String,
@@ -14180,6 +14209,7 @@ impl crate::descriptor::Described for FolderAccessTypes {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-foldershare.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FolderShare {
     #[serde(rename = "accessLevel")]
     pub access_level: FolderShareAccessLevel,
@@ -23750,6 +23780,7 @@ impl crate::descriptor::Described for MessageType {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-metadata.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct Metadata {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -23817,6 +23848,7 @@ impl crate::descriptor::Described for Metadata {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct MetadataAiDescriptor {
     #[serde(rename = "enrichedDescription", default)]
     pub enriched_description: String,
@@ -23891,6 +23923,7 @@ impl crate::descriptor::Described for MetadataAiDescriptor {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct MetadataEnrichments {
     #[serde(
         rename = "aiDescriptor",
@@ -23967,6 +24000,7 @@ impl crate::descriptor::Described for MetadataEnrichments {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-metadatawithcontent.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct MetadataWithContent {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -24061,6 +24095,7 @@ impl crate::descriptor::Described for MetadataWithContent {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ObjectMapping {
     #[serde(rename = "inputObject", default)]
     pub input_object: String,
@@ -24183,6 +24218,7 @@ impl crate::descriptor::Described for ObjectMapping {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ObjectMappingField {
     #[serde(rename = "inputField", default)]
     pub input_field: String,
@@ -24279,6 +24315,7 @@ impl crate::descriptor::Described for ObjectMappingField {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct OmniScriptPropertySetConfig {
     #[serde(
         rename = "accessibilityToggle",
@@ -25848,6 +25885,7 @@ impl crate::descriptor::Described for PeriodTypes {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PlatformActionList {
     #[serde(rename = "actionListContext")]
     pub action_list_context: PlatformActionListContext,
@@ -26126,6 +26164,7 @@ impl crate::descriptor::Described for PlatformActionListContext {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PlatformActionListItem {
     #[serde(rename = "actionName", default)]
     pub action_name: String,
@@ -26480,6 +26519,7 @@ impl crate::descriptor::Described for ProductGrouping {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-profileactionoverride.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ProfileActionOverride {
     #[serde(rename = "actionName", default)]
     pub action_name: String,
@@ -26691,6 +26731,7 @@ impl crate::descriptor::Described for ProfileActionOverride {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ProfileObjectPermissions {
     #[serde(
         rename = "allowCreate",
@@ -27047,6 +27088,7 @@ impl crate::descriptor::Described for PublicFolderAccess {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct QuickActionList {
     #[serde(rename = "quickActionListItems", default)]
     pub quick_action_list_items: Vec<QuickActionListItem>,
@@ -27119,6 +27161,7 @@ impl crate::descriptor::Described for QuickActionList {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct QuickActionListItem {
     #[serde(rename = "quickActionName", default)]
     pub quick_action_name: String,
@@ -27273,6 +27316,7 @@ impl crate::descriptor::Described for ReportSummaryType {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-roleorterritory.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct RoleOrTerritory {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -27660,6 +27704,7 @@ impl crate::descriptor::Described for SessionSecurityLevel {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-sharedto.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct SharedTo {
     #[serde(
         rename = "allCustomerPortalUsers",
@@ -28453,6 +28498,7 @@ impl crate::descriptor::Described for SortOrder {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct SynonymGroup {
     #[serde(rename = "languages", default)]
     pub languages: Vec<Language>,
@@ -28676,6 +28722,7 @@ impl crate::descriptor::Described for UiBehavior {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct UiFormulaCriterion {
     #[serde(rename = "leftValue", default)]
     pub left_value: String,
@@ -28799,6 +28846,7 @@ impl crate::descriptor::Described for UiFormulaCriterion {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct UiFormulaRule {
     #[serde(
         rename = "booleanFilter",
@@ -29358,6 +29406,7 @@ impl crate::descriptor::Described for WebStoreType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct WorkflowAction {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -29425,6 +29474,7 @@ impl crate::descriptor::Described for WorkflowAction {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct WorkflowActionReference {
     #[serde(rename = "name", default)]
     pub name: String,

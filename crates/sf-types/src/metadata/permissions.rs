@@ -2,6 +2,7 @@
 //! Permission sets, profiles, and sharing rules.
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AccessMapping {
     #[serde(rename = "accessLevel", default)]
     pub access_level: String,
@@ -149,6 +150,7 @@ impl crate::descriptor::Described for AccessMapping {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AccountSharingRuleSettings {
     #[serde(rename = "caseAccessLevel", default)]
     pub case_access_level: String,
@@ -353,6 +355,7 @@ impl crate::descriptor::Described for CategoryGroupVisibility {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct LicenseDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -728,6 +731,7 @@ impl crate::component::MetadataType for LicenseDefinition {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct LicensedCustomPermissions {
     #[serde(rename = "customPermission", default)]
     pub custom_permission: String,
@@ -830,6 +834,7 @@ impl crate::descriptor::Described for LicensedCustomPermissions {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct LoginFlow {
     #[serde(rename = "flow", default, skip_serializing_if = "Option::is_none")]
     pub flow: Option<String>,
@@ -1134,6 +1139,7 @@ impl crate::descriptor::Described for LoginFlowType {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-mutingpermissionset.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct MutingPermissionSet {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -1857,6 +1863,7 @@ impl crate::component::MetadataType for MutingPermissionSet {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-permissionset.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PermissionSet {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -2594,6 +2601,7 @@ impl crate::component::MetadataType for PermissionSet {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PermissionSetAgentAccess {
     #[serde(rename = "agentName", default)]
     pub agent_name: String,
@@ -2691,6 +2699,7 @@ impl crate::descriptor::Described for PermissionSetAgentAccess {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PermissionSetApexClassAccess {
     #[serde(rename = "apexClass", default)]
     pub apex_class: String,
@@ -2788,6 +2797,7 @@ impl crate::descriptor::Described for PermissionSetApexClassAccess {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PermissionSetApexPageAccess {
     #[serde(rename = "apexPage", default)]
     pub apex_page: String,
@@ -2885,6 +2895,7 @@ impl crate::descriptor::Described for PermissionSetApexPageAccess {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PermissionSetApplicationVisibility {
     #[serde(rename = "application", default)]
     pub application: String,
@@ -2978,6 +2989,7 @@ impl crate::descriptor::Described for PermissionSetApplicationVisibility {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PermissionSetCustomMetadataTypeAccess {
     #[serde(rename = "enabled", default)]
     pub enabled: bool,
@@ -3071,6 +3083,7 @@ impl crate::descriptor::Described for PermissionSetCustomMetadataTypeAccess {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PermissionSetCustomPermissions {
     #[serde(rename = "enabled", default)]
     pub enabled: bool,
@@ -3168,6 +3181,7 @@ impl crate::descriptor::Described for PermissionSetCustomPermissions {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PermissionSetCustomSettingAccess {
     #[serde(rename = "enabled", default)]
     pub enabled: bool,
@@ -3261,6 +3275,7 @@ impl crate::descriptor::Described for PermissionSetCustomSettingAccess {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PermissionSetEmailRoutingAddressAccess {
     #[serde(rename = "enabled", default)]
     pub enabled: bool,
@@ -3354,6 +3369,7 @@ impl crate::descriptor::Described for PermissionSetEmailRoutingAddressAccess {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PermissionSetExternalCredentialPrincipalAccess {
     #[serde(rename = "enabled", default)]
     pub enabled: bool,
@@ -3454,6 +3470,7 @@ impl crate::descriptor::Described for PermissionSetExternalCredentialPrincipalAc
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PermissionSetExternalDataSourceAccess {
     #[serde(rename = "enabled", default)]
     pub enabled: bool,
@@ -3551,6 +3568,7 @@ impl crate::descriptor::Described for PermissionSetExternalDataSourceAccess {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PermissionSetFieldPermissions {
     #[serde(rename = "editable", default)]
     pub editable: bool,
@@ -3678,6 +3696,7 @@ impl crate::descriptor::Described for PermissionSetFieldPermissions {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PermissionSetFlowAccess {
     #[serde(rename = "enabled", default)]
     pub enabled: bool,
@@ -3775,6 +3794,7 @@ impl crate::descriptor::Described for PermissionSetFlowAccess {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PermissionSetGenComputingSummaryDefAccess {
     #[serde(rename = "configName", default)]
     pub config_name: String,
@@ -3871,6 +3891,7 @@ impl crate::descriptor::Described for PermissionSetGenComputingSummaryDefAccess 
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-permissionsetgroup.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PermissionSetGroup {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -4151,6 +4172,7 @@ impl crate::component::MetadataType for PermissionSetGroup {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-permissionsetlicensedefinition.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PermissionSetLicenseDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -4432,6 +4454,7 @@ impl crate::component::MetadataType for PermissionSetLicenseDefinition {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PermissionSetLicenseDefinitionCustomObject {
     #[serde(
         rename = "allowCreate",
@@ -4622,6 +4645,7 @@ impl crate::descriptor::Described for PermissionSetLicenseDefinitionCustomObject
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PermissionSetLicenseDefinitionCustomPermission {
     #[serde(rename = "name", default)]
     pub name: String,
@@ -4690,6 +4714,7 @@ impl crate::descriptor::Described for PermissionSetLicenseDefinitionCustomPermis
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PermissionSetObjectPermissions {
     #[serde(rename = "allowCreate", default)]
     pub allow_create: bool,
@@ -4945,6 +4970,7 @@ impl crate::descriptor::Described for PermissionSetObjectPermissions {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PermissionSetRecordTypeVisibility {
     #[serde(rename = "recordType", default)]
     pub record_type: String,
@@ -5038,6 +5064,7 @@ impl crate::descriptor::Described for PermissionSetRecordTypeVisibility {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PermissionSetServicePresenceStatusAccess {
     #[serde(rename = "enabled", default)]
     pub enabled: bool,
@@ -5138,6 +5165,7 @@ impl crate::descriptor::Described for PermissionSetServicePresenceStatusAccess {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PermissionSetTabSetting {
     #[serde(rename = "tab", default)]
     pub tab: String,
@@ -5302,6 +5330,7 @@ impl crate::descriptor::Described for PermissionSetTabVisibility {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PermissionSetUserPermission {
     #[serde(rename = "enabled", default)]
     pub enabled: bool,
@@ -5402,6 +5431,7 @@ impl crate::descriptor::Described for PermissionSetUserPermission {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-profile.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct Profile {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -6146,6 +6176,7 @@ impl crate::component::MetadataType for Profile {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ProfileAgentAccess {
     #[serde(rename = "agentName", default)]
     pub agent_name: String,
@@ -6242,6 +6273,7 @@ impl crate::descriptor::Described for ProfileAgentAccess {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ProfileApexClassAccess {
     #[serde(rename = "apexClass", default)]
     pub apex_class: String,
@@ -6339,6 +6371,7 @@ impl crate::descriptor::Described for ProfileApexClassAccess {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ProfileApexPageAccess {
     #[serde(rename = "apexPage", default)]
     pub apex_page: String,
@@ -6436,6 +6469,7 @@ impl crate::descriptor::Described for ProfileApexPageAccess {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ProfileApiOptions {
     #[serde(rename = "project", default)]
     pub project: serde_json::Value,
@@ -6534,6 +6568,7 @@ impl crate::descriptor::Described for ProfileApiOptions {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ProfileApplicationVisibility {
     #[serde(rename = "application", default)]
     pub application: String,
@@ -6654,6 +6689,7 @@ impl crate::descriptor::Described for ProfileApplicationVisibility {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ProfileCategoryGroupVisibility {
     #[serde(rename = "dataCategories", default)]
     pub data_categories: Vec<String>,
@@ -6786,6 +6822,7 @@ impl crate::descriptor::Described for ProfileCategoryGroupVisibility {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ProfileCustomMetadataTypeAccess {
     #[serde(rename = "enabled", default)]
     pub enabled: bool,
@@ -6879,6 +6916,7 @@ impl crate::descriptor::Described for ProfileCustomMetadataTypeAccess {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ProfileCustomPermissions {
     #[serde(rename = "enabled", default)]
     pub enabled: bool,
@@ -6976,6 +7014,7 @@ impl crate::descriptor::Described for ProfileCustomPermissions {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ProfileCustomSettingAccess {
     #[serde(rename = "enabled", default)]
     pub enabled: bool,
@@ -7073,6 +7112,7 @@ impl crate::descriptor::Described for ProfileCustomSettingAccess {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ProfileExternalDataSourceAccess {
     #[serde(rename = "enabled", default)]
     pub enabled: bool,
@@ -7170,6 +7210,7 @@ impl crate::descriptor::Described for ProfileExternalDataSourceAccess {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ProfileFieldLevelSecurity {
     #[serde(rename = "editable", default)]
     pub editable: bool,
@@ -7324,6 +7365,7 @@ impl crate::descriptor::Described for ProfileFieldLevelSecurity {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ProfileFlowAccess {
     #[serde(rename = "enabled", default)]
     pub enabled: bool,
@@ -7420,6 +7462,7 @@ impl crate::descriptor::Described for ProfileFlowAccess {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ProfileGenComputingSummaryDefAccess {
     #[serde(rename = "configName", default)]
     pub config_name: String,
@@ -7513,6 +7556,7 @@ impl crate::descriptor::Described for ProfileGenComputingSummaryDefAccess {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ProfileLayoutAssignment {
     #[serde(rename = "layout", default)]
     pub layout: String,
@@ -7614,6 +7658,7 @@ impl crate::descriptor::Described for ProfileLayoutAssignment {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ProfileLoginHours {
     #[serde(rename = "fridayEnd", default, skip_serializing_if = "Option::is_none")]
     pub friday_end: Option<String>,
@@ -8030,6 +8075,7 @@ impl crate::descriptor::Described for ProfileLoginHours {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ProfileLoginIpRange {
     #[serde(
         rename = "description",
@@ -8157,6 +8203,7 @@ impl crate::descriptor::Described for ProfileLoginIpRange {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-profilepasswordpolicy.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ProfilePasswordPolicy {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -8563,6 +8610,7 @@ impl crate::component::MetadataType for ProfilePasswordPolicy {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ProfileRecordTypeVisibility {
     #[serde(rename = "default", default)]
     pub default: bool,
@@ -8715,6 +8763,7 @@ impl crate::descriptor::Described for ProfileRecordTypeVisibility {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ProfileServicePresenceStatusAccess {
     #[serde(rename = "enabled", default)]
     pub enabled: bool,
@@ -8818,6 +8867,7 @@ impl crate::descriptor::Described for ProfileServicePresenceStatusAccess {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-profilesessionsetting.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ProfileSessionSetting {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -9095,6 +9145,7 @@ impl crate::component::MetadataType for ProfileSessionSetting {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ProfileTabVisibility {
     #[serde(rename = "tab", default)]
     pub tab: String,
@@ -9193,6 +9244,7 @@ impl crate::descriptor::Described for ProfileTabVisibility {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ProfileUserPermission {
     #[serde(rename = "enabled", default)]
     pub enabled: bool,
@@ -9355,6 +9407,7 @@ impl crate::descriptor::Described for PsldComponentAccess {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-restrictionrule.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct RestrictionRule {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -9677,6 +9730,7 @@ impl crate::component::MetadataType for RestrictionRule {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-role.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct Role {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -9970,6 +10024,7 @@ impl crate::component::MetadataType for Role {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-sharingbaserule.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct SharingBaseRule {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -10179,6 +10234,7 @@ impl crate::descriptor::Described for SharingBaseRule {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct SharingCriteriaRule {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -10478,6 +10534,7 @@ impl crate::component::MetadataType for SharingCriteriaRule {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct SharingGuestRule {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -10776,6 +10833,7 @@ impl crate::component::MetadataType for SharingGuestRule {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct SharingOwnerRule {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -11019,6 +11077,7 @@ impl crate::component::MetadataType for SharingOwnerRule {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-sharingrules.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct SharingRules {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -11215,6 +11274,7 @@ impl crate::component::MetadataType for SharingRules {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-sharingset.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct SharingSet {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -11429,6 +11489,7 @@ impl crate::component::MetadataType for SharingSet {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct SharingTerritoryRule {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,

@@ -28,7 +28,7 @@ crate::descriptor::version_table! {
         "MeetingPlaybookDefinition" 67 68, "MessagingMobileAppChannelButton" 68 68,
         "MessagingMobileAppChannelButtonSet" 68 68, "MktHierGrpNodeRuleDef" 68 68,
         "MobileAppNewsflashTopic" 68 68, "OrchestrationPlanCtxMapping" 67 68,
-        "PlatformEventMigration" 67 68, "PrivacySettings" 68 68, "RecLifecyclCompanCpblDef" 68 68,
+        "PlatformEventMigration" 67 68, "RecLifecyclCompanCpblDef" 68 68,
         "RecLifecyclCompanDef" 68 68, "RegltCntntActnDef" 68 68, "RegltCntntActnTgtDef" 68 68,
         "RegltCntntPolicyDef" 68 68, "RegltCntntProcDef" 68 68, "RegltCntntProcStsDef" 68 68,
         "RegltCntntRoleDef" 68 68, "RegltCntntStsDef" 68 68, "RegltCntntTypeRoleDef" 68 68,

@@ -2,6 +2,7 @@
 //! Quick Actions, Global Actions, Action Links.
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ActionLauncherItemDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -361,6 +362,7 @@ impl crate::descriptor::Described for ActionLinkExecutionsAllowed {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-actionlinkgrouptemplate.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ActionLinkGroupTemplate {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -692,6 +694,7 @@ impl crate::descriptor::Described for ActionLinkHttpMethod {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ActionLinkTemplate {
     #[serde(rename = "actionUrl", default)]
     pub action_url: String,
@@ -1262,6 +1265,7 @@ impl crate::descriptor::Described for ActionSubtype {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FieldOverride {
     #[serde(rename = "field", default)]
     pub field: String,
@@ -1576,6 +1580,7 @@ impl crate::descriptor::Described for PlatformActionGroupCategory {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-quickaction.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct QuickAction {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -2582,6 +2587,7 @@ impl crate::descriptor::Described for QuickActionLabel {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct QuickActionLayout {
     #[serde(rename = "layoutSectionStyle")]
     pub layout_section_style: crate::common::LayoutSectionStyle,
@@ -2693,6 +2699,7 @@ impl crate::descriptor::Described for QuickActionLayout {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct QuickActionLayoutColumn {
     #[serde(rename = "quickActionLayoutItems", default)]
     pub quick_action_layout_items: Vec<QuickActionLayoutItem>,
@@ -2767,6 +2774,7 @@ impl crate::descriptor::Described for QuickActionLayoutColumn {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct QuickActionLayoutItem {
     #[serde(
         rename = "emptySpace",
@@ -2964,6 +2972,7 @@ impl crate::descriptor::Described for QuickActionModalSize {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct QuickActionSendEmailOptions {
     #[serde(
         rename = "defaultEmailTemplateName",

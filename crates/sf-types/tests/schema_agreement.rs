@@ -2,9 +2,9 @@
 //! the retrieved documents, validates, and a value of the wrong kind or a missing required key
 //! is refused by both.
 //!
-//! They do not agree on an undeclared key: the reader refuses it and the schema, which states
-//! no `additionalProperties`, admits it. The documentation of `schema_registry` says so, and
-//! one ignored test states the agreement that would remove the difference.
+//! An undeclared key is refused by both: the schema of a struct states
+//! `additionalProperties: false`. A record of `sobjects` reads a response of the REST API, and
+//! both admit its other keys.
 
 #![cfg(all(
     feature = "schemars",
@@ -218,23 +218,27 @@ fn a_value_of_the_wrong_kind_is_refused_by_both() {
     }
 }
 
-/// What the reader refuses is the same for every type here; the schema's side of it is the
-/// ignored test below.
 #[test]
-fn an_undeclared_key_is_refused_by_the_reader() {
+fn an_undeclared_key_is_refused_by_both() {
     let mut nested_cases = 0;
     for sample in samples() {
         // A record reads the response of the REST API, whose other keys it may hold.
         if sample.type_name == "PermissionSetAssignment" {
             continue;
         }
+        let validator = validator(sample.type_name);
         for nested in [false, true] {
             let mut changed = sample.documents[0].clone();
             if add_undeclared_key(&mut changed, nested) {
                 nested_cases += usize::from(nested);
                 assert!(
                     (sample.error)(&changed).is_some(),
-                    "{}: {changed}",
+                    "reader, {}: {changed}",
+                    sample.type_name
+                );
+                assert!(
+                    !validator.is_valid(&changed),
+                    "schema, {}: {changed}",
                     sample.type_name
                 );
             }
@@ -244,17 +248,14 @@ fn an_undeclared_key_is_refused_by_the_reader() {
 }
 
 #[test]
-#[ignore = "documented difference: the schemas state no additionalProperties, so admit keys the reader refuses"]
-fn an_undeclared_key_is_refused_by_the_schema() {
+fn a_record_admits_another_key_in_both() {
     for sample in samples() {
+        if sample.type_name != "PermissionSetAssignment" {
+            continue;
+        }
         let mut changed = sample.documents[0].clone();
         assert!(add_undeclared_key(&mut changed, false));
-        if (sample.error)(&changed).is_some() {
-            assert!(
-                !validator(sample.type_name).is_valid(&changed),
-                "{}",
-                sample.type_name
-            );
-        }
+        assert_eq!((sample.error)(&changed), None);
+        assert!(validator(sample.type_name).is_valid(&changed));
     }
 }

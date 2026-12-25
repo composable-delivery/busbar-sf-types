@@ -2,6 +2,7 @@
 //! OmniStudio, FlexiPages, OmniScripts, and DataRaptors.
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ComponentInstance {
     #[serde(rename = "componentInstanceProperties", default)]
     pub component_instance_properties: Vec<ComponentInstanceProperty>,
@@ -161,6 +162,7 @@ impl crate::descriptor::Described for ComponentInstance {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ComponentInstanceProperty {
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
@@ -303,6 +305,7 @@ impl crate::descriptor::Described for ComponentInstanceProperty {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ComponentInstancePropertyList {
     #[serde(rename = "valueListItems", default)]
     pub value_list_items: Vec<ComponentInstancePropertyListItem>,
@@ -376,6 +379,7 @@ impl crate::descriptor::Described for ComponentInstancePropertyList {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ComponentInstancePropertyListItem {
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<String>,
@@ -532,6 +536,7 @@ impl crate::descriptor::Described for ComponentInstancePropertyTypeEnum {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FieldInstance {
     #[serde(rename = "fieldInstanceProperties", default)]
     pub field_instance_properties: Vec<FieldInstanceProperty>,
@@ -691,6 +696,7 @@ impl crate::descriptor::Described for FieldInstance {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FieldInstanceProperty {
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
@@ -788,6 +794,7 @@ impl crate::descriptor::Described for FieldInstanceProperty {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-flexipage.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlexiPage {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -1151,6 +1158,7 @@ impl crate::component::MetadataType for FlexiPage {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlexiPageEvent {
     #[serde(rename = "sourceName", default)]
     pub source_name: String,
@@ -1300,6 +1308,7 @@ impl crate::descriptor::Described for FlexiPageEvent {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlexiPageEventPropertyMapping {
     #[serde(rename = "name", default)]
     pub name: String,
@@ -1397,6 +1406,7 @@ impl crate::descriptor::Described for FlexiPageEventPropertyMapping {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlexiPageEventSourceProperty {
     #[serde(rename = "name", default)]
     pub name: String,
@@ -1494,6 +1504,7 @@ impl crate::descriptor::Described for FlexiPageEventSourceProperty {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlexiPageEventTarget {
     #[serde(rename = "mappings", default)]
     pub mappings: Vec<FlexiPageEventPropertyMapping>,
@@ -1673,6 +1684,7 @@ impl crate::descriptor::Described for FlexiPageEventTarget {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlexiPageEventTargetProperty {
     #[serde(rename = "name", default)]
     pub name: String,
@@ -1770,6 +1782,7 @@ impl crate::descriptor::Described for FlexiPageEventTargetProperty {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlexiPageRegion {
     #[serde(
         rename = "appendable",
@@ -2186,6 +2199,7 @@ impl crate::descriptor::Described for FlexiPageRegionType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlexiPageTemplateInstance {
     #[serde(rename = "name", default)]
     pub name: String,
@@ -2664,6 +2678,7 @@ impl crate::descriptor::Described for FlexipageEventTargetTypeEnum {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ItemInstance {
     #[serde(
         rename = "componentInstance",
@@ -2830,6 +2845,7 @@ impl crate::descriptor::Described for OmniAnalyticsComponentType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct OmniExtTrackingEventDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -3137,6 +3153,7 @@ impl crate::component::MetadataType for OmniExtTrackingEventDef {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct OmniTrackingComponentDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,

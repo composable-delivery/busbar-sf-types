@@ -72,6 +72,7 @@ impl crate::descriptor::Described for AsyncRequestState {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/result-objects/meta-asyncresult.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AsyncResult {
     #[serde(rename = "done", default)]
     pub done: bool,
@@ -251,6 +252,7 @@ impl crate::descriptor::Described for AsyncResult {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/result-objects/meta-canceldeployresult.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct CancelDeployResult {
     #[serde(rename = "done", default)]
     pub done: bool,
@@ -347,6 +349,7 @@ impl crate::descriptor::Described for CancelDeployResult {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct CodeCoverageResult {
     #[serde(rename = "dmlInfo", default)]
     pub dml_info: Vec<CodeLocation>,
@@ -698,6 +701,7 @@ impl crate::descriptor::Described for CodeCoverageResult {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct CodeCoverageWarning {
     #[serde(rename = "id", default)]
     pub id: String,
@@ -841,6 +845,7 @@ impl crate::descriptor::Described for CodeCoverageWarning {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct CodeLocation {
     #[serde(rename = "column", default)]
     pub column: i32,
@@ -987,6 +992,7 @@ impl crate::descriptor::Described for CodeLocation {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/result-objects/meta-deleteresult.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DeleteResult {
     #[serde(rename = "errors", default)]
     pub errors: Vec<Error>,
@@ -1106,6 +1112,7 @@ impl crate::descriptor::Described for DeleteResult {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DeployDetails {
     #[serde(rename = "componentFailures", default)]
     pub component_failures: Vec<DeployMessage>,
@@ -1262,6 +1269,7 @@ impl crate::descriptor::Described for DeployDetails {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DeployExtensionResult {
     #[serde(rename = "message", default, skip_serializing_if = "Option::is_none")]
     pub message: Option<String>,
@@ -1451,6 +1459,7 @@ impl crate::descriptor::Described for DeployExtensionStatus {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DeployMessage {
     #[serde(rename = "changed", default)]
     pub changed: bool,
@@ -1845,6 +1854,7 @@ impl crate::descriptor::Described for DeployMessage {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DeployNotification {
     #[serde(rename = "messageCode", default)]
     pub message_code: String,
@@ -2008,6 +2018,7 @@ impl crate::descriptor::Described for DeployProblemType {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/result-objects/meta-deployresult.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DeployResult {
     #[serde(
         rename = "canceledBy",
@@ -2902,6 +2913,7 @@ impl crate::descriptor::Described for DeployStatus {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DescribeMetadataObject {
     #[serde(rename = "childXmlNames", default)]
     pub child_xml_names: Vec<String>,
@@ -3105,6 +3117,7 @@ impl crate::descriptor::Described for DescribeMetadataObject {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/result-objects/meta-describemeta-result.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DescribeMetadataResult {
     #[serde(rename = "metadataObjects", default)]
     pub metadata_objects: Vec<DescribeMetadataObject>,
@@ -3270,6 +3283,7 @@ impl crate::descriptor::Described for DescribeMetadataResult {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/result-objects/meta-describevaluetyperesult.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DescribeValueTypeResult {
     #[serde(rename = "apiCreatable", default)]
     pub api_creatable: bool,
@@ -3469,6 +3483,7 @@ impl crate::descriptor::Described for DescribeValueTypeResult {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/result-objects/meta-error.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct Error {
     #[serde(rename = "extendedErrorDetails", default)]
     pub extended_error_details: Vec<ExtendedErrorDetails>,
@@ -9638,6 +9653,7 @@ impl crate::descriptor::Described for ExtendedErrorCode {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ExtendedErrorDetails {
     #[serde(rename = "extendedErrorCode")]
     pub extended_error_code: ExtendedErrorCode,
@@ -9714,6 +9730,7 @@ impl crate::descriptor::Described for ExtendedErrorDetails {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FileProperties {
     #[serde(rename = "createdById", default)]
     pub created_by_id: String,
@@ -10060,6 +10077,7 @@ impl crate::descriptor::Described for FileProperties {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowCoverageResult {
     #[serde(rename = "elementsNotCovered", default)]
     pub elements_not_covered: Vec<String>,
@@ -10296,6 +10314,7 @@ impl crate::descriptor::Described for FlowCoverageResult {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlowCoverageWarning {
     #[serde(rename = "flowId", default, skip_serializing_if = "Option::is_none")]
     pub flow_id: Option<String>,
@@ -10446,6 +10465,7 @@ impl crate::descriptor::Described for FlowCoverageWarning {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/utility-calls/meta-listmetadataquery.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ListMetadataQuery {
     #[serde(
         rename = "definition",
@@ -10754,6 +10774,7 @@ impl crate::descriptor::Described for LogCategoryLevel {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct LogInfo {
     #[serde(rename = "category")]
     pub category: LogCategory,
@@ -10937,6 +10958,7 @@ impl crate::descriptor::Described for ManageableState {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PicklistEntry {
     #[serde(rename = "active", default)]
     pub active: bool,
@@ -11106,6 +11128,7 @@ impl crate::descriptor::Described for PicklistEntry {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/result-objects/meta-readresult.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ReadResult {
     #[serde(rename = "records", default)]
     pub records: Vec<crate::common::Metadata>,
@@ -11178,6 +11201,7 @@ impl crate::descriptor::Described for ReadResult {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct RetrieveMessage {
     #[serde(rename = "fileName", default)]
     pub file_name: String,
@@ -11277,6 +11301,7 @@ impl crate::descriptor::Described for RetrieveMessage {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/file-based-calls/meta-retrieve-request.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct RetrieveRequest {
     #[serde(rename = "apiVersion", default)]
     #[cfg_attr(
@@ -11498,6 +11523,7 @@ impl crate::descriptor::Described for RetrieveRequest {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/result-objects/meta-retrieveresult.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct RetrieveResult {
     #[serde(rename = "done", default)]
     pub done: bool,
@@ -11850,6 +11876,7 @@ impl crate::descriptor::Described for RetrieveStatus {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct RunTestFailure {
     #[serde(rename = "id", default)]
     pub id: String,
@@ -12199,6 +12226,7 @@ impl crate::descriptor::Described for RunTestFailure {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct RunTestSuccess {
     #[serde(rename = "id", default)]
     pub id: String,
@@ -12442,6 +12470,7 @@ impl crate::descriptor::Described for RunTestSuccess {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct RunTestsResult {
     #[serde(rename = "apexLogId", default, skip_serializing_if = "Option::is_none")]
     pub apex_log_id: Option<String>,
@@ -12751,6 +12780,7 @@ impl crate::descriptor::Described for RunTestsResult {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/result-objects/meta-saveresult.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct SaveResult {
     #[serde(rename = "errors", default)]
     pub errors: Vec<Error>,
@@ -15709,6 +15739,7 @@ impl crate::descriptor::Described for StatusCode {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/result-objects/meta-upsertresult.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct UpsertResult {
     #[serde(rename = "created", default)]
     pub created: bool,
@@ -15851,6 +15882,7 @@ impl crate::descriptor::Described for UpsertResult {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ValueTypeField {
     #[serde(rename = "fields", default)]
     pub fields: Vec<ValueTypeField>,
