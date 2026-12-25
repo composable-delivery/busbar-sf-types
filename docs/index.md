@@ -95,10 +95,15 @@ One task on each page.
 
 - [Read and write a metadata document](./how-to/read-and-write-a-document.md)
 - [Change a document and keep the rest as written](./how-to/change-a-document.md)
+- [Compare two copies of a component](./how-to/compare-two-copies-of-a-component.md)
 - [Build a component in Rust](./how-to/build-a-component.md)
 - [Parse a document by the name of its type](./how-to/parse-by-type-name.md)
 - [Look up a metadata type](./how-to/look-up-a-metadata-type.md)
+- [Check what an org does not declare](./how-to/check-what-an-org-declares.md)
+- [Find the scratch org features your metadata needs](./how-to/find-scratch-org-requirements.md)
 - [Check a document as an API version](./how-to/check-as-an-api-version.md)
+- [Check JSON against the schema of a metadata type](./how-to/check-json-against-a-schema.md)
+- [Read query results into typed records](./how-to/read-query-results-into-records.md)
 - [Choose Cargo features](./how-to/choose-features.md)
 - [Upgrade from 0.0.1](./how-to/upgrade-from-0-0-1.md)
 

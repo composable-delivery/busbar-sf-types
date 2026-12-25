@@ -10,6 +10,8 @@ description = "Typed Salesforce Metadata API, settings and packaging types with 
 readme = "README.md"
 keywords = ["salesforce", "metadata", "types", "xml", "serde"]
 categories = ["api-bindings", "development-tools", "encoding"]
+# The examples are published, as the tests are, although most read the fixtures and so run only
+# in a checkout of the repository: nothing that builds the package compiles them.
 exclude = ["tests/fixtures/**"]
 
 [dependencies]

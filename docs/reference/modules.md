@@ -33,6 +33,21 @@ The crate is `busbar-sf-types`, imported as `busbar_sf_types`. This page is a ma
 | `schema_registry` | The JSON Schema of each enabled type, by name | `schemars` |
 | `prelude` | The traits and every enabled generated type, for a glob import | always |
 
+## How-to guides by module
+
+| Module | Guide |
+|---|---|
+| `metadata`, `traits` | [Read and write a metadata document](../how-to/read-and-write-a-document.md), [Choose Cargo features](../how-to/choose-features.md) |
+| `document` | [Change a document and keep the rest as written](../how-to/change-a-document.md) |
+| `dyn_component` | [Parse a document by the name of its type](../how-to/parse-by-type-name.md) |
+| `descriptor` | [Check what an org does not declare](../how-to/check-what-an-org-declares.md), [Find the scratch org features your metadata needs](../how-to/find-scratch-org-requirements.md), [Check a document as an API version](../how-to/check-as-an-api-version.md) |
+| `registry` | [Look up a metadata type](../how-to/look-up-a-metadata-type.md) |
+| `canonical` | [Compare two copies of a component](../how-to/compare-two-copies-of-a-component.md) |
+| `schema_registry` | [Check JSON against the schema of a metadata type](../how-to/check-json-against-a-schema.md) |
+| `sobjects`, `record_id`, `values` | [Read query results into typed records](../how-to/read-query-results-into-records.md) |
+
+A setter of the `builders` feature is a method of the type it sets; [Build a component in Rust](../how-to/build-a-component.md) shows them.
+
 ## The crate root
 
 Every generated type whose Rust name no other generated type has is exported at the crate root, behind the feature of its module: `busbar_sf_types::ApexClass` and `busbar_sf_types::metadata::apex::ApexClass` are one type. A type that shares its name with a type of another module is named by its module path only.

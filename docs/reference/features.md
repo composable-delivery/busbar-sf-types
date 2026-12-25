@@ -41,6 +41,23 @@ Minimum supported Rust version: 1.94.
 
 `descriptor::catalog().features()` returns the features the generator writes, which are the categories, `all-types`, `api-versions` and `scratch-org-requirements`, each with the features it enables. It does not list the hand-written ones, such as `full` or `registry`. Each `TypeDescriptor` names the feature of its type.
 
+## How-to guides by feature
+
+| Feature | Guide |
+|---|---|
+| a category feature, `all-types` | [Choose Cargo features](../how-to/choose-features.md) |
+| none: typed reads and writes | [Read and write a metadata document](../how-to/read-and-write-a-document.md) |
+| none: `Document` | [Change a document and keep the rest as written](../how-to/change-a-document.md) |
+| `dyn-component` | [Parse a document by the name of its type](../how-to/parse-by-type-name.md) |
+| `registry` | [Look up a metadata type](../how-to/look-up-a-metadata-type.md) |
+| `metadata_api` with `registry` | [Check what an org does not declare](../how-to/check-what-an-org-declares.md) |
+| `scratch-org-requirements` | [Find the scratch org features your metadata needs](../how-to/find-scratch-org-requirements.md) |
+| `api-versions` | [Check a document as an API version](../how-to/check-as-an-api-version.md) |
+| `canonical` | [Compare two copies of a component](../how-to/compare-two-copies-of-a-component.md) |
+| `builders` | [Build a component in Rust](../how-to/build-a-component.md) |
+| `schemars` | [Check JSON against the schema of a metadata type](../how-to/check-json-against-a-schema.md) |
+| `sobject-…`, `all-sobjects` | [Read query results into typed records](../how-to/read-query-results-into-records.md) |
+
 ## Feature groups
 
 - `all-types`: every generated metadata, settings and packaging type category. It enables no capability feature.

@@ -420,6 +420,8 @@ The doc comment of each generated type that the Metadata API Developer Guide doc
 
 The crate documentation is a front page with the modules, the features and examples that are compiled as tests, and the README's examples are compiled too. The documentation on docs.rs is built with `all-types` and the features named in the manifest, and without `schemars`, whose derives take the build past the memory docs.rs allows; 0.0.1 asked docs.rs for every feature.
 
+`examples/` has an example for each how-to guide, and the code blocks of the guides are regions of them. CI runs each example with its required features. Most read the test fixtures, which the published package does not hold.
+
 ## Corrected: declared from what an org returns
 
 Retrieves of one org at API 66.0, 67.0 and 68.0 hold documents that the TypeScript declarations do not describe. 0.0.2 declares what they hold:
