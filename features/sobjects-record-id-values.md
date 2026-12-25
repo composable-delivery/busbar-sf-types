@@ -15,6 +15,7 @@ changed:
   - { release: 0.0.2, pr: 129, summary: "text module (ObjectName, FieldPath, Formula) and sf-typegen/schema/text-kinds.toml type 17 string fields of generated metadata" }
   - { release: 0.0.2, pr: pending, summary: "full now enables it: full is every feature of the crate, checked by sf-typegen/tests/it/feature_groups.rs" }
   - { release: 0.0.2, pr: pending, summary: "all-sobjects groups the ten sobject-* features" }
+  - { release: 0.0.2, pr: pending, summary: "PermissionSet and NewPermissionSet have a generated reader, so they compile in debug builds at the default stack size" }
 docs:
   - docs/how-to/read-query-results-into-records.md
   - CHANGES-0.0.2.md
