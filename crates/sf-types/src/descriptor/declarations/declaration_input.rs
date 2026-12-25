@@ -77,8 +77,8 @@ impl DeclarationInput {
 
     /// Returns the version that the `package.json` of a package states.
     ///
-    /// It is `None` for a package whose `package.json` the generator was not given, and for
-    /// every input that is not a [`Package`](DeclarationInputKind::Package).
+    /// It is `None` for a package the table states no version for, and for every input that
+    /// is not a [`Package`](DeclarationInputKind::Package).
     #[must_use]
     pub const fn version(&self) -> Option<&'static str> {
         self.version

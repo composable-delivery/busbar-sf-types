@@ -50,6 +50,37 @@ struct Stated {
     values: &'static [(&'static str, DeclarationSource)],
 }
 
+impl Stated {
+    /// What a table of the rows `types`, sorted by module and Rust name, and of the default
+    /// source `default` states of the generated type `rust_name` of `module`: its row, or
+    /// without one that `default` declared it with all of its fields and values. `None` when
+    /// the type has no row and the table states no default.
+    fn of(
+        types: &'static [TypeDeclaration],
+        default: Option<DeclarationSource>,
+        module: &str,
+        rust_name: &str,
+    ) -> Option<Self> {
+        let key = (module, rust_name);
+        let row = types
+            .binary_search_by(|row| (row.module, row.rust_name).cmp(&key))
+            .ok()
+            .and_then(|found| types.get(found));
+        match row {
+            Some(row) => Some(Self {
+                declared_by: row.declared_by,
+                fields: row.fields,
+                values: row.values,
+            }),
+            None => Some(Self {
+                declared_by: default?,
+                fields: &[],
+                values: &[],
+            }),
+        }
+    }
+}
+
 /// The declaring input of a type, of its fields and of its enum values. Only the
 /// `declaration-sources` feature has these methods.
 ///
@@ -69,23 +100,7 @@ impl TypeDescriptor {
         if types.get(found).copied() != Some(self) {
             return None;
         }
-        let key = (self.module, self.rust_name);
-        let row = TYPES
-            .binary_search_by(|row| (row.module, row.rust_name).cmp(&key))
-            .ok()
-            .and_then(|found| TYPES.get(found));
-        match row {
-            Some(row) => Some(Stated {
-                declared_by: row.declared_by,
-                fields: row.fields,
-                values: row.values,
-            }),
-            None => Some(Stated {
-                declared_by: DEFAULT?,
-                fields: &[],
-                values: &[],
-            }),
-        }
+        Stated::of(TYPES, DEFAULT, self.module, self.rust_name)
     }
 
     /// Returns the input that declared this type, or `None` for a descriptor of no type that
@@ -221,32 +236,116 @@ mod tests {
     }
 
     #[test]
-    fn a_descriptor_that_only_shares_the_names_of_a_generated_type_has_no_declaration() {
-        let Some(generated) = catalog()
-            .types()
-            .iter()
-            .copied()
-            .find(|t| !t.fields.is_empty())
-        else {
-            panic!("the catalog has a type with a field");
+    fn without_a_default_a_type_has_a_declaration_only_when_it_has_a_row() {
+        let lookup = |module: &str, rust_name: &str| {
+            Stated::of(
+                without_default::TYPES,
+                without_default::DEFAULT,
+                module,
+                rust_name,
+            )
         };
-        assert!(generated.declared_by().is_some());
-        // The same Salesforce name, kind, module, feature and Rust name, and no field.
-        let impostor = TypeDescriptor::new(
-            generated.rust_name,
-            generated.salesforce_name,
-            generated.kind,
-            generated.module,
-            generated.feature,
-        );
-        assert_ne!(impostor, *generated);
-        assert_eq!(impostor.declared_by(), None);
-        let field = generated.fields.first().expect("a field");
-        assert!(generated.field_declaration(field.wire_name()).is_some());
-        assert_eq!(impostor.field_declaration(field.wire_name()), None);
-        // A copy that is equal in every part is the type's descriptor.
-        let copy = *generated;
-        assert_eq!(copy.declared_by(), generated.declared_by());
+        let [input] = without_default::INPUTS else {
+            panic!("the table has one input");
+        };
+        let widget = lookup("example", "Widget").expect("the type has a row");
+        assert!(std::ptr::eq(widget.declared_by.input(), input));
+        assert!(widget.fields.is_empty());
+        assert!(widget.values.is_empty());
+        // No row, and no default to have declared them.
+        for (module, rust_name) in [
+            ("example", "Gadget"),
+            ("other", "Widget"),
+            ("example", "widget"),
+            ("", ""),
+        ] {
+            assert!(lookup(module, rust_name).is_none(), "{module}::{rust_name}");
+        }
+    }
+
+    /// A table of two inputs whose default is the first, and a row for the one type the
+    /// second declared.
+    mod with_default {
+        crate::descriptor::declaration_statics! {
+            inputs {
+                package "@zz/widgets" "1.2.3", declaration_directory "tools/declarations",
+            }
+            default 0
+            types {
+                "example" "Widget" 1,
+            }
+        }
+    }
+
+    #[test]
+    fn with_a_default_a_type_without_a_row_is_declared_by_the_default() {
+        let lookup = |module: &str, rust_name: &str| {
+            Stated::of(
+                with_default::TYPES,
+                with_default::DEFAULT,
+                module,
+                rust_name,
+            )
+        };
+        let [package, directory] = with_default::INPUTS else {
+            panic!("the table has two inputs");
+        };
+        let widget = lookup("example", "Widget").expect("the type has a row");
+        assert!(std::ptr::eq(widget.declared_by.input(), directory));
+        let gadget = lookup("example", "Gadget").expect("the default declared it");
+        assert!(std::ptr::eq(gadget.declared_by.input(), package));
+        assert_eq!(Some(gadget.declared_by), with_default::DEFAULT);
+        assert!(gadget.fields.is_empty());
+        assert!(gadget.values.is_empty());
+    }
+
+    #[test]
+    fn a_descriptor_that_only_shares_the_names_of_a_generated_type_has_no_declaration() {
+        // Every type of the catalog is gated on a feature, so a build with no category
+        // feature has none to share names with.
+        let mut with_a_field = 0_usize;
+        for generated in catalog().types().iter().copied() {
+            let name = generated.rust_name;
+            assert!(generated.declared_by().is_some(), "{name}");
+            // The same Salesforce name, kind, module and Rust name, behind another feature.
+            let elsewhere = TypeDescriptor::new(
+                generated.rust_name,
+                generated.salesforce_name,
+                generated.kind,
+                generated.module,
+                "a-feature-of-no-generated-type",
+            );
+            assert_ne!(elsewhere, *generated, "{name}");
+            assert_eq!(elsewhere.declared_by(), None, "{name}");
+            // A copy that is equal in every part is the type's descriptor.
+            let copy = *generated;
+            assert_eq!(copy.declared_by(), generated.declared_by(), "{name}");
+            let Some(field) = generated.fields.first() else {
+                continue;
+            };
+            with_a_field += 1;
+            // The same names, kind and feature, and no field.
+            let fieldless = TypeDescriptor::new(
+                generated.rust_name,
+                generated.salesforce_name,
+                generated.kind,
+                generated.module,
+                generated.feature,
+            );
+            assert_ne!(fieldless, *generated, "{name}");
+            assert_eq!(fieldless.declared_by(), None, "{name}");
+            assert!(
+                generated.field_declaration(field.wire_name()).is_some(),
+                "{name}"
+            );
+            assert_eq!(
+                fieldless.field_declaration(field.wire_name()),
+                None,
+                "{name}"
+            );
+        }
+        // Whenever a type is compiled in, one with a field is: no feature compiles enums alone.
+        assert_eq!(with_a_field > 0, !catalog().types().is_empty());
     }
 
     #[test]
