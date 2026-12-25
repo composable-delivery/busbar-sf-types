@@ -1552,11 +1552,15 @@ fn declaration_table(facts: &DeclarationFacts) -> String {
     };
     // Without a default, the table states none and has a row for every type.
     let default = facts.default_declarer();
+    let rows = match default {
+        Some(_) => "A type that the default input declared has no row",
+        None => "Every type has a row",
+    };
     let mut text = format!(
         "//{GENERATED}\n//! The inputs of the generator, and the input that declared each \
-         generated type, field and enum value.\n//! A type that the default input declared \
-         has no row, and a row states a field or a value only where\n//! its input is not \
-         the type's or an input revised it.\ncrate::descriptor::declaration_statics! {{\n"
+         generated type, field and enum value.\n//! {rows}, and a row states a field or a \
+         value only where\n//! its input is not the type's or an input revised \
+         it.\ncrate::descriptor::declaration_statics! {{\n"
     );
     section(
         &mut text,
@@ -1729,11 +1733,16 @@ mod tests {
         }
     }
 
-    /// The lines of the table of `facts` after its three comment lines and the line that
-    /// opens the invocation.
+    /// The first doc line of every table.
+    const FIRST_DOC_LINE: &str = "//! The inputs of the generator, and the input that declared \
+                                  each generated type, field and enum value.";
+
+    /// The lines of the table of `facts` after its generated-file line.
     fn table_lines(facts: &DeclarationFacts) -> Vec<String> {
         let text = declaration_table(facts);
-        text.lines().skip(5).map(str::to_owned).collect()
+        let mut lines = text.lines();
+        assert_eq!(lines.next(), Some(format!("//{GENERATED}").as_str()));
+        lines.map(str::to_owned).collect()
     }
 
     #[test]
@@ -1746,9 +1755,46 @@ mod tests {
         assert_eq!(
             table_lines(&facts),
             [
+                FIRST_DOC_LINE,
+                "//! Every type has a row, and a row states a field or a value only where",
+                "//! its input is not the type's or an input revised it.",
+                "crate::descriptor::declaration_statics! {",
                 "    inputs {",
                 "        generator \"sf-typegen\",",
                 "    }",
+                "    types {}",
+                "}"
+            ]
+        );
+    }
+
+    #[test]
+    fn a_table_with_a_default_says_that_a_type_of_the_default_has_no_row() {
+        let facts = DeclarationFacts {
+            inputs: vec![input(InputKind::Package, "@zz/widgets")],
+            types: vec![TypeRow {
+                module: "uncategorized".to_owned(),
+                rust_name: "ZzWidget".to_owned(),
+                salesforce_name: Some("ZzWidget".to_owned()),
+                declared_by: Declarer {
+                    input: 0,
+                    basis: None,
+                },
+                fields: BTreeMap::new(),
+                values: BTreeMap::new(),
+            }],
+        };
+        assert_eq!(
+            table_lines(&facts),
+            [
+                FIRST_DOC_LINE,
+                "//! A type that the default input declared has no row, and a row states a field or a value only where",
+                "//! its input is not the type's or an input revised it.",
+                "crate::descriptor::declaration_statics! {",
+                "    inputs {",
+                "        package \"@zz/widgets\",",
+                "    }",
+                "    default 0",
                 "    types {}",
                 "}"
             ]
@@ -1778,6 +1824,10 @@ mod tests {
         assert_eq!(
             table_lines(&facts),
             [
+                FIRST_DOC_LINE,
+                "//! Every type has a row, and a row states a field or a value only where",
+                "//! its input is not the type's or an input revised it.",
+                "crate::descriptor::declaration_statics! {",
                 "    inputs {",
                 "        declaration_directory \"tools/declarations\", omissions \"tools/omissions.toml\",",
                 "    }",
