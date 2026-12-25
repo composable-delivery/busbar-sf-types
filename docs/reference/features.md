@@ -52,6 +52,8 @@ Minimum supported Rust version: 1.94.
 | none: `Document` | [Change a document and keep the rest as written](../how-to/change-a-document.md) |
 | `dyn-component` | [Parse a document by the name of its type](../how-to/parse-by-type-name.md) |
 | `registry` | [Look up a metadata type](../how-to/look-up-a-metadata-type.md) |
+| `documentation-links` | [Link a metadata type to its documentation page](../how-to/link-a-type-to-its-documentation.md) |
+| `declaration-sources` | [Find which input declared a type, field or enum value](../how-to/find-which-input-declared-a-field.md) |
 | `metadata_api` with `registry` | [Check what an org does not declare](../how-to/check-what-an-org-declares.md) |
 | `scratch-org-requirements` | [Find the scratch org features your metadata needs](../how-to/find-scratch-org-requirements.md) |
 | `api-versions` | [Check a document as an API version](../how-to/check-as-an-api-version.md) |

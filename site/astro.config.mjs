@@ -94,6 +94,8 @@ export default defineConfig({
             { label: 'Build a component in Rust', slug: 'how-to/build-a-component' },
             { label: 'Parse a document by the name of its type', slug: 'how-to/parse-by-type-name' },
             { label: 'Look up a metadata type', slug: 'how-to/look-up-a-metadata-type' },
+            { label: 'Link a type to its documentation', slug: 'how-to/link-a-type-to-its-documentation' },
+            { label: 'Find which input declared a field', slug: 'how-to/find-which-input-declared-a-field' },
             { label: 'Check what an org does not declare', slug: 'how-to/check-what-an-org-declares' },
             { label: 'Find the scratch org features you need', slug: 'how-to/find-scratch-org-requirements' },
             { label: 'Check a document as an API version', slug: 'how-to/check-as-an-api-version' },

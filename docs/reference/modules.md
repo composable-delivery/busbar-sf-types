@@ -40,8 +40,8 @@ The crate is `busbar-sf-types`, imported as `busbar_sf_types`. This page is a ma
 | `metadata`, `traits` | [Read and write a metadata document](../how-to/read-and-write-a-document.md), [Choose Cargo features](../how-to/choose-features.md) |
 | `document` | [Change a document and keep the rest as written](../how-to/change-a-document.md) |
 | `dyn_component` | [Parse a document by the name of its type](../how-to/parse-by-type-name.md) |
-| `descriptor` | [Check what an org does not declare](../how-to/check-what-an-org-declares.md), [Find the scratch org features your metadata needs](../how-to/find-scratch-org-requirements.md), [Check a document as an API version](../how-to/check-as-an-api-version.md) |
-| `registry` | [Look up a metadata type](../how-to/look-up-a-metadata-type.md) |
+| `descriptor` | [Check what an org does not declare](../how-to/check-what-an-org-declares.md), [Find the scratch org features your metadata needs](../how-to/find-scratch-org-requirements.md), [Check a document as an API version](../how-to/check-as-an-api-version.md), [Link a metadata type to its documentation page](../how-to/link-a-type-to-its-documentation.md), [Find which input declared a type, field or enum value](../how-to/find-which-input-declared-a-field.md) |
+| `registry` | [Look up a metadata type](../how-to/look-up-a-metadata-type.md), [Link a metadata type to its documentation page](../how-to/link-a-type-to-its-documentation.md) |
 | `canonical` | [Compare two copies of a component](../how-to/compare-two-copies-of-a-component.md) |
 | `schema_registry` | [Check JSON against the schema of a metadata type](../how-to/check-json-against-a-schema.md) |
 | `sobjects`, `record_id`, `values` | [Read query results into typed records](../how-to/read-query-results-into-records.md) |
