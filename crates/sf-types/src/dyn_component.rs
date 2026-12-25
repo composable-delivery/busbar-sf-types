@@ -73,6 +73,8 @@ struct Parser {
 
 /// The parser of the type `T` with the descriptor of `T`; the generated table holds one for
 /// each enabled type.
+// With no type's feature enabled the table is empty and nothing calls this.
+#[allow(dead_code)]
 fn entry<T: MetadataType + fmt::Debug>() -> (Parser, &'static TypeDescriptor) {
     fn parse<T: MetadataType + fmt::Debug>(
         xml: &str,
