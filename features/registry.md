@@ -14,6 +14,7 @@ changed:
   - { release: 0.0.2, pr: 132, summary: "registry tests read retrieved documents as inputs (carried to main by #113)" }
   - { release: 0.0.2, pr: pending, summary: "full now enables it: full is every feature of the crate, checked by sf-typegen/tests/it/feature_groups.rs" }
   - { release: 0.0.2, pr: pending, summary: "child_components refuses a document over Limits::DEFAULT.max_input_bytes() and a document type declaration" }
+  - { release: 0.0.2, pr: pending, summary: "RegisteredType::documentation_url with documentation-links (record documentation-links)" }
 docs:
   - docs/how-to/look-up-a-metadata-type.md
   - docs/how-to/choose-features.md
