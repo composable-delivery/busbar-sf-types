@@ -26,10 +26,14 @@ pub mod canonical;
 pub mod common;
 pub mod component;
 pub mod cross_category;
+#[cfg(feature = "declaration-sources")]
+mod declaration_table;
 pub mod declared_enum;
 pub mod descriptor;
 mod descriptor_table;
 pub mod document;
+#[cfg(feature = "documentation-links")]
+mod documentation_table;
 #[cfg(feature = "dyn-component")]
 pub mod dyn_component;
 #[cfg(any(
@@ -228,6 +232,7 @@ mod requirement_table;
 #[cfg(feature = "schemars")]
 pub mod schema_registry;
 pub mod settings;
+mod settings_table;
 pub mod sobjects;
 #[doc(hidden)]
 pub mod struct_reader;

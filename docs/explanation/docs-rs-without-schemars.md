@@ -20,7 +20,7 @@ Nearly all of the difference is `schemars`, which derives a JSON Schema for ever
 
 ## What docs.rs builds
 
-The documentation is built with `all-types`, `all-sobjects`, `api-versions`, `builders`, `canonical`, `dyn-component`, `origin`, `registry`, `scratch-org-requirements` and `text-pattern`, which is what `full` enables except `schemars` (the bundles add no items). Every module but `schema_registry` is in it, and every generated type.
+The documentation is built with `all-types`, `all-sobjects`, `api-versions`, `builders`, `canonical`, `declaration-sources`, `documentation-links`, `dyn-component`, `origin`, `registry`, `scratch-org-requirements` and `text-pattern`, which is what `full` enables except `schemars` (the bundles add no items). Every module but `schema_registry` is in it, and every generated type.
 
 The repository's CI builds the documentation with the same features and denies warnings.
 

@@ -383,4 +383,30 @@ impl RegisteredType {
             .types_named(self.name)
             .find(|descriptor| descriptor.kind().is_metadata_component())
     }
+
+    /// Returns the URL of the page of the
+    /// [Metadata API Developer Guide](crate::descriptor::documentation_guide_title) that
+    /// documents the type: the page
+    /// [`documentation_page_url`](crate::descriptor::documentation_page_url) finds under its
+    /// [`name`](Self::name). It is `None` when the guide's index of pages lists none under
+    /// that name. Only the `documentation-links` feature has this method.
+    ///
+    /// The registry has types that no generated type is named for, such as `Settings`, and
+    /// this finds their pages too.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// use busbar_sf_types::descriptor::documentation_page_url;
+    /// use busbar_sf_types::registry::type_named;
+    ///
+    /// let settings = type_named("Settings").expect("the registry lists Settings");
+    /// assert!(settings.documentation_url().is_some());
+    /// assert_eq!(settings.documentation_url(), documentation_page_url("Settings"));
+    /// ```
+    #[cfg(feature = "documentation-links")]
+    #[must_use]
+    pub fn documentation_url(&self) -> Option<&'static str> {
+        crate::descriptor::documentation_page_url(self.name)
+    }
 }

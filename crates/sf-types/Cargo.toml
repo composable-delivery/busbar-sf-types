@@ -199,6 +199,14 @@ name = "scratch_org_requirements"
 required-features = ["all-types", "scratch-org-requirements"]
 
 [[test]]
+name = "declaration_sources"
+required-features = ["all-types", "declaration-sources"]
+
+[[test]]
+name = "documentation_links"
+required-features = ["all-types", "documentation-links", "registry"]
+
+[[test]]
 name = "org_support"
 required-features = ["metadata_api", "registry", "ai", "apex", "documents", "email", "objects", "reports", "settings"]
 
@@ -289,9 +297,10 @@ origin = ["text-pattern", "dep:url", "dep:http"]
 #                capability feature. The generator defines it, among the features below.
 #   all-sobjects the ten `sobject-*` record features.
 #   full         every feature of this table: all-types, all-sobjects, each capability
-#                (api-versions, builders, canonical, dyn-component, origin, registry, schemars,
-#                scratch-org-requirements, text-pattern) and each use-case bundle. It is the
-#                most expensive build of the crate, mostly because of `schemars`.
+#                (api-versions, builders, canonical, declaration-sources, documentation-links,
+#                dyn-component, origin, registry, schemars, scratch-org-requirements,
+#                text-pattern) and each use-case bundle. It is the most expensive build of the
+#                crate, mostly because of `schemars`.
 # sf-typegen/tests/it/feature_groups.rs fails when a group is no longer what is said here, so a feature
 # added to this table must also be added to `full`.
 #
@@ -306,6 +315,8 @@ full = [
     "api-versions",
     "builders",
     "canonical",
+    "declaration-sources",
+    "documentation-links",
     "dyn-component",
     "origin",
     "registry",
@@ -343,6 +354,19 @@ dyn-component = []
 # (descriptor::{ScratchOrgRequirement, SampleDefinition, ScratchOrgRequirements,
 # RequirementSource}, the TypeDescriptor accessor scratch_org_requirement, and the functions
 # requirement_sources and baseline_sources). It adds items and changes none. The generator
+# defines it among the generated features below.
+
+# declaration-sources: the input of the generator that declared a type, a field or an enum
+# value, and each input that revised a field (descriptor::{DeclarationSource,
+# DeclarationInput, DeclarationInputKind, OmissionBasis, FieldDeclaration, Revision, Change},
+# the TypeDescriptor accessors declared_by, field_declaration and value_declared_by, and the
+# function declaration_inputs). It adds items and changes none. The generator defines it among
+# the generated features below.
+
+# documentation-links: the URL of the page of Salesforce's Metadata API Developer Guide that
+# documents a metadata type, and the title of the guide (descriptor::{documentation_page_url,
+# documentation_guide_title}, the TypeDescriptor accessor documentation_url and, with registry,
+# registry::RegisteredType::documentation_url). It adds items and changes none. The generator
 # defines it among the generated features below.
 
 # registry: the metadata type registry of Salesforce's source-deploy-retrieve library, a table
@@ -500,12 +524,14 @@ datacloud = ["common", "marketing"]
 datamaskuser = ["common"]
 dataprivacy = ["common"]
 dealintelligence = ["common"]
+declaration-sources = []
 delegateaccess = ["common"]
 deploy = ["common"]
 digitalassetmanagement = ["common"]
 digitalexperience = ["common"]
 digitalinsuranceclaimmanagement = ["common"]
 disclosureframework = ["common"]
+documentation-links = []
 documents = ["common", "folders"]
 eanduagentforce = ["common"]
 eanducoretimesheetservice = ["common"]
@@ -648,6 +674,8 @@ features = [
     "registry",
     "canonical",
     "builders",
+    "declaration-sources",
+    "documentation-links",
     "text-pattern",
     "origin",
     "all-sobjects",

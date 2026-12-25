@@ -110,6 +110,8 @@ Features written by hand, such as `registry` and `full`, are not in that list.
 | check a document as the API version a package states | `api-versions` |
 | compare two copies of a component by their canonical digests | `canonical` |
 | find the scratch org features and settings a component needs | `scratch-org-requirements` |
+| find which input of the generator declared a type, a field or an enum value | `declaration-sources` |
+| link a metadata type to its page of the Metadata API Developer Guide | `documentation-links` |
 | ask which types an org declares (`descriptor::OrgSupport`) | `metadata_api` and `registry` |
 | build a component in Rust with `new` and `with_…` setters | `builders` |
 | derive `schemars::JsonSchema` on the generated types | `schemars` |
@@ -126,7 +128,7 @@ Three features name groups:
 
 - `all-types`: every generated metadata, settings and packaging type category. It enables no capability feature.
 - `all-sobjects`: the ten `sobject-…` record features.
-- `full`: every feature of the crate: `all-types`, `all-sobjects`, every capability feature (`api-versions`, `builders`, `canonical`, `dyn-component`, `origin`, `registry`, `schemars`, `scratch-org-requirements`, `text-pattern`) and every use-case bundle.
+- `full`: every feature of the crate: `all-types`, `all-sobjects`, every capability feature (`api-versions`, `builders`, `canonical`, `declaration-sources`, `documentation-links`, `dyn-component`, `origin`, `registry`, `schemars`, `scratch-org-requirements`, `text-pattern`) and every use-case bundle.
 
 Most programs that need every type want `all-types` plus the capabilities they use. `full` is the most expensive build, mostly because of `schemars`. In one measurement of `cargo check` of the library (dev profile, dependencies partly built, a 12-core Mac with 64 GB of memory), `full` took 93 s and 7.9 GB of peak memory, and `all-types` took 45 s and 3.9 GB.
 

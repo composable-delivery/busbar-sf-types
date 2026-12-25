@@ -282,6 +282,23 @@ fn all_types_enables_every_module_feature_after_merging_and_no_capability() {
 }
 
 #[test]
+fn the_features_of_the_other_tables_enable_nothing_and_all_types_does_not_enable_them() {
+    for case in ["component_cycle", "api_schema_types"] {
+        let generated = generate(case);
+        for feature in ["declaration-sources", "documentation-links"] {
+            assert!(
+                enables(&generated.generation, feature).is_empty(),
+                "{case}: {feature}"
+            );
+            assert!(
+                !enables(&generated.generation, "all-types").contains(feature),
+                "{case}: {feature}"
+            );
+        }
+    }
+}
+
+#[test]
 fn merged_feature_name_over_the_limit_is_a_merged_feature_name_too_long_error() {
     let members = [
         "digitalexperience",

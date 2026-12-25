@@ -8,8 +8,13 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
 /// The generated features that are not a type category.
-const GENERATED_NOT_CATEGORIES: &[&str] =
-    &["all-types", "api-versions", "scratch-org-requirements"];
+const GENERATED_NOT_CATEGORIES: &[&str] = &[
+    "all-types",
+    "api-versions",
+    "declaration-sources",
+    "documentation-links",
+    "scratch-org-requirements",
+];
 
 type Table = BTreeMap<String, Vec<String>>;
 

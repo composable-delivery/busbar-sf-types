@@ -51,7 +51,7 @@ fn with_registry() -> Generated {
 
 /// The omissions that state `type_name` is a member of `Settings`.
 fn settings_member(type_name: &str) -> Omissions {
-    let toml = format!("[[settings_member]]\ntype = \"{type_name}\"\nevidence = \"a fixture\"\n");
+    let toml = format!("[[settings_member]]\ntype = \"{type_name}\"\nevidence = \"retrieve\"\n");
     Omissions::from_toml(&toml).unwrap_or_else(|error| panic!("omissions: {error}"))
 }
 

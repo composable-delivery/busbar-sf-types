@@ -4,6 +4,7 @@
 //! [`DeclarationSources`](super::DeclarationSources): the file's own declaration (innermost
 //! namespace first), then its `import`, then a global script's declaration.
 
+use super::model::Origin;
 use super::typescript::{parse_file, Definition, Import, ParsedFile, ReExport, Scope};
 use super::{additions, omissions};
 use super::{DeclarationSources, GenerationError, PackageName, SourceFiles};
@@ -108,11 +109,25 @@ pub(super) struct InputFile {
     /// The declarations of other files that names in this file are bound to without an
     /// `import`: consulted after the file's own declarations and its imports.
     pub bound: BTreeMap<String, DeclarationId>,
+    /// The input whose types and enumerations the file holds, for a file that a merge wrote;
+    /// `None` for a file of a source.
+    pub merged_from: Option<MergedInput>,
+}
+
+/// An input that is merged into the program as a file of declarations.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(super) enum MergedInput {
+    /// The schema additions.
+    Additions,
+    /// The omissions.
+    Omissions,
 }
 
 /// A source's root, name and exports, as resolution needs them.
 #[derive(Debug)]
 struct SourceRoot {
+    /// The place of the source among the sources, in the order they were given.
+    source: usize,
     package: PackageName,
     root: PathBuf,
     exports: BTreeMap<String, PathBuf>,
@@ -155,6 +170,7 @@ impl Program {
                 }
             }
             roots.push(SourceRoot {
+                source: roots.len(),
                 package: source.package().clone(),
                 exports: source
                     .exports()
@@ -172,6 +188,7 @@ impl Program {
                     path: path.clone(),
                     parsed,
                     bound: BTreeMap::new(),
+                    merged_from: None,
                 })
             })
             .collect::<Result<Vec<_>, _>>()?;
@@ -190,12 +207,29 @@ impl Program {
             roots,
         };
         if let Some(additions) = sources.additions() {
-            program = additions::merge(program, additions)?;
+            program = additions::merge(program, additions, MergedInput::Additions)?;
         }
         if let Some(omissions) = sources.omissions() {
             program = omissions::merge(program, omissions)?;
         }
         Ok(program)
+    }
+
+    /// The input that declares the types of the file `file`: the input a merge wrote the file
+    /// from, else the source whose root holds the file, the one of the deepest root when
+    /// several do. `None` for a file that no source's root holds.
+    pub fn origin_of(&self, file: FileId) -> Option<Origin> {
+        let file = self.files.get(file)?;
+        match file.merged_from {
+            Some(MergedInput::Additions) => return Some(Origin::Additions),
+            Some(MergedInput::Omissions) => return Some(Origin::Omissions),
+            None => {}
+        }
+        self.roots
+            .iter()
+            .filter(|root| file.path.starts_with(&root.root))
+            .max_by_key(|root| root.root.components().count())
+            .map(|root| Origin::Source(root.source))
     }
 
     /// Every top-level declaration of a type, in any file, named `name`.

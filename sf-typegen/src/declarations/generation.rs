@@ -1,6 +1,8 @@
 //! [`DeclarationSources::generate`] and its result, [`Generation`].
 
+use super::declaration_facts::{DeclarationFacts, DeclarationFactsError};
 use super::declared_records::declared_records;
+use super::documentation_table;
 use super::documents::{self, Documents};
 use super::emit;
 use super::features::{self, Features};
@@ -10,6 +12,7 @@ use super::model::{Model, Target, TypeId};
 use super::overlays::{self, Documentation};
 use super::requirement_table::RequirementTable;
 use super::resolution::Program;
+use super::settings_table::{SettingsListingError, SettingsTable};
 use super::tables;
 use super::text_kinds;
 use super::versions::Versions;
@@ -203,9 +206,22 @@ struct Unlisted {
     api_versions: Vec<String>,
     /// The names of the requirements and baseline files.
     requirements: Vec<String>,
+    /// The entries of the schema additions and the omissions.
+    declarations: Vec<String>,
+    /// The documentation pages that no descriptor states.
+    documentation_pages: Vec<String>,
 }
 
-/// The [`Generation`] of `model`.
+/// What the generated tables state beside the types, and what they leave out.
+#[derive(Debug, Default)]
+struct Tabled {
+    /// The entries the tables leave out.
+    unlisted: Unlisted,
+    /// What the declaration table states.
+    declarations: DeclarationFacts,
+}
+
+/// The [`Generation`] of `model`, with what its tables state.
 fn describe(
     model: &Model,
     features: &Features,
@@ -213,8 +229,12 @@ fn describe(
     files_written: Vec<PathBuf>,
     files_removed: Vec<PathBuf>,
     requirements: RequirementsReport,
-    unlisted: Unlisted,
+    tabled: Tabled,
 ) -> Generation {
+    let Tabled {
+        unlisted,
+        declarations,
+    } = tabled;
     let path_of = |id: usize| {
         model.types.get(id).map(|t| TypePath {
             module: t.module.clone(),
@@ -322,6 +342,9 @@ fn describe(
         unparsed_children: documents.unparsed.clone(),
         unlisted_api_versions: unlisted.api_versions,
         unlisted_requirements: unlisted.requirements,
+        unlisted_declarations: unlisted.declarations,
+        documentation_pages_of_no_type: unlisted.documentation_pages,
+        declarations,
     }
 }
 
@@ -489,9 +512,9 @@ pub struct Generation {
     /// mapped to the features it enables.
     ///
     /// The generator owns every module feature, every alias of one, `api-versions`,
-    /// `scratch-org-requirements` and `all-types`; any other
-    /// entry of the manifest's table (`default`, `schemars`, `full`, an aggregate such as
-    /// `deployments`) is kept as it is and is not listed here. Ownership is by name: an
+    /// `scratch-org-requirements`, `declaration-sources`, `documentation-links` and
+    /// `all-types`; any other entry of the manifest's table (`default`, `schemars`, `full`, an
+    /// aggregate such as `deployments`) is kept as it is and is not listed here. Ownership is by name: an
     /// existing entry whose name the generator computes is rewritten, whoever wrote it, so no
     /// computed name can collide with a kept entry. Types are first placed in
     /// modules by the rule under "Placement" on [`DeclarationSources::generate`]; the entries
@@ -526,7 +549,11 @@ pub struct Generation {
     ///    `version_table.rs` and the hand-written code that reads it.
     /// 6. `scratch-org-requirements` has no module and enables nothing: it compiles the
     ///    generated `requirement_table.rs` and the hand-written code that reads it.
-    /// 7. `all-types` enables every module feature after merging, and no other feature. The
+    /// 7. `declaration-sources` has no module and enables nothing: it compiles the generated
+    ///    `declaration_table.rs` and the hand-written code that reads it.
+    /// 8. `documentation-links` has no module and enables nothing: it compiles the generated
+    ///    `documentation_table.rs` and the hand-written code that reads it.
+    /// 9. `all-types` enables every module feature after merging, and no other feature. The
     ///    manifest's hand-written `full` enables `all-types` with every other feature.
     pub features: BTreeMap<String, BTreeSet<String>>,
     /// Every field generated as `serde_json::Value`, with the reason, ordered by owner and
@@ -569,6 +596,21 @@ pub struct Generation {
     /// See [`DeclarationSources::with_requirements`] and
     /// [`DeclarationSources::with_baseline`].
     pub unlisted_requirements: Vec<String>,
+    /// Every entry of the schema additions and the omissions that names no generated type,
+    /// field or enum value, which the generated declaration table therefore leaves out, in
+    /// ascending order: the input's name, a colon and the entry (a type as its name, a field
+    /// as `Type.field`, an attribute as `Type.@attribute` and an enum value as
+    /// `Enum: value`). Empty without both inputs.
+    pub unlisted_declarations: Vec<String>,
+    /// Every name of the documentation pages that is the Salesforce name of no generated type
+    /// whose descriptor states a page, in ascending order. The generated documentation table
+    /// holds these pages all the same, for a lookup by name; no descriptor leads to them.
+    /// Empty without documentation pages. See
+    /// [`DeclarationSources::with_documentation_pages`].
+    pub documentation_pages_of_no_type: Vec<String>,
+    /// Which input declared each generated type, field and enum value, as the generated
+    /// declaration table states it.
+    pub declarations: DeclarationFacts,
 }
 
 impl DeclarationSources {
@@ -764,6 +806,7 @@ impl DeclarationSources {
             self.registry(),
             &model.types,
         );
+        let (declarations, unlisted_declarations) = DeclarationFacts::of(&model, self)?;
         let declared = declared_items(&model, &api_version)?;
         let documents = self
             .registry()
@@ -782,6 +825,8 @@ impl DeclarationSources {
             emit::Tables {
                 versions: &versions,
                 requirements: &requirement_table,
+                declarations: &declarations,
+                settings: &SettingsTable::of(&model, &features)?,
             },
         );
         let emitted = format_files(output.source_dir(), emitted, &format)?;
@@ -829,9 +874,17 @@ impl DeclarationSources {
             files_written,
             files_removed,
             requirements,
-            Unlisted {
-                api_versions: versions.lacking,
-                requirements: requirement_table.unlisted,
+            Tabled {
+                unlisted: Unlisted {
+                    api_versions: versions.lacking,
+                    requirements: requirement_table.unlisted,
+                    declarations: unlisted_declarations,
+                    documentation_pages: documentation_table::pages_of_no_type(
+                        &model,
+                        self.documentation_pages(),
+                    ),
+                },
+                declarations,
             },
         ))
     }
@@ -935,7 +988,7 @@ impl DeclarationSources {
                 Vec::new(),
                 Vec::new(),
                 RequirementsReport::default(),
-                Unlisted::default(),
+                Tabled::default(),
             )
             .types,
             records,
@@ -965,12 +1018,18 @@ impl DeclarationSources {
                 root.join("node_modules/@salesforce/packaging/lib/interfaces"),
             ),
         ];
-        let declarations = root.join("sf-typegen/declarations");
+        let invalid = |error: &dyn std::fmt::Display| GenerationError::Io {
+            path: root.to_path_buf(),
+            source: std::io::Error::other(error.to_string()),
+        };
+        let declarations = root.join(WORKSPACE_DECLARATIONS);
         if declarations.is_dir() {
-            sources.push(super::DeclarationSource::all_under_root(
-                package("sf-typegen-declarations")?,
-                declarations,
-            ));
+            let path = super::RepositoryPath::new(WORKSPACE_DECLARATIONS)
+                .map_err(|error| invalid(&error))?;
+            sources.push(
+                super::DeclarationSource::declaration_directory(declarations, path)
+                    .map_err(|error| invalid(&error))?,
+            );
         }
         DeclarationSources::new(sources)
             .map_err(|error| GenerationError::Io {
@@ -984,6 +1043,9 @@ impl DeclarationSources {
             )
     }
 }
+
+/// The directory of the workspace's own declarations, as a path under the workspace root.
+const WORKSPACE_DECLARATIONS: &str = "sf-typegen/declarations";
 
 /// Why a generation stopped.
 #[derive(Debug, thiserror::Error)]
@@ -1147,6 +1209,12 @@ pub enum GenerationError {
     /// The omissions do not apply to the declarations and the additions.
     #[error(transparent)]
     Omissions(#[from] OmissionsError),
+    /// The input that declared a type, a field or an enum value cannot be stated.
+    #[error(transparent)]
+    DeclarationFacts(#[from] DeclarationFactsError),
+    /// The settings types cannot be listed.
+    #[error(transparent)]
+    SettingsListing(#[from] SettingsListingError),
     /// A child type of the registry or of a preset states a set that the declarations do not
     /// hold, or two statements give one list different keys.
     #[error(transparent)]

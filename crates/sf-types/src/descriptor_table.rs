@@ -7889,6 +7889,11 @@ pub(crate) static FEATURES: &[crate::descriptor::FeatureDescriptor] = &[
         enabled: cfg!(feature = "dealintelligence"),
     },
     crate::descriptor::FeatureDescriptor {
+        name: "declaration-sources",
+        enables: &[],
+        enabled: cfg!(feature = "declaration-sources"),
+    },
+    crate::descriptor::FeatureDescriptor {
         name: "delegateaccess",
         enables: &["common"],
         enabled: cfg!(feature = "delegateaccess"),
@@ -7917,6 +7922,11 @@ pub(crate) static FEATURES: &[crate::descriptor::FeatureDescriptor] = &[
         name: "disclosureframework",
         enables: &["common"],
         enabled: cfg!(feature = "disclosureframework"),
+    },
+    crate::descriptor::FeatureDescriptor {
+        name: "documentation-links",
+        enables: &[],
+        enabled: cfg!(feature = "documentation-links"),
     },
     crate::descriptor::FeatureDescriptor {
         name: "documents",

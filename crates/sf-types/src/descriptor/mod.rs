@@ -48,6 +48,18 @@
 //! names for a Metadata API component, and `ScratchOrgRequirements` unites them over a set of
 //! types.
 //!
+//! With the `declaration-sources` feature, `TypeDescriptor::declared_by`,
+//! `TypeDescriptor::field_declaration` and `TypeDescriptor::value_declared_by` state which
+//! input of the generator declared a type, a field or an enum value, and `declaration_inputs`
+//! lists the inputs with the name and version of each package.
+//!
+//! With the `documentation-links` feature, `TypeDescriptor::documentation_url` and
+//! `documentation_page_url` give the URL of the page of the Metadata API Developer Guide that
+//! documents a type, and `documentation_guide_title` the title of the guide.
+//!
+//! [`settings_types`] lists every settings type the crate generates, whether or not its
+//! Cargo feature is enabled, and [`settings_type`] finds one by its name.
+//!
 //! With the `metadata_api` and `registry` features, `OrgSupport` reads the results of one org
 //! to `describeMetadata` and to `listMetadata` for `Settings`, and states for a type whether
 //! the org declares it (`Support`) and which types of a set it does not. A folder type is
@@ -73,7 +85,11 @@
 //! ```
 
 mod catalog;
+#[cfg(feature = "declaration-sources")]
+mod declarations;
 mod described;
+#[cfg(feature = "documentation-links")]
+mod documentation;
 mod feature_descriptor;
 mod field_descriptor;
 mod module_descriptor;
@@ -81,6 +97,7 @@ mod module_descriptor;
 mod org_support;
 #[cfg(feature = "scratch-org-requirements")]
 mod requirements;
+mod settings_types;
 mod type_descriptor;
 mod type_ref;
 mod undeclared;
@@ -88,7 +105,18 @@ mod undeclared;
 mod versions;
 
 pub use catalog::{catalog, Catalog};
+#[cfg(feature = "declaration-sources")]
+pub use declarations::{
+    declaration_inputs, Change, DeclarationInput, DeclarationInputKind, DeclarationSource,
+    FieldDeclaration, OmissionBasis, Revision,
+};
+#[cfg(feature = "declaration-sources")]
+pub(crate) use declarations::{declaration_statics, TypeDeclaration};
 pub use described::Described;
+#[cfg(feature = "documentation-links")]
+pub(crate) use documentation::documentation_statics;
+#[cfg(feature = "documentation-links")]
+pub use documentation::{documentation_guide_title, documentation_page_url};
 pub use feature_descriptor::FeatureDescriptor;
 pub use field_descriptor::{
     FieldDescriptor, FieldTarget, ListSemantics, Multiplicity, Presence, ScalarKind, TextKind,
@@ -103,6 +131,8 @@ pub use requirements::{
     baseline_sources, requirement_sources, RequirementSource, SampleDefinition,
     ScratchOrgRequirement, ScratchOrgRequirements,
 };
+pub(crate) use settings_types::settings_statics;
+pub use settings_types::{settings_type, settings_types, SettingsListing};
 pub use type_descriptor::{TypeDescriptor, TypeKind};
 pub use type_ref::TypeRef;
 pub(crate) use undeclared::{check_declared, message};

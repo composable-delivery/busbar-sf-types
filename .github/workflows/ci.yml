@@ -160,7 +160,7 @@ jobs:
       - name: Lint every feature but schemars
         run: >-
           cargo clippy --workspace --all-targets --features
-          all-types,api-versions,scratch-org-requirements,dyn-component,registry,canonical,builders,origin,sobject-active-scratch-org,sobject-apex-class,sobject-apex-trigger,sobject-organization,sobject-package-install-request,sobject-permission-set,sobject-permission-set-assignment,sobject-scratch-org-info,sobject-subscriber-package-version,sobject-user
+          all-types,api-versions,scratch-org-requirements,dyn-component,registry,canonical,builders,declaration-sources,documentation-links,origin,sobject-active-scratch-org,sobject-apex-class,sobject-apex-trigger,sobject-organization,sobject-package-install-request,sobject-permission-set,sobject-permission-set-assignment,sobject-scratch-org-info,sobject-subscriber-package-version,sobject-user
           -- -D warnings
         env:
           CARGO_PROFILE_DEV_DEBUG: line-tables-only
@@ -211,12 +211,12 @@ jobs:
       # The tests that parse the fixtures need every metadata type, which the default features
       # do not build; `canonical` reads each of them in its canonical form, and `builders` runs
       # the tests of the generated constructors and setters.
-      - run: cargo test -p busbar-sf-types --features all-types,api-versions,scratch-org-requirements,dyn-component,registry,canonical,builders
+      - run: cargo test -p busbar-sf-types --features all-types,api-versions,scratch-org-requirements,dyn-component,registry,canonical,builders,declaration-sources,documentation-links
       # The examples in the documentation of the modules behind features the fixture tests do
       # not enable.
       - run: >-
           cargo test -p busbar-sf-types --doc --features
-          apex,objects,settings,packaging,dyn-component,registry,api-versions,text-pattern,origin,sobject-active-scratch-org,sobject-apex-class,sobject-apex-trigger,sobject-organization,sobject-package-install-request,sobject-permission-set,sobject-permission-set-assignment,sobject-scratch-org-info,sobject-subscriber-package-version,sobject-user
+          apex,objects,settings,packaging,dyn-component,registry,api-versions,declaration-sources,documentation-links,text-pattern,origin,sobject-active-scratch-org,sobject-apex-class,sobject-apex-trigger,sobject-organization,sobject-package-install-request,sobject-permission-set,sobject-permission-set-assignment,sobject-scratch-org-info,sobject-subscriber-package-version,sobject-user
 
   # The tests of the modules behind the features that neither `cargo test --workspace` nor the
   # fixture tests enable: it::schema, it::values, it::sobjects and tests/schema_agreement.rs,
@@ -481,7 +481,7 @@ jobs:
       - name: Build the crate's docs with the features docs.rs uses (deny warnings)
         run: >-
           cargo doc -p busbar-sf-types --no-deps --features
-          all-types,api-versions,scratch-org-requirements,dyn-component,registry,canonical,builders,text-pattern,origin,sobject-active-scratch-org,sobject-apex-class,sobject-apex-trigger,sobject-organization,sobject-package-install-request,sobject-permission-set,sobject-permission-set-assignment,sobject-scratch-org-info,sobject-subscriber-package-version,sobject-user
+          all-types,api-versions,scratch-org-requirements,dyn-component,registry,canonical,builders,declaration-sources,documentation-links,text-pattern,origin,sobject-active-scratch-org,sobject-apex-class,sobject-apex-trigger,sobject-organization,sobject-package-install-request,sobject-permission-set,sobject-permission-set-assignment,sobject-scratch-org-info,sobject-subscriber-package-version,sobject-user
         env:
           RUSTDOCFLAGS: -D warnings
           CARGO_PROFILE_DEV_DEBUG: line-tables-only

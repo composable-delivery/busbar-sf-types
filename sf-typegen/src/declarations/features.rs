@@ -22,6 +22,14 @@ pub(super) const API_VERSIONS: &str = "api-versions";
 /// hand-written code that reads it: the scratch org features and settings a type needs. It has
 /// no module and enables nothing; the crate's hand-written `full` enables it.
 pub(super) const SCRATCH_ORG_REQUIREMENTS: &str = "scratch-org-requirements";
+/// The feature of the generated crate that compiles the generated declaration table and the
+/// hand-written code that reads it: the input that declared a type, a field or an enum value.
+/// It has no module and enables nothing; the crate's hand-written `full` enables it.
+pub(super) const DECLARATION_SOURCES: &str = "declaration-sources";
+/// The feature of the generated crate that compiles the generated documentation table and the
+/// hand-written code that reads it: the URL of the documentation page of a metadata type. It
+/// has no module and enables nothing; the crate's hand-written `full` enables it.
+pub(super) const DOCUMENTATION_LINKS: &str = "documentation-links";
 
 /// The pairs of features `(a, b)` where a type of `a` has a base, or a field, whose type is in
 /// `b`, and the container of the scratch-org settings, whose feature also needs `settings`.
@@ -134,6 +142,8 @@ impl Features {
         table.entry(COMMON.to_owned()).or_default();
         table.insert(API_VERSIONS.to_owned(), BTreeSet::new());
         table.insert(SCRATCH_ORG_REQUIREMENTS.to_owned(), BTreeSet::new());
+        table.insert(DECLARATION_SOURCES.to_owned(), BTreeSet::new());
+        table.insert(DOCUMENTATION_LINKS.to_owned(), BTreeSet::new());
         table.insert(ALL_TYPES.to_owned(), finals);
         Ok(Self { merged, table })
     }

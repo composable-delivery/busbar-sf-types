@@ -1,6 +1,6 @@
 //! [`DeclarationSources`]: the set of packages one generation reads.
 
-use super::{DeclarationSource, GenerationError, PackageName, TextKindsFile};
+use super::{DeclarationSource, GenerationError, PackageName, RepositoryPath, TextKindsFile};
 use crate::api_versions::ApiVersionHistory;
 use crate::categorizer::{Categorizer, IgnoredFeatures};
 use crate::documentation_pages::DocumentationPages;
@@ -65,7 +65,9 @@ pub struct DeclarationSources {
     overlays: Option<std::path::PathBuf>,
     registry: Option<RegistryFile>,
     additions: Option<SchemaAdditions>,
+    additions_path: Option<RepositoryPath>,
     omissions: Option<Omissions>,
+    omissions_path: Option<RepositoryPath>,
     registry_presets: Vec<RegistryPreset>,
     text_kinds: Option<TextKindsFile>,
     api_versions: Option<ApiVersionHistory>,
@@ -100,7 +102,9 @@ impl DeclarationSources {
             overlays: None,
             registry: None,
             additions: None,
+            additions_path: None,
             omissions: None,
+            omissions_path: None,
             registry_presets: Vec::new(),
             text_kinds: None,
             api_versions: None,
@@ -305,6 +309,29 @@ impl DeclarationSources {
         self.additions.as_ref()
     }
 
+    /// The same set, stating that the additions were read from the file `path` of the
+    /// generator's repository.
+    ///
+    /// The generated declaration table names the additions by this path, so it is the path
+    /// of the file that was read and no other.
+    ///
+    /// # Errors
+    ///
+    /// [`generate`](Self::generate) returns
+    /// [`DeclarationFactsError::UnstatedPath`](super::DeclarationFactsError::UnstatedPath) for
+    /// additions that have an entry and no path.
+    #[must_use]
+    pub fn with_additions_path(mut self, path: RepositoryPath) -> Self {
+        self.additions_path = Some(path);
+        self
+    }
+
+    /// Returns the path the additions were read from, if the set states it.
+    #[must_use]
+    pub fn additions_path(&self) -> Option<&RepositoryPath> {
+        self.additions_path.as_ref()
+    }
+
     /// The same set, with the types, elements, enumerations and enumeration values of
     /// `omissions` merged into the declarations after the additions.
     ///
@@ -328,6 +355,29 @@ impl DeclarationSources {
     #[must_use]
     pub fn omissions(&self) -> Option<&Omissions> {
         self.omissions.as_ref()
+    }
+
+    /// The same set, stating that the omissions were read from the file `path` of the
+    /// generator's repository.
+    ///
+    /// The generated declaration table names the omissions by this path, so it is the path
+    /// of the file that was read and no other.
+    ///
+    /// # Errors
+    ///
+    /// [`generate`](Self::generate) returns
+    /// [`DeclarationFactsError::UnstatedPath`](super::DeclarationFactsError::UnstatedPath) for
+    /// omissions that have an entry and no path.
+    #[must_use]
+    pub fn with_omissions_path(mut self, path: RepositoryPath) -> Self {
+        self.omissions_path = Some(path);
+        self
+    }
+
+    /// Returns the path the omissions were read from, if the set states it.
+    #[must_use]
+    pub fn omissions_path(&self) -> Option<&RepositoryPath> {
+        self.omissions_path.as_ref()
     }
 
     /// The same set, with the kind a reference page states of the text of some string fields:

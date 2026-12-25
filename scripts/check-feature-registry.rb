@@ -18,7 +18,8 @@ STATUSES = %w[experimental preview stable deprecated].freeze
 PATH_KEYS = %w[docs tests benches examples].freeze
 # The features the generator writes between its markers that are not a type category, and
 # so need a record of their own like a hand-written feature.
-GENERATED_NAMED = %w[all-types api-versions scratch-org-requirements].freeze
+GENERATED_NAMED = %w[all-types api-versions declaration-sources documentation-links
+                     scratch-org-requirements].freeze
 
 errors = []
 

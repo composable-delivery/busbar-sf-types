@@ -31,6 +31,8 @@ Minimum supported Rust version: 1.94.
 | `dyn-component` | The module `dyn_component`: parsing, checking and updating a document as the type a string names |
 | `registry` | The module `registry`: the metadata type registry |
 | `api-versions` | The API versions in which an org is known to declare a type, a field or an enum value, the constant `SUPPORTED_API_VERSIONS`, and the checks of a document as the API version its package states |
+| `declaration-sources` | The input of the generator that declared a type, a field or an enum value, and each input that revised a field, with the name and version of each npm package |
+| `documentation-links` | The URL of the page of the Metadata API Developer Guide that documents a metadata type, and the title of the guide |
 | `canonical` | The canonical form of a metadata document read against its type, and the BLAKE3 digests of it that two copies of one component share whatever their formatting |
 | `scratch-org-requirements` | The scratch org features and settings that Salesforce's Metadata Coverage Report names for a Metadata API component, and the types an org with no added feature supports: `TypeDescriptor::scratch_org_requirement` and `descriptor::ScratchOrgRequirements` |
 | `builders` | A `with_<field>` setter for each field of every generated struct except the records of `sobjects`. `new` takes the required fields other than `bool`, in declaration order, and exists for a struct with at most seven of them; a required `bool` starts `false`. A setter of a list or map takes an iterator and adds to it; a string is `impl Into<String>`; a boxed field takes the unboxed type |
@@ -39,7 +41,7 @@ Minimum supported Rust version: 1.94.
 | `origin` | The checked value `values::Origin`, and `text-pattern` |
 | `sobject-…` | The typed record of one standard object in `sobjects` |
 
-`descriptor::catalog().features()` returns the features the generator writes, which are the categories, `all-types`, `api-versions` and `scratch-org-requirements`, each with the features it enables. It does not list the hand-written ones, such as `full` or `registry`. Each `TypeDescriptor` names the feature of its type.
+`descriptor::catalog().features()` returns the features the generator writes, which are the categories, `all-types`, `api-versions`, `declaration-sources`, `documentation-links` and `scratch-org-requirements`, each with the features it enables. It does not list the hand-written ones, such as `full` or `registry`. Each `TypeDescriptor` names the feature of its type.
 
 ## How-to guides by feature
 
@@ -62,7 +64,7 @@ Minimum supported Rust version: 1.94.
 
 - `all-types`: every generated metadata, settings and packaging type category. It enables no capability feature.
 - `all-sobjects`: the ten `sobject-…` record features.
-- `full`: every feature of the crate: `all-types`, `all-sobjects`, every capability feature (`api-versions`, `builders`, `canonical`, `dyn-component`, `origin`, `registry`, `schemars`, `scratch-org-requirements`, `text-pattern`) and every use-case bundle.
+- `full`: every feature of the crate: `all-types`, `all-sobjects`, every capability feature (`api-versions`, `builders`, `canonical`, `declaration-sources`, `documentation-links`, `dyn-component`, `origin`, `registry`, `schemars`, `scratch-org-requirements`, `text-pattern`) and every use-case bundle.
 
 Most programs that need every type want `all-types` plus the capabilities they use. `full` is the most expensive build, mostly because of `schemars`. In one measurement of `cargo check` of the library (dev profile, dependencies partly built, a 12-core Mac with 64 GB of memory), `full` took 93 s and 7.9 GB of peak memory, and `all-types` took 45 s and 3.9 GB.
 
@@ -101,7 +103,7 @@ A bundle enables a set of other features for one kind of work.
 
 ## The features docs.rs builds with
 
-The documentation on docs.rs is built with `all-types`, `all-sobjects`, `api-versions`, `builders`, `canonical`, `dyn-component`, `origin`, `registry`, `scratch-org-requirements` and `text-pattern`. It is built without `schemars`; [Why docs.rs is built without schemars](../explanation/docs-rs-without-schemars.md) gives the reason.
+The documentation on docs.rs is built with `all-types`, `all-sobjects`, `api-versions`, `builders`, `canonical`, `declaration-sources`, `documentation-links`, `dyn-component`, `origin`, `registry`, `scratch-org-requirements` and `text-pattern`. It is built without `schemars`; [Why docs.rs is built without schemars](../explanation/docs-rs-without-schemars.md) gives the reason.
 
 ## Optional dependencies
 
