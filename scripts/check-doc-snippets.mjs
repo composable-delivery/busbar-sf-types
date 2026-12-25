@@ -22,6 +22,10 @@
 //
 // A block that cannot be compiled at all is marked `<!-- snippet: ignore -->`.
 //
+// A block after `<!-- example: path#region -->` is a region of an example, often a fragment of
+// it. It is not compiled here: check-doc-examples.mjs holds it to the example, which
+// run-examples.mjs compiles and runs.
+//
 // Only a fence that starts its line and is tagged `rust` is checked. A fence tagged `rs` or
 // `Rust`, or Rust fenced inside a blockquote or a list marker's line, is an error rather than
 // a block that is silently left out.
@@ -49,6 +53,7 @@ function rustBlocksOf(text, file) {
   const out = lines.map(() => '');
   let blocks = 0;
   let ignored = 0;
+  let fromExamples = 0;
   let setup = null; // { lines, fallible } of a snippet-setup comment waiting for its fence
   let ignore = false;
 
@@ -98,6 +103,11 @@ function rustBlocksOf(text, file) {
     }
     blocks += 1;
     const attributes = ignore ? `${info},ignore` : info;
+    if (/^<!-- example: \S+#\S+ -->$/.test((lines[open - 1] ?? '').trim())) {
+      blocks -= 1;
+      fromExamples += 1;
+      continue;
+    }
     if (ignore || /\bignore\b/.test(info)) ignored += 1;
 
     // The setup lines are hidden lines of the block. The fence moves up into the lines the
@@ -120,7 +130,7 @@ function rustBlocksOf(text, file) {
     ignore = false;
   }
   if (setup || ignore) throw new Error(`${file}: a snippet comment at the end of the page`);
-  return { text: out.join('\n'), blocks, ignored };
+  return { text: out.join('\n'), blocks, ignored, fromExamples };
 }
 
 const metadata = JSON.parse(cargo(['metadata', '--locked', '--no-deps', '--format-version', '1']));
@@ -160,9 +170,11 @@ const pages = fs
 
 let total = 0;
 let ignored = 0;
+let fromExamples = 0;
 const failed = [];
 for (const page of pages) {
   const result = rustBlocksOf(fs.readFileSync(path.join(root, page), 'utf8'), page);
+  fromExamples += result.fromExamples;
   if (result.blocks === 0) continue;
   total += result.blocks;
   ignored += result.ignored;
@@ -189,4 +201,4 @@ if (failed.length > 0) {
   console.error(`[check-doc-snippets] failed: ${failed.join(', ')}`);
   process.exit(1);
 }
-console.log(`[check-doc-snippets] ${total} Rust blocks of docs/ compile (${ignored} ignored).`);
+console.log(`[check-doc-snippets] ${total} Rust blocks of docs/ compile (${ignored} ignored, ${fromExamples} left to check-doc-examples).`);

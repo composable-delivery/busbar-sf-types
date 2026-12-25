@@ -32,7 +32,7 @@ cargo run -p busbar-sf-types --example type_generation_and_coverage --features a
 It asks the catalog for every type of a name, since two declaration sources can declare one name:
 
 <!-- example: crates/sf-types/examples/type_generation_and_coverage.rs#features-of-a-type -->
-```rust ignore
+```rust
 fn features_of(catalog: &Catalog, name: &str) -> BTreeSet<&'static str> {
     catalog
         .types_named(name)
@@ -42,7 +42,7 @@ fn features_of(catalog: &Catalog, name: &str) -> BTreeSet<&'static str> {
 ```
 
 <!-- example: crates/sf-types/examples/type_generation_and_coverage.rs#find -->
-```rust ignore
+```rust
 for (name, feature) in [
     ("ApexClass", "apex"),
     ("CustomObject", "objects"),
@@ -62,7 +62,7 @@ The records of `sobjects` are not in this catalog; each has the feature `sobject
 `catalog().features()` lists the features the generator writes, enabled or not, with the features each enables. That is enough to leave out of a list the features that another one turns on already:
 
 <!-- example: crates/sf-types/examples/type_generation_and_coverage.rs#minimal-features -->
-```rust ignore
+```rust
 /// Adds to `into` every feature that `feature` turns on, directly or not.
 fn enabled_by(catalog: &Catalog, feature: &str, into: &mut BTreeSet<&'static str>) {
     let Some(descriptor) = catalog.feature(feature) else {
@@ -86,7 +86,7 @@ fn without_implied(catalog: &Catalog, wanted: &BTreeSet<&'static str>) -> Vec<&'
 ```
 
 <!-- example: crates/sf-types/examples/type_generation_and_coverage.rs#implied -->
-```rust ignore
+```rust
 // A category feature turns on the categories that its types refer to.
 let apex = catalog.feature("apex").expect("`apex` is generated");
 assert_eq!(apex.enables(), ["common", "packaging"]);

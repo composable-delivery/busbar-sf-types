@@ -30,7 +30,7 @@ Each object has its own feature, `sobject-<name>`, and `all-sobjects` enables th
 The crate has no type for the envelope of a query response, so declare one:
 
 <!-- example: crates/sf-types/examples/sobjects_record_id_values.rs#envelope -->
-```rust ignore
+```rust
 #[derive(Deserialize)]
 struct QueryResponse<R> {
     done: bool,
@@ -39,7 +39,7 @@ struct QueryResponse<R> {
 ```
 
 <!-- example: crates/sf-types/examples/sobjects_record_id_values.rs#read-query -->
-```rust ignore
+```rust
 let page: QueryResponse<ScratchOrgInfo> = serde_json::from_str(SCRATCH_ORGS)?;
 assert!(page.done);
 let [active, newer] = page.records.as_slice() else {
@@ -68,7 +68,7 @@ A record field of a restricted picklist is a `Picklist`, which keeps a value the
 ## Know what a record does not check
 
 <!-- example: crates/sf-types/examples/sobjects_record_id_values.rs#unknown-keys -->
-```rust ignore
+```rust
 // A record does not refuse a key it has no field for. A misspelled field reads as absent.
 let typo: ScratchOrgInfo = serde_json::from_str(r#"{"Orgname": "Example Corp"}"#)?;
 assert!(typo.org_name.is_none());
@@ -86,7 +86,7 @@ Because the response is one value, one record with a bad `DurationDays`, `LoginU
 ## Join and route by record ID
 
 <!-- example: crates/sf-types/examples/sobjects_record_id_values.rs#record-ids -->
-```rust ignore
+```rust
 let id = active.id.expect("an ID");
 // The 15-character and 18-character forms of one ID are equal.
 assert_eq!("2SR000000000001".parse::<RecordId>()?, id);
@@ -113,7 +113,7 @@ assert_eq!(assignee.key_prefix(), KeyPrefix::from_static("005"));
 ## Keep secrets out of logs and output
 
 <!-- example: crates/sf-types/examples/sobjects_record_id_values.rs#secrets -->
-```rust ignore
+```rust
 // `Debug` redacts the secret, so a record can be logged.
 let logged = format!("{active:?}");
 assert!(!logged.contains("not-a-real-auth-code"));
@@ -138,7 +138,7 @@ A record with a secret field, `ScratchOrgInfo` or `PackageInstallRequest`, has n
 A `New…` type holds the fields a create sends. Its required fields are arguments of `new`, and its picklists are closed enums, so it cannot carry a value the describe does not list:
 
 <!-- example: crates/sf-types/examples/sobjects_record_id_values.rs#create -->
-```rust ignore
+```rust
 let org_name: OrgName = "Example Corp".parse()?;
 let mut create = NewScratchOrgInfo::new(
     org_name,
