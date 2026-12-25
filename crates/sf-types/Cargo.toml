@@ -131,6 +131,14 @@ required-features = ["schemars", "permissions"]
 name = "type_generation_and_coverage"
 required-features = ["all-types"]
 
+[[example]]
+name = "declaration_sources"
+required-features = ["declaration-sources", "apex", "custommetadata", "lwc", "objects"]
+
+[[example]]
+name = "documentation_links"
+required-features = ["documentation-links", "registry", "apex"]
+
 [[test]]
 name = "moved_to_common"
 required-features = ["common"]
