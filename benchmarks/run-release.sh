@@ -59,12 +59,14 @@ if [ -n "$subset" ]; then
   exit 0
 fi
 
-# One optimized build serves the four throughput benches.
+# One optimized build of the library serves the four throughput benches. Every bench takes ten
+# samples, Criterion's fewest; the times below are per function. One pass over the whole corpus
+# takes about a second, so its ten samples take longer than the time asked for.
 features="--features all-types,dyn-component,canonical"
-bench corpus "$features" --warm-up-time 2 --measurement-time 10
+bench corpus "$features" --warm-up-time 1 --measurement-time 5
 bench by_feature "$features" --warm-up-time 1 --measurement-time 3
-bench json "$features" --warm-up-time 2 --measurement-time 10
-bench canonical "$features" --warm-up-time 2 --measurement-time 10
+bench json "$features" --warm-up-time 1 --measurement-time 5
+bench canonical "$features" --warm-up-time 1 --measurement-time 5
 
 version="$(node -e "import('./benchmarks/scripts/results.mjs').then((r) => console.log(r.workspaceVersion()))")"
 extra=()

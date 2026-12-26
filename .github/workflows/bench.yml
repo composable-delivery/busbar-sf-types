@@ -43,7 +43,6 @@ concurrency:
 env:
   CARGO_TERM_COLOR: always
   CARGO_INCREMENTAL: 0
-  CARGO_BUILD_JOBS: 2
 
 jobs:
   heap-gate:
@@ -87,7 +86,8 @@ jobs:
     name: Release benchmarks
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
-    timeout-minutes: 240
+    # About 45 minutes are expected, most of them the compile cost of `all-types` and `full`.
+    timeout-minutes: 90
     # `bash` fails a step when any command of a pipeline fails.
     defaults:
       run:
@@ -116,11 +116,12 @@ jobs:
       - name: Fetch the tags
         run: git fetch --force --depth=1 origin "refs/tags/*:refs/tags/*"
 
-      # The optimized build of every metadata type, with link-time optimization, needs more
-      # than the runner's 16 GB: without more swap the compiler is killed.
+      # The largest build is the compile cost of `full`, which takes most of the runner's 16 GB.
+      # The swap is a margin for it; the benches themselves are built without link-time
+      # optimization (`[profile.bench]` in Cargo.toml) and need a quarter of that.
       - name: Add swap for the build
         run: |
-          sudo fallocate -l 28G /swap-bench
+          sudo fallocate -l 8G /swap-bench
           sudo chmod 600 /swap-bench
           sudo mkswap /swap-bench
           sudo swapon /swap-bench

@@ -160,7 +160,7 @@ writeResults(out, {
     documents: memory.documents,
     bytes: memory.bytes,
     memory_profile: 'bench, opt-level=1, lto=false (benchmarks/scripts/heap.sh)',
-    throughput_profile: 'bench (opt-level=3, lto=true, codegen-units=1)',
+    throughput_profile: "bench (opt-level=3, lto=false, codegen-units=16: Cargo's release defaults)",
     run_url: flags['run-url'] ?? null,
   },
   results,

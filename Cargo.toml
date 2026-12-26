@@ -28,3 +28,10 @@ busbar-sf-types = { path = "crates/sf-types" }
 opt-level = 3
 lto = true
 codegen-units = 1
+
+# The benches are built as a dependent's release build is: with Cargo's defaults. With the
+# link-time optimization of the release profile above, each bench would optimize the whole
+# crate again when it links.
+[profile.bench]
+lto = false
+codegen-units = 16
