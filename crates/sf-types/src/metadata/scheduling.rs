@@ -3241,7 +3241,7 @@ pub(crate) static SCHEDULING_POLICY_DESCRIPTOR: crate::descriptor::TypeDescripto
             },
         ],
         declared_values: &[],
-        registry_type_name: None,
+        registry_type_name: Some("SchedulingPolicy"),
         settings_member: None,
     };
 impl crate::descriptor::Described for SchedulingPolicy {

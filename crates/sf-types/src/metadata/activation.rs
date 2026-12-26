@@ -2190,7 +2190,7 @@ pub(crate) static ACTIVATION_TARGET_DESCRIPTOR: crate::descriptor::TypeDescripto
             text_kind: None,
         }],
         declared_values: &[],
-        registry_type_name: None,
+        registry_type_name: Some("ActivationTarget"),
         settings_member: None,
     };
 impl crate::descriptor::Described for ActivationTarget {

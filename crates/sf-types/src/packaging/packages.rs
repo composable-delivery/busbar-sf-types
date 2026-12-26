@@ -159,6 +159,70 @@ impl crate::descriptor::Described for Attributes {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &ATTRIBUTES_DESCRIPTOR;
 }
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
+pub enum DistributionType {
+    #[default]
+    Public,
+    PublicSecure,
+    Limited,
+}
+impl crate::declared_enum::DeclaredEnum for DistributionType {
+    const DECLARED: &'static [&'static str] = &["Public", "PublicSecure", "Limited"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Public" => Some(Self::Public),
+            "PublicSecure" => Some(Self::PublicSecure),
+            "Limited" => Some(Self::Limited),
+            _ => None,
+        }
+    }
+    fn as_str(&self) -> &'static str {
+        match self {
+            Self::Public => "Public",
+            Self::PublicSecure => "PublicSecure",
+            Self::Limited => "Limited",
+        }
+    }
+}
+impl serde::Serialize for DistributionType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::declared_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for DistributionType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::declared_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for DistributionType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "DistributionType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::DistributionType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::declared_enum::json_schema::<Self>(None)
+    }
+}
+/// The descriptor of [`DistributionType`].
+pub(crate) static DISTRIBUTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "DistributionType",
+        salesforce_name: Some("DistributionType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "packaging::packages",
+        feature: "packaging",
+        bases: &[],
+        fields: &[],
+        declared_values: <DistributionType as crate::declared_enum::DeclaredEnum>::DECLARED,
+        registry_type_name: None,
+        settings_member: None,
+    };
+impl crate::descriptor::Described for DistributionType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor = &DISTRIBUTION_TYPE_DESCRIPTOR;
+}
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum InstallValidationStatus {
     #[default]
     NOERRORSDETECTED,
@@ -2717,6 +2781,12 @@ pub struct Package2 {
         skip_serializing_if = "Option::is_none"
     )]
     pub recommended_version_id: Option<String>,
+    #[serde(
+        rename = "DistributionType",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub distribution_type: Option<DistributionType>,
 }
 impl<'de> serde::Deserialize<'de> for Package2 {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
@@ -2744,6 +2814,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for Package2 {
         "PackageErrorUsername",
         "AppAnalyticsEnabled",
         "RecommendedVersionId",
+        "DistributionType",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
         use crate::struct_reader::{
@@ -2767,6 +2838,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for Package2 {
         let mut slot_package_error_username = None;
         let mut slot_app_analytics_enabled = None;
         let mut slot_recommended_version_id = None;
+        let mut slot_distribution_type = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
                 Some(0) => read_single(&mut slot_id, "Id", &mut map)?,
@@ -2809,6 +2881,11 @@ impl<'de> crate::struct_reader::FromMap<'de> for Package2 {
                     "RecommendedVersionId",
                     &mut map,
                 )?,
+                Some(18) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_distribution_type,
+                    "DistributionType",
+                    &mut map,
+                )?,
                 _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
@@ -2832,6 +2909,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for Package2 {
             package_error_username: slot_package_error_username.unwrap_or_default(),
             app_analytics_enabled: slot_app_analytics_enabled.unwrap_or_default(),
             recommended_version_id: slot_recommended_version_id.unwrap_or_default(),
+            distribution_type: slot_distribution_type.unwrap_or_default(),
         })
     }
 }
@@ -2952,6 +3030,12 @@ impl Package2 {
         recommended_version_id: impl Into<String>,
     ) -> Self {
         self.recommended_version_id = Some(recommended_version_id.into());
+        self
+    }
+    /// Sets `DistributionType`.
+    #[must_use]
+    pub fn with_distribution_type(mut self, distribution_type: DistributionType) -> Self {
+        self.distribution_type = Some(distribution_type);
         self
     }
 }
@@ -3160,6 +3244,17 @@ pub(crate) static PACKAGE_2_DESCRIPTOR: crate::descriptor::TypeDescriptor =
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "distribution_type",
+                wire_name: "DistributionType",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &DISTRIBUTION_TYPE_DESCRIPTOR,
+                )),
                 list_semantics: None,
                 text_kind: None,
             },
@@ -5419,6 +5514,630 @@ impl crate::traits::JsonSerializable for PackageAncestryOptions {}
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 #[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
+pub struct PackageAuthorizationAddResult {
+    #[serde(rename = "Id", default)]
+    pub id: String,
+    #[serde(rename = "SubscriberOrg", default)]
+    pub subscriber_org: String,
+}
+impl<'de> serde::Deserialize<'de> for PackageAuthorizationAddResult {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PackageAuthorizationAddResult {
+    const NAME: &'static str = "PackageAuthorizationAddResult";
+    const FIELDS: &'static [&'static str] = &["Id", "SubscriberOrg"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_id = None;
+        let mut slot_subscriber_org = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_id, "Id", &mut map)?,
+                Some(1) => read_single(&mut slot_subscriber_org, "SubscriberOrg", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            id: slot_id.unwrap_or_default(),
+            subscriber_org: slot_subscriber_org.unwrap_or_default(),
+        })
+    }
+}
+#[cfg(feature = "builders")]
+impl PackageAuthorizationAddResult {
+    /// Returns a `PackageAuthorizationAddResult` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(id: impl Into<String>, subscriber_org: impl Into<String>) -> Self {
+        Self {
+            id: id.into(),
+            subscriber_org: subscriber_org.into(),
+        }
+    }
+    /// Sets `Id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = id.into();
+        self
+    }
+    /// Sets `SubscriberOrg`.
+    #[must_use]
+    pub fn with_subscriber_org(mut self, subscriber_org: impl Into<String>) -> Self {
+        self.subscriber_org = subscriber_org.into();
+        self
+    }
+}
+/// The descriptor of [`PackageAuthorizationAddResult`].
+pub(crate) static PACKAGE_AUTHORIZATION_ADD_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "PackageAuthorizationAddResult",
+        salesforce_name: Some("PackageAuthorizationAddResult"),
+        kind: crate::descriptor::TypeKind::ToolingRecord,
+        module: "packaging::packages",
+        feature: "packaging",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "id",
+                wire_name: "Id",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+                list_semantics: None,
+                text_kind: None,
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "subscriber_org",
+                wire_name: "SubscriberOrg",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+                list_semantics: None,
+                text_kind: None,
+            },
+        ],
+        declared_values: &[],
+        registry_type_name: None,
+        settings_member: None,
+    };
+impl crate::descriptor::Described for PackageAuthorizationAddResult {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &PACKAGE_AUTHORIZATION_ADD_RESULT_DESCRIPTOR;
+}
+impl crate::traits::ToolingType for PackageAuthorizationAddResult {
+    const TOOLING_TYPE_NAME: &'static str = "PackageAuthorizationAddResult";
+}
+impl crate::traits::JsonSerializable for PackageAuthorizationAddResult {}
+///
+/// `Debug` writes `[REDACTED]` for the values that grant access. Serialization writes them.
+#[derive(Clone, PartialEq, serde::Serialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
+pub struct PackageAuthorizationOptions {
+    #[serde(rename = "connection", default)]
+    pub connection: serde_json::Value,
+    #[serde(
+        rename = "subscriberPackageId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub subscriber_package_id: Option<String>,
+}
+impl std::fmt::Debug for PackageAuthorizationOptions {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("PackageAuthorizationOptions")
+            .field("connection", &"[REDACTED]")
+            .field("subscriber_package_id", &self.subscriber_package_id)
+            .finish()
+    }
+}
+impl<'de> serde::Deserialize<'de> for PackageAuthorizationOptions {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PackageAuthorizationOptions {
+    const NAME: &'static str = "PackageAuthorizationOptions";
+    const FIELDS: &'static [&'static str] = &["connection", "subscriberPackageId"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_connection = None;
+        let mut slot_subscriber_package_id = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_connection, "connection", &mut map)?,
+                Some(1) => read_single(
+                    &mut slot_subscriber_package_id,
+                    "subscriberPackageId",
+                    &mut map,
+                )?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            connection: slot_connection.unwrap_or_default(),
+            subscriber_package_id: slot_subscriber_package_id.unwrap_or_default(),
+        })
+    }
+}
+#[cfg(feature = "builders")]
+impl PackageAuthorizationOptions {
+    /// Returns a `PackageAuthorizationOptions` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(connection: serde_json::Value) -> Self {
+        Self {
+            connection,
+            subscriber_package_id: None,
+        }
+    }
+    /// Sets `connection`.
+    #[must_use]
+    pub fn with_connection(mut self, connection: serde_json::Value) -> Self {
+        self.connection = connection;
+        self
+    }
+    /// Sets `subscriberPackageId`.
+    #[must_use]
+    pub fn with_subscriber_package_id(mut self, subscriber_package_id: impl Into<String>) -> Self {
+        self.subscriber_package_id = Some(subscriber_package_id.into());
+        self
+    }
+}
+/// The descriptor of [`PackageAuthorizationOptions`].
+pub(crate) static PACKAGE_AUTHORIZATION_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "PackageAuthorizationOptions",
+        salesforce_name: Some("PackageAuthorizationOptions"),
+        kind: crate::descriptor::TypeKind::ToolingRecord,
+        module: "packaging::packages",
+        feature: "packaging",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "connection",
+                wire_name: "connection",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Untyped,
+                list_semantics: None,
+                text_kind: None,
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "subscriber_package_id",
+                wire_name: "subscriberPackageId",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+                list_semantics: None,
+                text_kind: None,
+            },
+        ],
+        declared_values: &[],
+        registry_type_name: None,
+        settings_member: None,
+    };
+impl crate::descriptor::Described for PackageAuthorizationOptions {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &PACKAGE_AUTHORIZATION_OPTIONS_DESCRIPTOR;
+}
+impl crate::traits::ToolingType for PackageAuthorizationOptions {
+    const TOOLING_TYPE_NAME: &'static str = "PackageAuthorizationOptions";
+}
+impl crate::traits::JsonSerializable for PackageAuthorizationOptions {}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
+pub struct PackageAuthorizationRecord {
+    #[serde(rename = "Id", default)]
+    pub id: String,
+    #[serde(rename = "SubscriberOrg", default)]
+    pub subscriber_org: String,
+    #[serde(
+        rename = "SubscriberPackageId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub subscriber_package_id: Option<String>,
+    #[serde(rename = "Status")]
+    pub status: PackageAuthorizationRecordStatus,
+    #[serde(rename = "CreatedDate", default)]
+    pub created_date: String,
+    #[serde(rename = "CreatedById", default)]
+    pub created_by_id: String,
+    #[serde(rename = "CreatedByUsername", default)]
+    pub created_by_username: String,
+}
+impl<'de> serde::Deserialize<'de> for PackageAuthorizationRecord {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PackageAuthorizationRecord {
+    const NAME: &'static str = "PackageAuthorizationRecord";
+    const FIELDS: &'static [&'static str] = &[
+        "Id",
+        "SubscriberOrg",
+        "SubscriberPackageId",
+        "Status",
+        "CreatedDate",
+        "CreatedById",
+        "CreatedByUsername",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_id = None;
+        let mut slot_subscriber_org = None;
+        let mut slot_subscriber_package_id = None;
+        let mut slot_status = None;
+        let mut slot_created_date = None;
+        let mut slot_created_by_id = None;
+        let mut slot_created_by_username = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_id, "Id", &mut map)?,
+                Some(1) => read_single(&mut slot_subscriber_org, "SubscriberOrg", &mut map)?,
+                Some(2) => read_single(
+                    &mut slot_subscriber_package_id,
+                    "SubscriberPackageId",
+                    &mut map,
+                )?,
+                Some(3) => read_single(&mut slot_status, "Status", &mut map)?,
+                Some(4) => read_single(&mut slot_created_date, "CreatedDate", &mut map)?,
+                Some(5) => read_single(&mut slot_created_by_id, "CreatedById", &mut map)?,
+                Some(6) => {
+                    read_single(&mut slot_created_by_username, "CreatedByUsername", &mut map)?
+                }
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_status = required(slot_status, "Status", &map)?;
+        Ok(Self {
+            id: slot_id.unwrap_or_default(),
+            subscriber_org: slot_subscriber_org.unwrap_or_default(),
+            subscriber_package_id: slot_subscriber_package_id.unwrap_or_default(),
+            status: slot_status,
+            created_date: slot_created_date.unwrap_or_default(),
+            created_by_id: slot_created_by_id.unwrap_or_default(),
+            created_by_username: slot_created_by_username.unwrap_or_default(),
+        })
+    }
+}
+#[cfg(feature = "builders")]
+impl PackageAuthorizationRecord {
+    /// Returns a `PackageAuthorizationRecord` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        id: impl Into<String>,
+        subscriber_org: impl Into<String>,
+        status: PackageAuthorizationRecordStatus,
+        created_date: impl Into<String>,
+        created_by_id: impl Into<String>,
+        created_by_username: impl Into<String>,
+    ) -> Self {
+        Self {
+            id: id.into(),
+            subscriber_org: subscriber_org.into(),
+            subscriber_package_id: None,
+            status,
+            created_date: created_date.into(),
+            created_by_id: created_by_id.into(),
+            created_by_username: created_by_username.into(),
+        }
+    }
+    /// Sets `Id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = id.into();
+        self
+    }
+    /// Sets `SubscriberOrg`.
+    #[must_use]
+    pub fn with_subscriber_org(mut self, subscriber_org: impl Into<String>) -> Self {
+        self.subscriber_org = subscriber_org.into();
+        self
+    }
+    /// Sets `SubscriberPackageId`.
+    #[must_use]
+    pub fn with_subscriber_package_id(mut self, subscriber_package_id: impl Into<String>) -> Self {
+        self.subscriber_package_id = Some(subscriber_package_id.into());
+        self
+    }
+    /// Sets `Status`.
+    #[must_use]
+    pub fn with_status(mut self, status: PackageAuthorizationRecordStatus) -> Self {
+        self.status = status;
+        self
+    }
+    /// Sets `CreatedDate`.
+    #[must_use]
+    pub fn with_created_date(mut self, created_date: impl Into<String>) -> Self {
+        self.created_date = created_date.into();
+        self
+    }
+    /// Sets `CreatedById`.
+    #[must_use]
+    pub fn with_created_by_id(mut self, created_by_id: impl Into<String>) -> Self {
+        self.created_by_id = created_by_id.into();
+        self
+    }
+    /// Sets `CreatedByUsername`.
+    #[must_use]
+    pub fn with_created_by_username(mut self, created_by_username: impl Into<String>) -> Self {
+        self.created_by_username = created_by_username.into();
+        self
+    }
+}
+/// The descriptor of [`PackageAuthorizationRecord`].
+pub(crate) static PACKAGE_AUTHORIZATION_RECORD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "PackageAuthorizationRecord",
+        salesforce_name: Some("PackageAuthorizationRecord"),
+        kind: crate::descriptor::TypeKind::ToolingRecord,
+        module: "packaging::packages",
+        feature: "packaging",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "id",
+                wire_name: "Id",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+                list_semantics: None,
+                text_kind: None,
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "subscriber_org",
+                wire_name: "SubscriberOrg",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+                list_semantics: None,
+                text_kind: None,
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "subscriber_package_id",
+                wire_name: "SubscriberPackageId",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+                list_semantics: None,
+                text_kind: None,
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "status",
+                wire_name: "Status",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &PACKAGE_AUTHORIZATION_RECORD_STATUS_DESCRIPTOR,
+                )),
+                list_semantics: None,
+                text_kind: None,
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "created_date",
+                wire_name: "CreatedDate",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+                list_semantics: None,
+                text_kind: None,
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "created_by_id",
+                wire_name: "CreatedById",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+                list_semantics: None,
+                text_kind: None,
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "created_by_username",
+                wire_name: "CreatedByUsername",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+                list_semantics: None,
+                text_kind: None,
+            },
+        ],
+        declared_values: &[],
+        registry_type_name: None,
+        settings_member: None,
+    };
+impl crate::descriptor::Described for PackageAuthorizationRecord {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &PACKAGE_AUTHORIZATION_RECORD_DESCRIPTOR;
+}
+impl crate::traits::ToolingType for PackageAuthorizationRecord {
+    const TOOLING_TYPE_NAME: &'static str = "PackageAuthorizationRecord";
+}
+impl crate::traits::JsonSerializable for PackageAuthorizationRecord {}
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
+pub enum PackageAuthorizationRecordStatus {
+    #[default]
+    Active,
+    Revoked,
+}
+impl crate::declared_enum::DeclaredEnum for PackageAuthorizationRecordStatus {
+    const DECLARED: &'static [&'static str] = &["Active", "Revoked"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Active" => Some(Self::Active),
+            "Revoked" => Some(Self::Revoked),
+            _ => None,
+        }
+    }
+    fn as_str(&self) -> &'static str {
+        match self {
+            Self::Active => "Active",
+            Self::Revoked => "Revoked",
+        }
+    }
+}
+impl serde::Serialize for PackageAuthorizationRecordStatus {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::declared_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for PackageAuthorizationRecordStatus {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::declared_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for PackageAuthorizationRecordStatus {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "PackageAuthorizationRecordStatus".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::PackageAuthorizationRecordStatus").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::declared_enum::json_schema::<Self>(None)
+    }
+}
+/// The descriptor of [`PackageAuthorizationRecordStatus`].
+pub(crate) static PACKAGE_AUTHORIZATION_RECORD_STATUS_DESCRIPTOR:
+    crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
+    rust_name: "PackageAuthorizationRecordStatus",
+    salesforce_name: None,
+    kind: crate::descriptor::TypeKind::Enum,
+    module: "packaging::packages",
+    feature: "packaging",
+    bases: &[],
+    fields: &[],
+    declared_values:
+        <PackageAuthorizationRecordStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
+    registry_type_name: None,
+    settings_member: None,
+};
+impl crate::descriptor::Described for PackageAuthorizationRecordStatus {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &PACKAGE_AUTHORIZATION_RECORD_STATUS_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
+pub struct PackageAuthorizationRemoveResult {
+    #[serde(rename = "SubscriberOrg", default)]
+    pub subscriber_org: String,
+    #[serde(rename = "removed", default)]
+    pub removed: bool,
+}
+impl<'de> serde::Deserialize<'de> for PackageAuthorizationRemoveResult {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PackageAuthorizationRemoveResult {
+    const NAME: &'static str = "PackageAuthorizationRemoveResult";
+    const FIELDS: &'static [&'static str] = &["SubscriberOrg", "removed"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_subscriber_org = None;
+        let mut slot_removed = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_subscriber_org, "SubscriberOrg", &mut map)?,
+                Some(1) => read_single(&mut slot_removed, "removed", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            subscriber_org: slot_subscriber_org.unwrap_or_default(),
+            removed: slot_removed.unwrap_or_default(),
+        })
+    }
+}
+#[cfg(feature = "builders")]
+impl PackageAuthorizationRemoveResult {
+    /// Returns a `PackageAuthorizationRemoveResult` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(subscriber_org: impl Into<String>) -> Self {
+        Self {
+            subscriber_org: subscriber_org.into(),
+            removed: false,
+        }
+    }
+    /// Sets `SubscriberOrg`.
+    #[must_use]
+    pub fn with_subscriber_org(mut self, subscriber_org: impl Into<String>) -> Self {
+        self.subscriber_org = subscriber_org.into();
+        self
+    }
+    /// Sets `removed`.
+    #[must_use]
+    pub fn with_removed(mut self, removed: bool) -> Self {
+        self.removed = removed;
+        self
+    }
+}
+/// The descriptor of [`PackageAuthorizationRemoveResult`].
+pub(crate) static PACKAGE_AUTHORIZATION_REMOVE_RESULT_DESCRIPTOR:
+    crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
+    rust_name: "PackageAuthorizationRemoveResult",
+    salesforce_name: Some("PackageAuthorizationRemoveResult"),
+    kind: crate::descriptor::TypeKind::ToolingRecord,
+    module: "packaging::packages",
+    feature: "packaging",
+    bases: &[],
+    fields: &[
+        crate::descriptor::FieldDescriptor {
+            rust_name: "subscriber_org",
+            wire_name: "SubscriberOrg",
+            presence: crate::descriptor::Presence::Required,
+            multiplicity: crate::descriptor::Multiplicity::One,
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
+        },
+        crate::descriptor::FieldDescriptor {
+            rust_name: "removed",
+            wire_name: "removed",
+            presence: crate::descriptor::Presence::Required,
+            multiplicity: crate::descriptor::Multiplicity::One,
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::Boolean),
+            list_semantics: None,
+            text_kind: None,
+        },
+    ],
+    declared_values: &[],
+    registry_type_name: None,
+    settings_member: None,
+};
+impl crate::descriptor::Described for PackageAuthorizationRemoveResult {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &PACKAGE_AUTHORIZATION_REMOVE_RESULT_DESCRIPTOR;
+}
+impl crate::traits::ToolingType for PackageAuthorizationRemoveResult {
+    const TOOLING_TYPE_NAME: &'static str = "PackageAuthorizationRemoveResult";
+}
+impl crate::traits::JsonSerializable for PackageAuthorizationRemoveResult {}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PackageBundleVersionCreateRequestResult {
     #[serde(rename = "PackageBundleId", default)]
     pub package_bundle_id: String,
@@ -5780,6 +6499,12 @@ pub struct PackageCreateOptions {
     pub error_notification_username: String,
     #[serde(rename = "path", default)]
     pub path: String,
+    #[serde(
+        rename = "distributionType",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub distribution_type: Option<SettableDistributionType>,
 }
 impl<'de> serde::Deserialize<'de> for PackageCreateOptions {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
@@ -5796,9 +6521,12 @@ impl<'de> crate::struct_reader::FromMap<'de> for PackageCreateOptions {
         "packageType",
         "errorNotificationUsername",
         "path",
+        "distributionType",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
-        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        use crate::struct_reader::{
+            read_single, read_single_as, required, skip_xml_markup_attribute, Keys,
+        };
         let mut slot_name = None;
         let mut slot_description = None;
         let mut slot_no_namespace = None;
@@ -5806,6 +6534,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for PackageCreateOptions {
         let mut slot_package_type = None;
         let mut slot_error_notification_username = None;
         let mut slot_path = None;
+        let mut slot_distribution_type = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
                 Some(0) => read_single(&mut slot_name, "name", &mut map)?,
@@ -5819,6 +6548,11 @@ impl<'de> crate::struct_reader::FromMap<'de> for PackageCreateOptions {
                     &mut map,
                 )?,
                 Some(6) => read_single(&mut slot_path, "path", &mut map)?,
+                Some(7) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_distribution_type,
+                    "distributionType",
+                    &mut map,
+                )?,
                 _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
@@ -5831,6 +6565,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for PackageCreateOptions {
             package_type: slot_package_type,
             error_notification_username: slot_error_notification_username.unwrap_or_default(),
             path: slot_path.unwrap_or_default(),
+            distribution_type: slot_distribution_type.unwrap_or_default(),
         })
     }
 }
@@ -5853,6 +6588,7 @@ impl PackageCreateOptions {
             package_type,
             error_notification_username: error_notification_username.into(),
             path: path.into(),
+            distribution_type: None,
         }
     }
     /// Sets `name`.
@@ -5898,6 +6634,12 @@ impl PackageCreateOptions {
     #[must_use]
     pub fn with_path(mut self, path: impl Into<String>) -> Self {
         self.path = path.into();
+        self
+    }
+    /// Sets `distributionType`.
+    #[must_use]
+    pub fn with_distribution_type(mut self, distribution_type: SettableDistributionType) -> Self {
+        self.distribution_type = Some(distribution_type);
         self
     }
 }
@@ -5985,6 +6727,17 @@ pub(crate) static PACKAGE_CREATE_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "distribution_type",
+                wire_name: "distributionType",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &SETTABLE_DISTRIBUTION_TYPE_DESCRIPTOR,
+                )),
                 list_semantics: None,
                 text_kind: None,
             },
@@ -9720,6 +10473,1892 @@ impl crate::traits::ToolingType for PackagePushScheduleResult {
     const TOOLING_TYPE_NAME: &'static str = "PackagePushScheduleResult";
 }
 impl crate::traits::JsonSerializable for PackagePushScheduleResult {}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
+pub struct PackageTrustLinkApproveOptions {
+    #[serde(rename = "requestId", default, skip_serializing_if = "Option::is_none")]
+    pub request_id: Option<String>,
+    #[serde(
+        rename = "authoringOrgId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub authoring_org_id: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for PackageTrustLinkApproveOptions {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PackageTrustLinkApproveOptions {
+    const NAME: &'static str = "PackageTrustLinkApproveOptions";
+    const FIELDS: &'static [&'static str] = &["requestId", "authoringOrgId"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_request_id = None;
+        let mut slot_authoring_org_id = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_request_id, "requestId", &mut map)?,
+                Some(1) => read_single(&mut slot_authoring_org_id, "authoringOrgId", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            request_id: slot_request_id.unwrap_or_default(),
+            authoring_org_id: slot_authoring_org_id.unwrap_or_default(),
+        })
+    }
+}
+#[cfg(feature = "builders")]
+impl PackageTrustLinkApproveOptions {
+    /// Returns a `PackageTrustLinkApproveOptions` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `requestId`.
+    #[must_use]
+    pub fn with_request_id(mut self, request_id: impl Into<String>) -> Self {
+        self.request_id = Some(request_id.into());
+        self
+    }
+    /// Sets `authoringOrgId`.
+    #[must_use]
+    pub fn with_authoring_org_id(mut self, authoring_org_id: impl Into<String>) -> Self {
+        self.authoring_org_id = Some(authoring_org_id.into());
+        self
+    }
+}
+/// The descriptor of [`PackageTrustLinkApproveOptions`].
+pub(crate) static PACKAGE_TRUST_LINK_APPROVE_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "PackageTrustLinkApproveOptions",
+        salesforce_name: Some("PackageTrustLinkApproveOptions"),
+        kind: crate::descriptor::TypeKind::ToolingRecord,
+        module: "packaging::packages",
+        feature: "packaging",
+        bases: &[crate::descriptor::TypeRef::new(
+            &PACKAGE_TRUST_LINK_SELECTOR_OPTIONS_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "request_id",
+                wire_name: "requestId",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+                list_semantics: None,
+                text_kind: None,
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "authoring_org_id",
+                wire_name: "authoringOrgId",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+                list_semantics: None,
+                text_kind: None,
+            },
+        ],
+        declared_values: &[],
+        registry_type_name: None,
+        settings_member: None,
+    };
+impl crate::descriptor::Described for PackageTrustLinkApproveOptions {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &PACKAGE_TRUST_LINK_APPROVE_OPTIONS_DESCRIPTOR;
+}
+impl crate::traits::ToolingType for PackageTrustLinkApproveOptions {
+    const TOOLING_TYPE_NAME: &'static str = "PackageTrustLinkApproveOptions";
+}
+impl crate::traits::JsonSerializable for PackageTrustLinkApproveOptions {}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
+pub struct PackageTrustLinkApproveResult {
+    #[serde(rename = "LinkRequestId", default)]
+    pub link_request_id: String,
+    #[serde(rename = "AuthoringOrgId", default)]
+    pub authoring_org_id: String,
+    #[serde(rename = "VerifiedOrgId", default)]
+    pub verified_org_id: String,
+    #[serde(rename = "Status", default)]
+    pub status: String,
+}
+impl<'de> serde::Deserialize<'de> for PackageTrustLinkApproveResult {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PackageTrustLinkApproveResult {
+    const NAME: &'static str = "PackageTrustLinkApproveResult";
+    const FIELDS: &'static [&'static str] =
+        &["LinkRequestId", "AuthoringOrgId", "VerifiedOrgId", "Status"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_link_request_id = None;
+        let mut slot_authoring_org_id = None;
+        let mut slot_verified_org_id = None;
+        let mut slot_status = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_link_request_id, "LinkRequestId", &mut map)?,
+                Some(1) => read_single(&mut slot_authoring_org_id, "AuthoringOrgId", &mut map)?,
+                Some(2) => read_single(&mut slot_verified_org_id, "VerifiedOrgId", &mut map)?,
+                Some(3) => read_single(&mut slot_status, "Status", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            link_request_id: slot_link_request_id.unwrap_or_default(),
+            authoring_org_id: slot_authoring_org_id.unwrap_or_default(),
+            verified_org_id: slot_verified_org_id.unwrap_or_default(),
+            status: slot_status.unwrap_or_default(),
+        })
+    }
+}
+#[cfg(feature = "builders")]
+impl PackageTrustLinkApproveResult {
+    /// Returns a `PackageTrustLinkApproveResult` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        link_request_id: impl Into<String>,
+        authoring_org_id: impl Into<String>,
+        verified_org_id: impl Into<String>,
+        status: impl Into<String>,
+    ) -> Self {
+        Self {
+            link_request_id: link_request_id.into(),
+            authoring_org_id: authoring_org_id.into(),
+            verified_org_id: verified_org_id.into(),
+            status: status.into(),
+        }
+    }
+    /// Sets `LinkRequestId`.
+    #[must_use]
+    pub fn with_link_request_id(mut self, link_request_id: impl Into<String>) -> Self {
+        self.link_request_id = link_request_id.into();
+        self
+    }
+    /// Sets `AuthoringOrgId`.
+    #[must_use]
+    pub fn with_authoring_org_id(mut self, authoring_org_id: impl Into<String>) -> Self {
+        self.authoring_org_id = authoring_org_id.into();
+        self
+    }
+    /// Sets `VerifiedOrgId`.
+    #[must_use]
+    pub fn with_verified_org_id(mut self, verified_org_id: impl Into<String>) -> Self {
+        self.verified_org_id = verified_org_id.into();
+        self
+    }
+    /// Sets `Status`.
+    #[must_use]
+    pub fn with_status(mut self, status: impl Into<String>) -> Self {
+        self.status = status.into();
+        self
+    }
+}
+/// The descriptor of [`PackageTrustLinkApproveResult`].
+pub(crate) static PACKAGE_TRUST_LINK_APPROVE_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "PackageTrustLinkApproveResult",
+        salesforce_name: Some("PackageTrustLinkApproveResult"),
+        kind: crate::descriptor::TypeKind::ToolingRecord,
+        module: "packaging::packages",
+        feature: "packaging",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "link_request_id",
+                wire_name: "LinkRequestId",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+                list_semantics: None,
+                text_kind: None,
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "authoring_org_id",
+                wire_name: "AuthoringOrgId",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+                list_semantics: None,
+                text_kind: None,
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "verified_org_id",
+                wire_name: "VerifiedOrgId",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+                list_semantics: None,
+                text_kind: None,
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "status",
+                wire_name: "Status",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+                list_semantics: None,
+                text_kind: None,
+            },
+        ],
+        declared_values: &[],
+        registry_type_name: None,
+        settings_member: None,
+    };
+impl crate::descriptor::Described for PackageTrustLinkApproveResult {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &PACKAGE_TRUST_LINK_APPROVE_RESULT_DESCRIPTOR;
+}
+impl crate::traits::ToolingType for PackageTrustLinkApproveResult {
+    const TOOLING_TYPE_NAME: &'static str = "PackageTrustLinkApproveResult";
+}
+impl crate::traits::JsonSerializable for PackageTrustLinkApproveResult {}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
+pub struct PackageTrustLinkDenyOptions {
+    #[serde(rename = "requestId", default, skip_serializing_if = "Option::is_none")]
+    pub request_id: Option<String>,
+    #[serde(
+        rename = "authoringOrgId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub authoring_org_id: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for PackageTrustLinkDenyOptions {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PackageTrustLinkDenyOptions {
+    const NAME: &'static str = "PackageTrustLinkDenyOptions";
+    const FIELDS: &'static [&'static str] = &["requestId", "authoringOrgId"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_request_id = None;
+        let mut slot_authoring_org_id = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_request_id, "requestId", &mut map)?,
+                Some(1) => read_single(&mut slot_authoring_org_id, "authoringOrgId", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            request_id: slot_request_id.unwrap_or_default(),
+            authoring_org_id: slot_authoring_org_id.unwrap_or_default(),
+        })
+    }
+}
+#[cfg(feature = "builders")]
+impl PackageTrustLinkDenyOptions {
+    /// Returns a `PackageTrustLinkDenyOptions` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `requestId`.
+    #[must_use]
+    pub fn with_request_id(mut self, request_id: impl Into<String>) -> Self {
+        self.request_id = Some(request_id.into());
+        self
+    }
+    /// Sets `authoringOrgId`.
+    #[must_use]
+    pub fn with_authoring_org_id(mut self, authoring_org_id: impl Into<String>) -> Self {
+        self.authoring_org_id = Some(authoring_org_id.into());
+        self
+    }
+}
+/// The descriptor of [`PackageTrustLinkDenyOptions`].
+pub(crate) static PACKAGE_TRUST_LINK_DENY_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "PackageTrustLinkDenyOptions",
+        salesforce_name: Some("PackageTrustLinkDenyOptions"),
+        kind: crate::descriptor::TypeKind::ToolingRecord,
+        module: "packaging::packages",
+        feature: "packaging",
+        bases: &[crate::descriptor::TypeRef::new(
+            &PACKAGE_TRUST_LINK_SELECTOR_OPTIONS_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "request_id",
+                wire_name: "requestId",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+                list_semantics: None,
+                text_kind: None,
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "authoring_org_id",
+                wire_name: "authoringOrgId",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+                list_semantics: None,
+                text_kind: None,
+            },
+        ],
+        declared_values: &[],
+        registry_type_name: None,
+        settings_member: None,
+    };
+impl crate::descriptor::Described for PackageTrustLinkDenyOptions {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &PACKAGE_TRUST_LINK_DENY_OPTIONS_DESCRIPTOR;
+}
+impl crate::traits::ToolingType for PackageTrustLinkDenyOptions {
+    const TOOLING_TYPE_NAME: &'static str = "PackageTrustLinkDenyOptions";
+}
+impl crate::traits::JsonSerializable for PackageTrustLinkDenyOptions {}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
+pub struct PackageTrustLinkDenyResult {
+    #[serde(rename = "LinkRequestId", default)]
+    pub link_request_id: String,
+    #[serde(rename = "AuthoringOrgId", default)]
+    pub authoring_org_id: String,
+    #[serde(rename = "VerifiedOrgId", default)]
+    pub verified_org_id: String,
+    #[serde(rename = "Status", default)]
+    pub status: String,
+}
+impl<'de> serde::Deserialize<'de> for PackageTrustLinkDenyResult {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PackageTrustLinkDenyResult {
+    const NAME: &'static str = "PackageTrustLinkDenyResult";
+    const FIELDS: &'static [&'static str] =
+        &["LinkRequestId", "AuthoringOrgId", "VerifiedOrgId", "Status"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_link_request_id = None;
+        let mut slot_authoring_org_id = None;
+        let mut slot_verified_org_id = None;
+        let mut slot_status = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_link_request_id, "LinkRequestId", &mut map)?,
+                Some(1) => read_single(&mut slot_authoring_org_id, "AuthoringOrgId", &mut map)?,
+                Some(2) => read_single(&mut slot_verified_org_id, "VerifiedOrgId", &mut map)?,
+                Some(3) => read_single(&mut slot_status, "Status", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            link_request_id: slot_link_request_id.unwrap_or_default(),
+            authoring_org_id: slot_authoring_org_id.unwrap_or_default(),
+            verified_org_id: slot_verified_org_id.unwrap_or_default(),
+            status: slot_status.unwrap_or_default(),
+        })
+    }
+}
+#[cfg(feature = "builders")]
+impl PackageTrustLinkDenyResult {
+    /// Returns a `PackageTrustLinkDenyResult` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        link_request_id: impl Into<String>,
+        authoring_org_id: impl Into<String>,
+        verified_org_id: impl Into<String>,
+        status: impl Into<String>,
+    ) -> Self {
+        Self {
+            link_request_id: link_request_id.into(),
+            authoring_org_id: authoring_org_id.into(),
+            verified_org_id: verified_org_id.into(),
+            status: status.into(),
+        }
+    }
+    /// Sets `LinkRequestId`.
+    #[must_use]
+    pub fn with_link_request_id(mut self, link_request_id: impl Into<String>) -> Self {
+        self.link_request_id = link_request_id.into();
+        self
+    }
+    /// Sets `AuthoringOrgId`.
+    #[must_use]
+    pub fn with_authoring_org_id(mut self, authoring_org_id: impl Into<String>) -> Self {
+        self.authoring_org_id = authoring_org_id.into();
+        self
+    }
+    /// Sets `VerifiedOrgId`.
+    #[must_use]
+    pub fn with_verified_org_id(mut self, verified_org_id: impl Into<String>) -> Self {
+        self.verified_org_id = verified_org_id.into();
+        self
+    }
+    /// Sets `Status`.
+    #[must_use]
+    pub fn with_status(mut self, status: impl Into<String>) -> Self {
+        self.status = status.into();
+        self
+    }
+}
+/// The descriptor of [`PackageTrustLinkDenyResult`].
+pub(crate) static PACKAGE_TRUST_LINK_DENY_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "PackageTrustLinkDenyResult",
+        salesforce_name: Some("PackageTrustLinkDenyResult"),
+        kind: crate::descriptor::TypeKind::ToolingRecord,
+        module: "packaging::packages",
+        feature: "packaging",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "link_request_id",
+                wire_name: "LinkRequestId",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+                list_semantics: None,
+                text_kind: None,
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "authoring_org_id",
+                wire_name: "AuthoringOrgId",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+                list_semantics: None,
+                text_kind: None,
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "verified_org_id",
+                wire_name: "VerifiedOrgId",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+                list_semantics: None,
+                text_kind: None,
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "status",
+                wire_name: "Status",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+                list_semantics: None,
+                text_kind: None,
+            },
+        ],
+        declared_values: &[],
+        registry_type_name: None,
+        settings_member: None,
+    };
+impl crate::descriptor::Described for PackageTrustLinkDenyResult {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &PACKAGE_TRUST_LINK_DENY_RESULT_DESCRIPTOR;
+}
+impl crate::traits::ToolingType for PackageTrustLinkDenyResult {
+    const TOOLING_TYPE_NAME: &'static str = "PackageTrustLinkDenyResult";
+}
+impl crate::traits::JsonSerializable for PackageTrustLinkDenyResult {}
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
+pub enum PackageTrustLinkListStatusFilter {
+    #[default]
+    Pending,
+    Approved,
+    Declined,
+    Revoked,
+}
+impl crate::declared_enum::DeclaredEnum for PackageTrustLinkListStatusFilter {
+    const DECLARED: &'static [&'static str] = &["pending", "approved", "declined", "revoked"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "pending" => Some(Self::Pending),
+            "approved" => Some(Self::Approved),
+            "declined" => Some(Self::Declined),
+            "revoked" => Some(Self::Revoked),
+            _ => None,
+        }
+    }
+    fn as_str(&self) -> &'static str {
+        match self {
+            Self::Pending => "pending",
+            Self::Approved => "approved",
+            Self::Declined => "declined",
+            Self::Revoked => "revoked",
+        }
+    }
+}
+impl serde::Serialize for PackageTrustLinkListStatusFilter {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::declared_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for PackageTrustLinkListStatusFilter {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::declared_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for PackageTrustLinkListStatusFilter {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "PackageTrustLinkListStatusFilter".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::PackageTrustLinkListStatusFilter").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::declared_enum::json_schema::<Self>(None)
+    }
+}
+/// The descriptor of [`PackageTrustLinkListStatusFilter`].
+pub(crate) static PACKAGE_TRUST_LINK_LIST_STATUS_FILTER_DESCRIPTOR:
+    crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
+    rust_name: "PackageTrustLinkListStatusFilter",
+    salesforce_name: Some("PackageTrustLinkListStatusFilter"),
+    kind: crate::descriptor::TypeKind::Enum,
+    module: "packaging::packages",
+    feature: "packaging",
+    bases: &[],
+    fields: &[],
+    declared_values:
+        <PackageTrustLinkListStatusFilter as crate::declared_enum::DeclaredEnum>::DECLARED,
+    registry_type_name: None,
+    settings_member: None,
+};
+impl crate::descriptor::Described for PackageTrustLinkListStatusFilter {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &PACKAGE_TRUST_LINK_LIST_STATUS_FILTER_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
+pub struct PackageTrustLinkRecord {
+    #[serde(rename = "Id", default)]
+    pub id: String,
+    #[serde(rename = "AuthoringOrg", default)]
+    pub authoring_org: String,
+    #[serde(rename = "VerifiedOrg", default)]
+    pub verified_org: String,
+    #[serde(rename = "Status")]
+    pub status: PackageTrustLinkStatus,
+    #[serde(
+        rename = "RequestedBy",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub requested_by: Option<String>,
+    #[serde(rename = "CreatedDate", default)]
+    pub created_date: String,
+    #[serde(
+        rename = "EstablishedDate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub established_date: Option<String>,
+    #[serde(
+        rename = "RevokedDate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub revoked_date: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for PackageTrustLinkRecord {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PackageTrustLinkRecord {
+    const NAME: &'static str = "PackageTrustLinkRecord";
+    const FIELDS: &'static [&'static str] = &[
+        "Id",
+        "AuthoringOrg",
+        "VerifiedOrg",
+        "Status",
+        "RequestedBy",
+        "CreatedDate",
+        "EstablishedDate",
+        "RevokedDate",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, required, skip_xml_markup_attribute, Keys};
+        let mut slot_id = None;
+        let mut slot_authoring_org = None;
+        let mut slot_verified_org = None;
+        let mut slot_status = None;
+        let mut slot_requested_by = None;
+        let mut slot_created_date = None;
+        let mut slot_established_date = None;
+        let mut slot_revoked_date = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_id, "Id", &mut map)?,
+                Some(1) => read_single(&mut slot_authoring_org, "AuthoringOrg", &mut map)?,
+                Some(2) => read_single(&mut slot_verified_org, "VerifiedOrg", &mut map)?,
+                Some(3) => read_single(&mut slot_status, "Status", &mut map)?,
+                Some(4) => read_single(&mut slot_requested_by, "RequestedBy", &mut map)?,
+                Some(5) => read_single(&mut slot_created_date, "CreatedDate", &mut map)?,
+                Some(6) => read_single(&mut slot_established_date, "EstablishedDate", &mut map)?,
+                Some(7) => read_single(&mut slot_revoked_date, "RevokedDate", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        let slot_status = required(slot_status, "Status", &map)?;
+        Ok(Self {
+            id: slot_id.unwrap_or_default(),
+            authoring_org: slot_authoring_org.unwrap_or_default(),
+            verified_org: slot_verified_org.unwrap_or_default(),
+            status: slot_status,
+            requested_by: slot_requested_by.unwrap_or_default(),
+            created_date: slot_created_date.unwrap_or_default(),
+            established_date: slot_established_date.unwrap_or_default(),
+            revoked_date: slot_revoked_date.unwrap_or_default(),
+        })
+    }
+}
+#[cfg(feature = "builders")]
+impl PackageTrustLinkRecord {
+    /// Returns a `PackageTrustLinkRecord` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        id: impl Into<String>,
+        authoring_org: impl Into<String>,
+        verified_org: impl Into<String>,
+        status: PackageTrustLinkStatus,
+        created_date: impl Into<String>,
+    ) -> Self {
+        Self {
+            id: id.into(),
+            authoring_org: authoring_org.into(),
+            verified_org: verified_org.into(),
+            status,
+            requested_by: None,
+            created_date: created_date.into(),
+            established_date: None,
+            revoked_date: None,
+        }
+    }
+    /// Sets `Id`.
+    #[must_use]
+    pub fn with_id(mut self, id: impl Into<String>) -> Self {
+        self.id = id.into();
+        self
+    }
+    /// Sets `AuthoringOrg`.
+    #[must_use]
+    pub fn with_authoring_org(mut self, authoring_org: impl Into<String>) -> Self {
+        self.authoring_org = authoring_org.into();
+        self
+    }
+    /// Sets `VerifiedOrg`.
+    #[must_use]
+    pub fn with_verified_org(mut self, verified_org: impl Into<String>) -> Self {
+        self.verified_org = verified_org.into();
+        self
+    }
+    /// Sets `Status`.
+    #[must_use]
+    pub fn with_status(mut self, status: PackageTrustLinkStatus) -> Self {
+        self.status = status;
+        self
+    }
+    /// Sets `RequestedBy`.
+    #[must_use]
+    pub fn with_requested_by(mut self, requested_by: impl Into<String>) -> Self {
+        self.requested_by = Some(requested_by.into());
+        self
+    }
+    /// Sets `CreatedDate`.
+    #[must_use]
+    pub fn with_created_date(mut self, created_date: impl Into<String>) -> Self {
+        self.created_date = created_date.into();
+        self
+    }
+    /// Sets `EstablishedDate`.
+    #[must_use]
+    pub fn with_established_date(mut self, established_date: impl Into<String>) -> Self {
+        self.established_date = Some(established_date.into());
+        self
+    }
+    /// Sets `RevokedDate`.
+    #[must_use]
+    pub fn with_revoked_date(mut self, revoked_date: impl Into<String>) -> Self {
+        self.revoked_date = Some(revoked_date.into());
+        self
+    }
+}
+/// The descriptor of [`PackageTrustLinkRecord`].
+pub(crate) static PACKAGE_TRUST_LINK_RECORD_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "PackageTrustLinkRecord",
+        salesforce_name: Some("PackageTrustLinkRecord"),
+        kind: crate::descriptor::TypeKind::ToolingRecord,
+        module: "packaging::packages",
+        feature: "packaging",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "id",
+                wire_name: "Id",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+                list_semantics: None,
+                text_kind: None,
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "authoring_org",
+                wire_name: "AuthoringOrg",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+                list_semantics: None,
+                text_kind: None,
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "verified_org",
+                wire_name: "VerifiedOrg",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+                list_semantics: None,
+                text_kind: None,
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "status",
+                wire_name: "Status",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &PACKAGE_TRUST_LINK_STATUS_DESCRIPTOR,
+                )),
+                list_semantics: None,
+                text_kind: None,
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "requested_by",
+                wire_name: "RequestedBy",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+                list_semantics: None,
+                text_kind: None,
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "created_date",
+                wire_name: "CreatedDate",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+                list_semantics: None,
+                text_kind: None,
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "established_date",
+                wire_name: "EstablishedDate",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+                list_semantics: None,
+                text_kind: None,
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "revoked_date",
+                wire_name: "RevokedDate",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+                list_semantics: None,
+                text_kind: None,
+            },
+        ],
+        declared_values: &[],
+        registry_type_name: None,
+        settings_member: None,
+    };
+impl crate::descriptor::Described for PackageTrustLinkRecord {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &PACKAGE_TRUST_LINK_RECORD_DESCRIPTOR;
+}
+impl crate::traits::ToolingType for PackageTrustLinkRecord {
+    const TOOLING_TYPE_NAME: &'static str = "PackageTrustLinkRecord";
+}
+impl crate::traits::JsonSerializable for PackageTrustLinkRecord {}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
+pub struct PackageTrustLinkRequestOptions {
+    #[serde(rename = "verifiedOrgId", default)]
+    pub verified_org_id: String,
+}
+impl<'de> serde::Deserialize<'de> for PackageTrustLinkRequestOptions {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PackageTrustLinkRequestOptions {
+    const NAME: &'static str = "PackageTrustLinkRequestOptions";
+    const FIELDS: &'static [&'static str] = &["verifiedOrgId"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_verified_org_id = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_verified_org_id, "verifiedOrgId", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            verified_org_id: slot_verified_org_id.unwrap_or_default(),
+        })
+    }
+}
+#[cfg(feature = "builders")]
+impl PackageTrustLinkRequestOptions {
+    /// Returns a `PackageTrustLinkRequestOptions` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(verified_org_id: impl Into<String>) -> Self {
+        Self {
+            verified_org_id: verified_org_id.into(),
+        }
+    }
+    /// Sets `verifiedOrgId`.
+    #[must_use]
+    pub fn with_verified_org_id(mut self, verified_org_id: impl Into<String>) -> Self {
+        self.verified_org_id = verified_org_id.into();
+        self
+    }
+}
+/// The descriptor of [`PackageTrustLinkRequestOptions`].
+pub(crate) static PACKAGE_TRUST_LINK_REQUEST_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "PackageTrustLinkRequestOptions",
+        salesforce_name: Some("PackageTrustLinkRequestOptions"),
+        kind: crate::descriptor::TypeKind::ToolingRecord,
+        module: "packaging::packages",
+        feature: "packaging",
+        bases: &[],
+        fields: &[crate::descriptor::FieldDescriptor {
+            rust_name: "verified_org_id",
+            wire_name: "verifiedOrgId",
+            presence: crate::descriptor::Presence::Required,
+            multiplicity: crate::descriptor::Multiplicity::One,
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
+        }],
+        declared_values: &[],
+        registry_type_name: None,
+        settings_member: None,
+    };
+impl crate::descriptor::Described for PackageTrustLinkRequestOptions {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &PACKAGE_TRUST_LINK_REQUEST_OPTIONS_DESCRIPTOR;
+}
+impl crate::traits::ToolingType for PackageTrustLinkRequestOptions {
+    const TOOLING_TYPE_NAME: &'static str = "PackageTrustLinkRequestOptions";
+}
+impl crate::traits::JsonSerializable for PackageTrustLinkRequestOptions {}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
+pub struct PackageTrustLinkRequestResult {
+    #[serde(rename = "LinkRequestId", default)]
+    pub link_request_id: String,
+    #[serde(rename = "VerifiedOrgId", default)]
+    pub verified_org_id: String,
+    #[serde(rename = "Status", default)]
+    pub status: String,
+}
+impl<'de> serde::Deserialize<'de> for PackageTrustLinkRequestResult {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PackageTrustLinkRequestResult {
+    const NAME: &'static str = "PackageTrustLinkRequestResult";
+    const FIELDS: &'static [&'static str] = &["LinkRequestId", "VerifiedOrgId", "Status"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_link_request_id = None;
+        let mut slot_verified_org_id = None;
+        let mut slot_status = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_link_request_id, "LinkRequestId", &mut map)?,
+                Some(1) => read_single(&mut slot_verified_org_id, "VerifiedOrgId", &mut map)?,
+                Some(2) => read_single(&mut slot_status, "Status", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            link_request_id: slot_link_request_id.unwrap_or_default(),
+            verified_org_id: slot_verified_org_id.unwrap_or_default(),
+            status: slot_status.unwrap_or_default(),
+        })
+    }
+}
+#[cfg(feature = "builders")]
+impl PackageTrustLinkRequestResult {
+    /// Returns a `PackageTrustLinkRequestResult` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        link_request_id: impl Into<String>,
+        verified_org_id: impl Into<String>,
+        status: impl Into<String>,
+    ) -> Self {
+        Self {
+            link_request_id: link_request_id.into(),
+            verified_org_id: verified_org_id.into(),
+            status: status.into(),
+        }
+    }
+    /// Sets `LinkRequestId`.
+    #[must_use]
+    pub fn with_link_request_id(mut self, link_request_id: impl Into<String>) -> Self {
+        self.link_request_id = link_request_id.into();
+        self
+    }
+    /// Sets `VerifiedOrgId`.
+    #[must_use]
+    pub fn with_verified_org_id(mut self, verified_org_id: impl Into<String>) -> Self {
+        self.verified_org_id = verified_org_id.into();
+        self
+    }
+    /// Sets `Status`.
+    #[must_use]
+    pub fn with_status(mut self, status: impl Into<String>) -> Self {
+        self.status = status.into();
+        self
+    }
+}
+/// The descriptor of [`PackageTrustLinkRequestResult`].
+pub(crate) static PACKAGE_TRUST_LINK_REQUEST_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "PackageTrustLinkRequestResult",
+        salesforce_name: Some("PackageTrustLinkRequestResult"),
+        kind: crate::descriptor::TypeKind::ToolingRecord,
+        module: "packaging::packages",
+        feature: "packaging",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "link_request_id",
+                wire_name: "LinkRequestId",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+                list_semantics: None,
+                text_kind: None,
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "verified_org_id",
+                wire_name: "VerifiedOrgId",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+                list_semantics: None,
+                text_kind: None,
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "status",
+                wire_name: "Status",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+                list_semantics: None,
+                text_kind: None,
+            },
+        ],
+        declared_values: &[],
+        registry_type_name: None,
+        settings_member: None,
+    };
+impl crate::descriptor::Described for PackageTrustLinkRequestResult {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &PACKAGE_TRUST_LINK_REQUEST_RESULT_DESCRIPTOR;
+}
+impl crate::traits::ToolingType for PackageTrustLinkRequestResult {
+    const TOOLING_TYPE_NAME: &'static str = "PackageTrustLinkRequestResult";
+}
+impl crate::traits::JsonSerializable for PackageTrustLinkRequestResult {}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
+pub struct PackageTrustLinkRevokeOptions {
+    #[serde(rename = "requestId", default, skip_serializing_if = "Option::is_none")]
+    pub request_id: Option<String>,
+    #[serde(
+        rename = "authoringOrgId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub authoring_org_id: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for PackageTrustLinkRevokeOptions {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PackageTrustLinkRevokeOptions {
+    const NAME: &'static str = "PackageTrustLinkRevokeOptions";
+    const FIELDS: &'static [&'static str] = &["requestId", "authoringOrgId"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_request_id = None;
+        let mut slot_authoring_org_id = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_request_id, "requestId", &mut map)?,
+                Some(1) => read_single(&mut slot_authoring_org_id, "authoringOrgId", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            request_id: slot_request_id.unwrap_or_default(),
+            authoring_org_id: slot_authoring_org_id.unwrap_or_default(),
+        })
+    }
+}
+#[cfg(feature = "builders")]
+impl PackageTrustLinkRevokeOptions {
+    /// Returns a `PackageTrustLinkRevokeOptions` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `requestId`.
+    #[must_use]
+    pub fn with_request_id(mut self, request_id: impl Into<String>) -> Self {
+        self.request_id = Some(request_id.into());
+        self
+    }
+    /// Sets `authoringOrgId`.
+    #[must_use]
+    pub fn with_authoring_org_id(mut self, authoring_org_id: impl Into<String>) -> Self {
+        self.authoring_org_id = Some(authoring_org_id.into());
+        self
+    }
+}
+/// The descriptor of [`PackageTrustLinkRevokeOptions`].
+pub(crate) static PACKAGE_TRUST_LINK_REVOKE_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "PackageTrustLinkRevokeOptions",
+        salesforce_name: Some("PackageTrustLinkRevokeOptions"),
+        kind: crate::descriptor::TypeKind::ToolingRecord,
+        module: "packaging::packages",
+        feature: "packaging",
+        bases: &[crate::descriptor::TypeRef::new(
+            &PACKAGE_TRUST_LINK_SELECTOR_OPTIONS_DESCRIPTOR,
+        )],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "request_id",
+                wire_name: "requestId",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+                list_semantics: None,
+                text_kind: None,
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "authoring_org_id",
+                wire_name: "authoringOrgId",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+                list_semantics: None,
+                text_kind: None,
+            },
+        ],
+        declared_values: &[],
+        registry_type_name: None,
+        settings_member: None,
+    };
+impl crate::descriptor::Described for PackageTrustLinkRevokeOptions {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &PACKAGE_TRUST_LINK_REVOKE_OPTIONS_DESCRIPTOR;
+}
+impl crate::traits::ToolingType for PackageTrustLinkRevokeOptions {
+    const TOOLING_TYPE_NAME: &'static str = "PackageTrustLinkRevokeOptions";
+}
+impl crate::traits::JsonSerializable for PackageTrustLinkRevokeOptions {}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
+pub struct PackageTrustLinkRevokeResult {
+    #[serde(rename = "LinkRequestId", default)]
+    pub link_request_id: String,
+    #[serde(rename = "AuthoringOrgId", default)]
+    pub authoring_org_id: String,
+    #[serde(rename = "VerifiedOrgId", default)]
+    pub verified_org_id: String,
+    #[serde(rename = "Status", default)]
+    pub status: String,
+}
+impl<'de> serde::Deserialize<'de> for PackageTrustLinkRevokeResult {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PackageTrustLinkRevokeResult {
+    const NAME: &'static str = "PackageTrustLinkRevokeResult";
+    const FIELDS: &'static [&'static str] =
+        &["LinkRequestId", "AuthoringOrgId", "VerifiedOrgId", "Status"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_link_request_id = None;
+        let mut slot_authoring_org_id = None;
+        let mut slot_verified_org_id = None;
+        let mut slot_status = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_link_request_id, "LinkRequestId", &mut map)?,
+                Some(1) => read_single(&mut slot_authoring_org_id, "AuthoringOrgId", &mut map)?,
+                Some(2) => read_single(&mut slot_verified_org_id, "VerifiedOrgId", &mut map)?,
+                Some(3) => read_single(&mut slot_status, "Status", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            link_request_id: slot_link_request_id.unwrap_or_default(),
+            authoring_org_id: slot_authoring_org_id.unwrap_or_default(),
+            verified_org_id: slot_verified_org_id.unwrap_or_default(),
+            status: slot_status.unwrap_or_default(),
+        })
+    }
+}
+#[cfg(feature = "builders")]
+impl PackageTrustLinkRevokeResult {
+    /// Returns a `PackageTrustLinkRevokeResult` with its required fields set and every other field absent.
+    #[must_use]
+    pub fn new(
+        link_request_id: impl Into<String>,
+        authoring_org_id: impl Into<String>,
+        verified_org_id: impl Into<String>,
+        status: impl Into<String>,
+    ) -> Self {
+        Self {
+            link_request_id: link_request_id.into(),
+            authoring_org_id: authoring_org_id.into(),
+            verified_org_id: verified_org_id.into(),
+            status: status.into(),
+        }
+    }
+    /// Sets `LinkRequestId`.
+    #[must_use]
+    pub fn with_link_request_id(mut self, link_request_id: impl Into<String>) -> Self {
+        self.link_request_id = link_request_id.into();
+        self
+    }
+    /// Sets `AuthoringOrgId`.
+    #[must_use]
+    pub fn with_authoring_org_id(mut self, authoring_org_id: impl Into<String>) -> Self {
+        self.authoring_org_id = authoring_org_id.into();
+        self
+    }
+    /// Sets `VerifiedOrgId`.
+    #[must_use]
+    pub fn with_verified_org_id(mut self, verified_org_id: impl Into<String>) -> Self {
+        self.verified_org_id = verified_org_id.into();
+        self
+    }
+    /// Sets `Status`.
+    #[must_use]
+    pub fn with_status(mut self, status: impl Into<String>) -> Self {
+        self.status = status.into();
+        self
+    }
+}
+/// The descriptor of [`PackageTrustLinkRevokeResult`].
+pub(crate) static PACKAGE_TRUST_LINK_REVOKE_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "PackageTrustLinkRevokeResult",
+        salesforce_name: Some("PackageTrustLinkRevokeResult"),
+        kind: crate::descriptor::TypeKind::ToolingRecord,
+        module: "packaging::packages",
+        feature: "packaging",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "link_request_id",
+                wire_name: "LinkRequestId",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+                list_semantics: None,
+                text_kind: None,
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "authoring_org_id",
+                wire_name: "AuthoringOrgId",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+                list_semantics: None,
+                text_kind: None,
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "verified_org_id",
+                wire_name: "VerifiedOrgId",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+                list_semantics: None,
+                text_kind: None,
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "status",
+                wire_name: "Status",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+                list_semantics: None,
+                text_kind: None,
+            },
+        ],
+        declared_values: &[],
+        registry_type_name: None,
+        settings_member: None,
+    };
+impl crate::descriptor::Described for PackageTrustLinkRevokeResult {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &PACKAGE_TRUST_LINK_REVOKE_RESULT_DESCRIPTOR;
+}
+impl crate::traits::ToolingType for PackageTrustLinkRevokeResult {
+    const TOOLING_TYPE_NAME: &'static str = "PackageTrustLinkRevokeResult";
+}
+impl crate::traits::JsonSerializable for PackageTrustLinkRevokeResult {}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
+pub struct PackageTrustLinkSelectorOptions {
+    #[serde(rename = "requestId", default, skip_serializing_if = "Option::is_none")]
+    pub request_id: Option<String>,
+    #[serde(
+        rename = "authoringOrgId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub authoring_org_id: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for PackageTrustLinkSelectorOptions {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PackageTrustLinkSelectorOptions {
+    const NAME: &'static str = "PackageTrustLinkSelectorOptions";
+    const FIELDS: &'static [&'static str] = &["requestId", "authoringOrgId"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_request_id = None;
+        let mut slot_authoring_org_id = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_request_id, "requestId", &mut map)?,
+                Some(1) => read_single(&mut slot_authoring_org_id, "authoringOrgId", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            request_id: slot_request_id.unwrap_or_default(),
+            authoring_org_id: slot_authoring_org_id.unwrap_or_default(),
+        })
+    }
+}
+#[cfg(feature = "builders")]
+impl PackageTrustLinkSelectorOptions {
+    /// Returns a `PackageTrustLinkSelectorOptions` with every field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `requestId`.
+    #[must_use]
+    pub fn with_request_id(mut self, request_id: impl Into<String>) -> Self {
+        self.request_id = Some(request_id.into());
+        self
+    }
+    /// Sets `authoringOrgId`.
+    #[must_use]
+    pub fn with_authoring_org_id(mut self, authoring_org_id: impl Into<String>) -> Self {
+        self.authoring_org_id = Some(authoring_org_id.into());
+        self
+    }
+}
+/// The descriptor of [`PackageTrustLinkSelectorOptions`].
+pub(crate) static PACKAGE_TRUST_LINK_SELECTOR_OPTIONS_DESCRIPTOR:
+    crate::descriptor::TypeDescriptor = crate::descriptor::TypeDescriptor {
+    rust_name: "PackageTrustLinkSelectorOptions",
+    salesforce_name: Some("PackageTrustLinkSelectorOptions"),
+    kind: crate::descriptor::TypeKind::ToolingRecord,
+    module: "packaging::packages",
+    feature: "packaging",
+    bases: &[],
+    fields: &[
+        crate::descriptor::FieldDescriptor {
+            rust_name: "request_id",
+            wire_name: "requestId",
+            presence: crate::descriptor::Presence::Optional,
+            multiplicity: crate::descriptor::Multiplicity::One,
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
+        },
+        crate::descriptor::FieldDescriptor {
+            rust_name: "authoring_org_id",
+            wire_name: "authoringOrgId",
+            presence: crate::descriptor::Presence::Optional,
+            multiplicity: crate::descriptor::Multiplicity::One,
+            target: crate::descriptor::FieldTarget::Scalar(crate::descriptor::ScalarKind::String),
+            list_semantics: None,
+            text_kind: None,
+        },
+    ],
+    declared_values: &[],
+    registry_type_name: None,
+    settings_member: None,
+};
+impl crate::descriptor::Described for PackageTrustLinkSelectorOptions {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &PACKAGE_TRUST_LINK_SELECTOR_OPTIONS_DESCRIPTOR;
+}
+impl crate::traits::ToolingType for PackageTrustLinkSelectorOptions {
+    const TOOLING_TYPE_NAME: &'static str = "PackageTrustLinkSelectorOptions";
+}
+impl crate::traits::JsonSerializable for PackageTrustLinkSelectorOptions {}
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
+pub enum PackageTrustLinkStatus {
+    #[default]
+    Pending,
+    Accepted,
+    Declined,
+    Revoked,
+    Failed,
+}
+impl crate::declared_enum::DeclaredEnum for PackageTrustLinkStatus {
+    const DECLARED: &'static [&'static str] =
+        &["Pending", "Accepted", "Declined", "Revoked", "Failed"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "Pending" => Some(Self::Pending),
+            "Accepted" => Some(Self::Accepted),
+            "Declined" => Some(Self::Declined),
+            "Revoked" => Some(Self::Revoked),
+            "Failed" => Some(Self::Failed),
+            _ => None,
+        }
+    }
+    fn as_str(&self) -> &'static str {
+        match self {
+            Self::Pending => "Pending",
+            Self::Accepted => "Accepted",
+            Self::Declined => "Declined",
+            Self::Revoked => "Revoked",
+            Self::Failed => "Failed",
+        }
+    }
+}
+impl serde::Serialize for PackageTrustLinkStatus {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::declared_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for PackageTrustLinkStatus {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::declared_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for PackageTrustLinkStatus {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "PackageTrustLinkStatus".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::PackageTrustLinkStatus").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::declared_enum::json_schema::<Self>(None)
+    }
+}
+/// The descriptor of [`PackageTrustLinkStatus`].
+pub(crate) static PACKAGE_TRUST_LINK_STATUS_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "PackageTrustLinkStatus",
+        salesforce_name: Some("PackageTrustLinkStatus"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "packaging::packages",
+        feature: "packaging",
+        bases: &[],
+        fields: &[],
+        declared_values: <PackageTrustLinkStatus as crate::declared_enum::DeclaredEnum>::DECLARED,
+        registry_type_name: None,
+        settings_member: None,
+    };
+impl crate::descriptor::Described for PackageTrustLinkStatus {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &PACKAGE_TRUST_LINK_STATUS_DESCRIPTOR;
+}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
+pub struct PackageTrustLinkStatusResult {
+    #[serde(rename = "Status", default)]
+    pub status: String,
+    #[serde(rename = "linked", default)]
+    pub linked: bool,
+    #[serde(
+        rename = "LinkRequestId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub link_request_id: Option<String>,
+    #[serde(
+        rename = "VerifiedOrgId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub verified_org_id: Option<String>,
+    #[serde(
+        rename = "RequestedDate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub requested_date: Option<String>,
+    #[serde(
+        rename = "EstablishedDate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub established_date: Option<String>,
+    #[serde(
+        rename = "RevokedDate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub revoked_date: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for PackageTrustLinkStatusResult {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PackageTrustLinkStatusResult {
+    const NAME: &'static str = "PackageTrustLinkStatusResult";
+    const FIELDS: &'static [&'static str] = &[
+        "Status",
+        "linked",
+        "LinkRequestId",
+        "VerifiedOrgId",
+        "RequestedDate",
+        "EstablishedDate",
+        "RevokedDate",
+    ];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_status = None;
+        let mut slot_linked = None;
+        let mut slot_link_request_id = None;
+        let mut slot_verified_org_id = None;
+        let mut slot_requested_date = None;
+        let mut slot_established_date = None;
+        let mut slot_revoked_date = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_status, "Status", &mut map)?,
+                Some(1) => read_single(&mut slot_linked, "linked", &mut map)?,
+                Some(2) => read_single(&mut slot_link_request_id, "LinkRequestId", &mut map)?,
+                Some(3) => read_single(&mut slot_verified_org_id, "VerifiedOrgId", &mut map)?,
+                Some(4) => read_single(&mut slot_requested_date, "RequestedDate", &mut map)?,
+                Some(5) => read_single(&mut slot_established_date, "EstablishedDate", &mut map)?,
+                Some(6) => read_single(&mut slot_revoked_date, "RevokedDate", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            status: slot_status.unwrap_or_default(),
+            linked: slot_linked.unwrap_or_default(),
+            link_request_id: slot_link_request_id.unwrap_or_default(),
+            verified_org_id: slot_verified_org_id.unwrap_or_default(),
+            requested_date: slot_requested_date.unwrap_or_default(),
+            established_date: slot_established_date.unwrap_or_default(),
+            revoked_date: slot_revoked_date.unwrap_or_default(),
+        })
+    }
+}
+#[cfg(feature = "builders")]
+impl PackageTrustLinkStatusResult {
+    /// Returns a `PackageTrustLinkStatusResult` with the given fields set, each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new(status: impl Into<String>) -> Self {
+        Self {
+            status: status.into(),
+            linked: false,
+            link_request_id: None,
+            verified_org_id: None,
+            requested_date: None,
+            established_date: None,
+            revoked_date: None,
+        }
+    }
+    /// Sets `Status`.
+    #[must_use]
+    pub fn with_status(mut self, status: impl Into<String>) -> Self {
+        self.status = status.into();
+        self
+    }
+    /// Sets `linked`.
+    #[must_use]
+    pub fn with_linked(mut self, linked: bool) -> Self {
+        self.linked = linked;
+        self
+    }
+    /// Sets `LinkRequestId`.
+    #[must_use]
+    pub fn with_link_request_id(mut self, link_request_id: impl Into<String>) -> Self {
+        self.link_request_id = Some(link_request_id.into());
+        self
+    }
+    /// Sets `VerifiedOrgId`.
+    #[must_use]
+    pub fn with_verified_org_id(mut self, verified_org_id: impl Into<String>) -> Self {
+        self.verified_org_id = Some(verified_org_id.into());
+        self
+    }
+    /// Sets `RequestedDate`.
+    #[must_use]
+    pub fn with_requested_date(mut self, requested_date: impl Into<String>) -> Self {
+        self.requested_date = Some(requested_date.into());
+        self
+    }
+    /// Sets `EstablishedDate`.
+    #[must_use]
+    pub fn with_established_date(mut self, established_date: impl Into<String>) -> Self {
+        self.established_date = Some(established_date.into());
+        self
+    }
+    /// Sets `RevokedDate`.
+    #[must_use]
+    pub fn with_revoked_date(mut self, revoked_date: impl Into<String>) -> Self {
+        self.revoked_date = Some(revoked_date.into());
+        self
+    }
+}
+/// The descriptor of [`PackageTrustLinkStatusResult`].
+pub(crate) static PACKAGE_TRUST_LINK_STATUS_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "PackageTrustLinkStatusResult",
+        salesforce_name: Some("PackageTrustLinkStatusResult"),
+        kind: crate::descriptor::TypeKind::ToolingRecord,
+        module: "packaging::packages",
+        feature: "packaging",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "status",
+                wire_name: "Status",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+                list_semantics: None,
+                text_kind: None,
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "linked",
+                wire_name: "linked",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+                list_semantics: None,
+                text_kind: None,
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "link_request_id",
+                wire_name: "LinkRequestId",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+                list_semantics: None,
+                text_kind: None,
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "verified_org_id",
+                wire_name: "VerifiedOrgId",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+                list_semantics: None,
+                text_kind: None,
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "requested_date",
+                wire_name: "RequestedDate",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+                list_semantics: None,
+                text_kind: None,
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "established_date",
+                wire_name: "EstablishedDate",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+                list_semantics: None,
+                text_kind: None,
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "revoked_date",
+                wire_name: "RevokedDate",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+                list_semantics: None,
+                text_kind: None,
+            },
+        ],
+        declared_values: &[],
+        registry_type_name: None,
+        settings_member: None,
+    };
+impl crate::descriptor::Described for PackageTrustLinkStatusResult {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &PACKAGE_TRUST_LINK_STATUS_RESULT_DESCRIPTOR;
+}
+impl crate::traits::ToolingType for PackageTrustLinkStatusResult {
+    const TOOLING_TYPE_NAME: &'static str = "PackageTrustLinkStatusResult";
+}
+impl crate::traits::JsonSerializable for PackageTrustLinkStatusResult {}
+#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+#[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
+pub struct PackageTrustLinkUnlinkResult {
+    #[serde(rename = "removed", default)]
+    pub removed: bool,
+    #[serde(
+        rename = "LinkRequestId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub link_request_id: Option<String>,
+    #[serde(
+        rename = "VerifiedOrgId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub verified_org_id: Option<String>,
+    #[serde(rename = "Status", default, skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+}
+impl<'de> serde::Deserialize<'de> for PackageTrustLinkUnlinkResult {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::struct_reader::deserialize(deserializer)
+    }
+}
+impl<'de> crate::struct_reader::FromMap<'de> for PackageTrustLinkUnlinkResult {
+    const NAME: &'static str = "PackageTrustLinkUnlinkResult";
+    const FIELDS: &'static [&'static str] =
+        &["removed", "LinkRequestId", "VerifiedOrgId", "Status"];
+    fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
+        use crate::struct_reader::{read_single, skip_xml_markup_attribute, Keys};
+        let mut slot_removed = None;
+        let mut slot_link_request_id = None;
+        let mut slot_verified_org_id = None;
+        let mut slot_status = None;
+        while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
+            match key {
+                Some(0) => read_single(&mut slot_removed, "removed", &mut map)?,
+                Some(1) => read_single(&mut slot_link_request_id, "LinkRequestId", &mut map)?,
+                Some(2) => read_single(&mut slot_verified_org_id, "VerifiedOrgId", &mut map)?,
+                Some(3) => read_single(&mut slot_status, "Status", &mut map)?,
+                _ => skip_xml_markup_attribute(&mut map)?,
+            }
+        }
+        Ok(Self {
+            removed: slot_removed.unwrap_or_default(),
+            link_request_id: slot_link_request_id.unwrap_or_default(),
+            verified_org_id: slot_verified_org_id.unwrap_or_default(),
+            status: slot_status.unwrap_or_default(),
+        })
+    }
+}
+#[cfg(feature = "builders")]
+impl PackageTrustLinkUnlinkResult {
+    /// Returns a `PackageTrustLinkUnlinkResult` with each required `bool` `false` and every other field absent.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Sets `removed`.
+    #[must_use]
+    pub fn with_removed(mut self, removed: bool) -> Self {
+        self.removed = removed;
+        self
+    }
+    /// Sets `LinkRequestId`.
+    #[must_use]
+    pub fn with_link_request_id(mut self, link_request_id: impl Into<String>) -> Self {
+        self.link_request_id = Some(link_request_id.into());
+        self
+    }
+    /// Sets `VerifiedOrgId`.
+    #[must_use]
+    pub fn with_verified_org_id(mut self, verified_org_id: impl Into<String>) -> Self {
+        self.verified_org_id = Some(verified_org_id.into());
+        self
+    }
+    /// Sets `Status`.
+    #[must_use]
+    pub fn with_status(mut self, status: impl Into<String>) -> Self {
+        self.status = Some(status.into());
+        self
+    }
+}
+/// The descriptor of [`PackageTrustLinkUnlinkResult`].
+pub(crate) static PACKAGE_TRUST_LINK_UNLINK_RESULT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "PackageTrustLinkUnlinkResult",
+        salesforce_name: Some("PackageTrustLinkUnlinkResult"),
+        kind: crate::descriptor::TypeKind::ToolingRecord,
+        module: "packaging::packages",
+        feature: "packaging",
+        bases: &[],
+        fields: &[
+            crate::descriptor::FieldDescriptor {
+                rust_name: "removed",
+                wire_name: "removed",
+                presence: crate::descriptor::Presence::Required,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::Boolean,
+                ),
+                list_semantics: None,
+                text_kind: None,
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "link_request_id",
+                wire_name: "LinkRequestId",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+                list_semantics: None,
+                text_kind: None,
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "verified_org_id",
+                wire_name: "VerifiedOrgId",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+                list_semantics: None,
+                text_kind: None,
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "status",
+                wire_name: "Status",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
+                list_semantics: None,
+                text_kind: None,
+            },
+        ],
+        declared_values: &[],
+        registry_type_name: None,
+        settings_member: None,
+    };
+impl crate::descriptor::Described for PackageTrustLinkUnlinkResult {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &PACKAGE_TRUST_LINK_UNLINK_RESULT_DESCRIPTOR;
+}
+impl crate::traits::ToolingType for PackageTrustLinkUnlinkResult {
+    const TOOLING_TYPE_NAME: &'static str = "PackageTrustLinkUnlinkResult";
+}
+impl crate::traits::JsonSerializable for PackageTrustLinkUnlinkResult {}
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum PackageType {
     #[default]
@@ -9914,6 +12553,12 @@ pub struct PackageUpdateOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub recommended_version_id: Option<String>,
+    #[serde(
+        rename = "DistributionType",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub distribution_type: Option<SettableDistributionType>,
 }
 impl<'de> serde::Deserialize<'de> for PackageUpdateOptions {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
@@ -9929,6 +12574,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for PackageUpdateOptions {
         "PackageErrorUsername",
         "AppAnalyticsEnabled",
         "RecommendedVersionId",
+        "DistributionType",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
         use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
@@ -9938,6 +12584,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for PackageUpdateOptions {
         let mut slot_package_error_username = None;
         let mut slot_app_analytics_enabled = None;
         let mut slot_recommended_version_id = None;
+        let mut slot_distribution_type = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
                 Some(0) => read_single(&mut slot_id, "Id", &mut map)?,
@@ -9958,6 +12605,11 @@ impl<'de> crate::struct_reader::FromMap<'de> for PackageUpdateOptions {
                     "RecommendedVersionId",
                     &mut map,
                 )?,
+                Some(6) => read_single_as::<crate::empty_element::NoneIfEmpty, _, _>(
+                    &mut slot_distribution_type,
+                    "DistributionType",
+                    &mut map,
+                )?,
                 _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
@@ -9968,6 +12620,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for PackageUpdateOptions {
             package_error_username: slot_package_error_username.unwrap_or_default(),
             app_analytics_enabled: slot_app_analytics_enabled.unwrap_or_default(),
             recommended_version_id: slot_recommended_version_id.unwrap_or_default(),
+            distribution_type: slot_distribution_type.unwrap_or_default(),
         })
     }
 }
@@ -9983,6 +12636,7 @@ impl PackageUpdateOptions {
             package_error_username: None,
             app_analytics_enabled: None,
             recommended_version_id: None,
+            distribution_type: None,
         }
     }
     /// Sets `Id`.
@@ -10025,6 +12679,12 @@ impl PackageUpdateOptions {
         recommended_version_id: impl Into<String>,
     ) -> Self {
         self.recommended_version_id = Some(recommended_version_id.into());
+        self
+    }
+    /// Sets `DistributionType`.
+    #[must_use]
+    pub fn with_distribution_type(mut self, distribution_type: SettableDistributionType) -> Self {
+        self.distribution_type = Some(distribution_type);
         self
     }
 }
@@ -10101,6 +12761,17 @@ pub(crate) static PACKAGE_UPDATE_OPTIONS_DESCRIPTOR: crate::descriptor::TypeDesc
                 target: crate::descriptor::FieldTarget::Scalar(
                     crate::descriptor::ScalarKind::String,
                 ),
+                list_semantics: None,
+                text_kind: None,
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "distribution_type",
+                wire_name: "DistributionType",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
+                    &SETTABLE_DISTRIBUTION_TYPE_DESCRIPTOR,
+                )),
                 list_semantics: None,
                 text_kind: None,
             },
@@ -12993,6 +15664,12 @@ pub struct PackageVersionDependencyOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub edge_direction: Option<PackageVersionDependencyOptionsEdgeDirection>,
+    #[serde(
+        rename = "installationKey",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub installation_key: Option<String>,
 }
 impl std::fmt::Debug for PackageVersionDependencyOptions {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -13002,6 +15679,10 @@ impl std::fmt::Debug for PackageVersionDependencyOptions {
             .field("connection", &"[REDACTED]")
             .field("verbose", &self.verbose)
             .field("edge_direction", &self.edge_direction)
+            .field(
+                "installation_key",
+                &self.installation_key.as_ref().map(|_| "[REDACTED]"),
+            )
             .finish()
     }
 }
@@ -13018,6 +15699,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for PackageVersionDependencyOptions
         "connection",
         "verbose",
         "edgeDirection",
+        "installationKey",
     ];
     fn from_map<A: serde::de::MapAccess<'de>>(mut map: A) -> Result<Self, A::Error> {
         use crate::struct_reader::{read_single, read_single_as, skip_xml_markup_attribute, Keys};
@@ -13026,6 +15708,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for PackageVersionDependencyOptions
         let mut slot_connection = None;
         let mut slot_verbose = None;
         let mut slot_edge_direction = None;
+        let mut slot_installation_key = None;
         while let Some(key) = map.next_key_seed(Keys(Self::FIELDS))? {
             match key {
                 Some(0) => read_single(&mut slot_package_version_id, "packageVersionId", &mut map)?,
@@ -13041,6 +15724,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for PackageVersionDependencyOptions
                     "edgeDirection",
                     &mut map,
                 )?,
+                Some(5) => read_single(&mut slot_installation_key, "installationKey", &mut map)?,
                 _ => skip_xml_markup_attribute(&mut map)?,
             }
         }
@@ -13050,6 +15734,7 @@ impl<'de> crate::struct_reader::FromMap<'de> for PackageVersionDependencyOptions
             connection: slot_connection.unwrap_or_default(),
             verbose: slot_verbose.unwrap_or_default(),
             edge_direction: slot_edge_direction.unwrap_or_default(),
+            installation_key: slot_installation_key.unwrap_or_default(),
         })
     }
 }
@@ -13064,6 +15749,7 @@ impl PackageVersionDependencyOptions {
             connection,
             verbose: None,
             edge_direction: None,
+            installation_key: None,
         }
     }
     /// Sets `packageVersionId`.
@@ -13097,6 +15783,12 @@ impl PackageVersionDependencyOptions {
         edge_direction: PackageVersionDependencyOptionsEdgeDirection,
     ) -> Self {
         self.edge_direction = Some(edge_direction);
+        self
+    }
+    /// Sets `installationKey`.
+    #[must_use]
+    pub fn with_installation_key(mut self, installation_key: impl Into<String>) -> Self {
+        self.installation_key = Some(installation_key.into());
         self
     }
 }
@@ -13158,6 +15850,17 @@ pub(crate) static PACKAGE_VERSION_DEPENDENCY_OPTIONS_DESCRIPTOR: crate::descript
                 target: crate::descriptor::FieldTarget::Type(crate::descriptor::TypeRef::new(
                     &PACKAGE_VERSION_DEPENDENCY_OPTIONS_EDGE_DIRECTION_DESCRIPTOR,
                 )),
+                list_semantics: None,
+                text_kind: None,
+            },
+            crate::descriptor::FieldDescriptor {
+                rust_name: "installation_key",
+                wire_name: "installationKey",
+                presence: crate::descriptor::Presence::Optional,
+                multiplicity: crate::descriptor::Multiplicity::One,
+                target: crate::descriptor::FieldTarget::Scalar(
+                    crate::descriptor::ScalarKind::String,
+                ),
                 list_semantics: None,
                 text_kind: None,
             },
@@ -15422,6 +18125,68 @@ pub(crate) static PKG_BUNDLE_VERSION_CREATE_REQ_DESCRIPTOR: crate::descriptor::T
 impl crate::descriptor::Described for PkgBundleVersionCreateReq {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &PKG_BUNDLE_VERSION_CREATE_REQ_DESCRIPTOR;
+}
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
+pub enum SettableDistributionType {
+    #[default]
+    PublicSecure,
+    Limited,
+}
+impl crate::declared_enum::DeclaredEnum for SettableDistributionType {
+    const DECLARED: &'static [&'static str] = &["PublicSecure", "Limited"];
+    fn declared(text: &str) -> Option<Self> {
+        match text {
+            "PublicSecure" => Some(Self::PublicSecure),
+            "Limited" => Some(Self::Limited),
+            _ => None,
+        }
+    }
+    fn as_str(&self) -> &'static str {
+        match self {
+            Self::PublicSecure => "PublicSecure",
+            Self::Limited => "Limited",
+        }
+    }
+}
+impl serde::Serialize for SettableDistributionType {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        crate::declared_enum::serialize(self, serializer)
+    }
+}
+impl<'de> serde::Deserialize<'de> for SettableDistributionType {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        crate::declared_enum::deserialize(deserializer)
+    }
+}
+#[cfg(feature = "schemars")]
+impl schemars::JsonSchema for SettableDistributionType {
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "SettableDistributionType".into()
+    }
+    fn schema_id() -> std::borrow::Cow<'static, str> {
+        concat!(module_path!(), "::SettableDistributionType").into()
+    }
+    fn json_schema(_generator: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        crate::declared_enum::json_schema::<Self>(None)
+    }
+}
+/// The descriptor of [`SettableDistributionType`].
+pub(crate) static SETTABLE_DISTRIBUTION_TYPE_DESCRIPTOR: crate::descriptor::TypeDescriptor =
+    crate::descriptor::TypeDescriptor {
+        rust_name: "SettableDistributionType",
+        salesforce_name: Some("SettableDistributionType"),
+        kind: crate::descriptor::TypeKind::Enum,
+        module: "packaging::packages",
+        feature: "packaging",
+        bases: &[],
+        fields: &[],
+        declared_values: <SettableDistributionType as crate::declared_enum::DeclaredEnum>::DECLARED,
+        registry_type_name: None,
+        settings_member: None,
+    };
+impl crate::descriptor::Described for SettableDistributionType {
+    const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
+        &SETTABLE_DISTRIBUTION_TYPE_DESCRIPTOR;
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]

@@ -6105,7 +6105,9 @@ impl crate::descriptor::Described for ConversationMessageValueType {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &CONVERSATION_MESSAGE_VALUE_TYPE_DESCRIPTOR;
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+///
+/// `Debug` writes `[REDACTED]` for the values that grant access. Serialization writes them.
+#[derive(Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 #[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ConvertPackageOptions {
@@ -6151,6 +6153,24 @@ pub struct ConvertPackageOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub codecoverage: Option<bool>,
+}
+impl std::fmt::Debug for ConvertPackageOptions {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("ConvertPackageOptions")
+            .field(
+                "installation_key",
+                &self.installation_key.as_ref().map(|_| "[REDACTED]"),
+            )
+            .field("definitionfile", &self.definitionfile)
+            .field("installation_key_bypass", &self.installation_key_bypass)
+            .field("wait", &self.wait)
+            .field("build_instance", &self.build_instance)
+            .field("frequency", &self.frequency)
+            .field("seed_metadata", &self.seed_metadata)
+            .field("patchversion", &self.patchversion)
+            .field("codecoverage", &self.codecoverage)
+            .finish()
+    }
 }
 impl<'de> serde::Deserialize<'de> for ConvertPackageOptions {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {

@@ -123,7 +123,7 @@ pub(crate) static COMPUTE_APP_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             },
         ],
         declared_values: &[],
-        registry_type_name: None,
+        registry_type_name: Some("ComputeApp"),
         settings_member: None,
     };
 impl crate::descriptor::Described for ComputeApp {

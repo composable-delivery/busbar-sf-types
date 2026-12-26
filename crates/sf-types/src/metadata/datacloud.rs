@@ -197,7 +197,7 @@ pub(crate) static CALCULATED_INSIGHT_DESCRIPTOR: crate::descriptor::TypeDescript
             text_kind: None,
         }],
         declared_values: &[],
-        registry_type_name: None,
+        registry_type_name: Some("CalculatedInsight"),
         settings_member: None,
     };
 impl crate::descriptor::Described for CalculatedInsight {
@@ -437,7 +437,7 @@ pub(crate) static DATA_ACTION_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             text_kind: None,
         }],
         declared_values: &[],
-        registry_type_name: None,
+        registry_type_name: Some("DataAction"),
         settings_member: None,
     };
 impl crate::descriptor::Described for DataAction {
@@ -516,7 +516,7 @@ pub(crate) static DATA_ACTION_TARGET_DESCRIPTOR: crate::descriptor::TypeDescript
             text_kind: None,
         }],
         declared_values: &[],
-        registry_type_name: None,
+        registry_type_name: Some("DataActionTarget"),
         settings_member: None,
     };
 impl crate::descriptor::Described for DataActionTarget {
@@ -4520,7 +4520,7 @@ pub(crate) static DATA_GRAPH_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             text_kind: None,
         }],
         declared_values: &[],
-        registry_type_name: None,
+        registry_type_name: Some("DataGraph"),
         settings_member: None,
     };
 impl crate::descriptor::Described for DataGraph {
@@ -5426,7 +5426,7 @@ pub(crate) static DATA_LAKE_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescriptor
             text_kind: None,
         }],
         declared_values: &[],
-        registry_type_name: None,
+        registry_type_name: Some("DataLakeObject"),
         settings_member: None,
     };
 impl crate::descriptor::Described for DataLakeObject {
@@ -5505,7 +5505,7 @@ pub(crate) static DATA_MODEL_OBJECT_DESCRIPTOR: crate::descriptor::TypeDescripto
             text_kind: None,
         }],
         declared_values: &[],
-        registry_type_name: None,
+        registry_type_name: Some("DataModelObject"),
         settings_member: None,
     };
 impl crate::descriptor::Described for DataModelObject {
@@ -10326,7 +10326,7 @@ pub(crate) static DATA_TRANSFORM_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             text_kind: None,
         }],
         declared_values: &[],
-        registry_type_name: None,
+        registry_type_name: Some("DataTransform"),
         settings_member: None,
     };
 impl crate::descriptor::Described for DataTransform {

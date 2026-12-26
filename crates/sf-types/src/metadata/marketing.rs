@@ -311,7 +311,7 @@ pub(crate) static MARKET_SEGMENT_DESCRIPTOR: crate::descriptor::TypeDescriptor =
             text_kind: None,
         }],
         declared_values: &[],
-        registry_type_name: None,
+        registry_type_name: Some("MarketSegment"),
         settings_member: None,
     };
 impl crate::descriptor::Described for MarketSegment {
@@ -390,7 +390,7 @@ pub(crate) static MARKET_SEGMENT_ACTIVATION_DESCRIPTOR: crate::descriptor::TypeD
             text_kind: None,
         }],
         declared_values: &[],
-        registry_type_name: None,
+        registry_type_name: Some("MarketSegmentActivation"),
         settings_member: None,
     };
 impl crate::descriptor::Described for MarketSegmentActivation {

@@ -1677,7 +1677,7 @@ pub(crate) static IDENTITY_RESOLUTION_DESCRIPTOR: crate::descriptor::TypeDescrip
             text_kind: None,
         }],
         declared_values: &[],
-        registry_type_name: None,
+        registry_type_name: Some("IdentityResolution"),
         settings_member: None,
     };
 impl crate::descriptor::Described for IdentityResolution {

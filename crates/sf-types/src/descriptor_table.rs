@@ -13,6 +13,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     #[cfg(feature = "packaging")]
     &crate::packaging::packages::PACKAGE_2_VERSION_CODE_COVERAGE_PERCENTAGES_DESCRIPTOR,
     #[cfg(feature = "packaging")]
+    &crate::packaging::packages::PACKAGE_AUTHORIZATION_RECORD_STATUS_DESCRIPTOR,
+    #[cfg(feature = "packaging")]
     &crate::packaging::packages::PACKAGE_INSTALL_CREATE_REQUEST_APEX_COMPILE_TYPE_DESCRIPTOR,
     #[cfg(feature = "packaging")]
     &crate::packaging::packages::PACKAGE_INSTALL_CREATE_REQUEST_NAME_CONFLICT_RESOLUTION_DESCRIPTOR,
@@ -2182,6 +2184,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::metadata::cganalytics::DISCOVERY_STORY_OUTCOME_DESCRIPTOR,
     #[cfg(feature = "sfscoremigration")]
     &crate::metadata::sfscoremigration::DISTANCE_MEASUREMENT_UNIT_DESCRIPTOR,
+    #[cfg(feature = "packaging")]
+    &crate::packaging::packages::DISTRIBUTION_TYPE_DESCRIPTOR,
     #[cfg(feature = "agentforceforhealthcloudaddon")]
     &crate::metadata::agentforceforhealthcloudaddon::DOC_EXTRACT_DEF_FLDR_TYPE_DESCRIPTOR,
     #[cfg(feature = "agentforceforhealthcloudaddon")]
@@ -4615,6 +4619,14 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     #[cfg(feature = "packaging")]
     &crate::packaging::packages::PACKAGE_ANCESTRY_OPTIONS_DESCRIPTOR,
     #[cfg(feature = "packaging")]
+    &crate::packaging::packages::PACKAGE_AUTHORIZATION_ADD_RESULT_DESCRIPTOR,
+    #[cfg(feature = "packaging")]
+    &crate::packaging::packages::PACKAGE_AUTHORIZATION_OPTIONS_DESCRIPTOR,
+    #[cfg(feature = "packaging")]
+    &crate::packaging::packages::PACKAGE_AUTHORIZATION_RECORD_DESCRIPTOR,
+    #[cfg(feature = "packaging")]
+    &crate::packaging::packages::PACKAGE_AUTHORIZATION_REMOVE_RESULT_DESCRIPTOR,
+    #[cfg(feature = "packaging")]
     &crate::packaging::packages::PACKAGE_BUNDLE_VERSION_CREATE_REQUEST_RESULT_DESCRIPTOR,
     #[cfg(feature = "packaging")]
     &crate::packaging::packages::PACKAGE_CREATE_OPTIONS_DESCRIPTOR,
@@ -4646,6 +4658,34 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::packaging::packages::PACKAGE_PUSH_SCHEDULE_QUERY_OPTIONS_DESCRIPTOR,
     #[cfg(feature = "packaging")]
     &crate::packaging::packages::PACKAGE_PUSH_SCHEDULE_RESULT_DESCRIPTOR,
+    #[cfg(feature = "packaging")]
+    &crate::packaging::packages::PACKAGE_TRUST_LINK_APPROVE_OPTIONS_DESCRIPTOR,
+    #[cfg(feature = "packaging")]
+    &crate::packaging::packages::PACKAGE_TRUST_LINK_APPROVE_RESULT_DESCRIPTOR,
+    #[cfg(feature = "packaging")]
+    &crate::packaging::packages::PACKAGE_TRUST_LINK_DENY_OPTIONS_DESCRIPTOR,
+    #[cfg(feature = "packaging")]
+    &crate::packaging::packages::PACKAGE_TRUST_LINK_DENY_RESULT_DESCRIPTOR,
+    #[cfg(feature = "packaging")]
+    &crate::packaging::packages::PACKAGE_TRUST_LINK_LIST_STATUS_FILTER_DESCRIPTOR,
+    #[cfg(feature = "packaging")]
+    &crate::packaging::packages::PACKAGE_TRUST_LINK_RECORD_DESCRIPTOR,
+    #[cfg(feature = "packaging")]
+    &crate::packaging::packages::PACKAGE_TRUST_LINK_REQUEST_OPTIONS_DESCRIPTOR,
+    #[cfg(feature = "packaging")]
+    &crate::packaging::packages::PACKAGE_TRUST_LINK_REQUEST_RESULT_DESCRIPTOR,
+    #[cfg(feature = "packaging")]
+    &crate::packaging::packages::PACKAGE_TRUST_LINK_REVOKE_OPTIONS_DESCRIPTOR,
+    #[cfg(feature = "packaging")]
+    &crate::packaging::packages::PACKAGE_TRUST_LINK_REVOKE_RESULT_DESCRIPTOR,
+    #[cfg(feature = "packaging")]
+    &crate::packaging::packages::PACKAGE_TRUST_LINK_SELECTOR_OPTIONS_DESCRIPTOR,
+    #[cfg(feature = "packaging")]
+    &crate::packaging::packages::PACKAGE_TRUST_LINK_STATUS_DESCRIPTOR,
+    #[cfg(feature = "packaging")]
+    &crate::packaging::packages::PACKAGE_TRUST_LINK_STATUS_RESULT_DESCRIPTOR,
+    #[cfg(feature = "packaging")]
+    &crate::packaging::packages::PACKAGE_TRUST_LINK_UNLINK_RESULT_DESCRIPTOR,
     #[cfg(feature = "packaging")]
     &crate::packaging::packages::PACKAGE_TYPE_DESCRIPTOR,
     #[cfg(feature = "packaging")]
@@ -5748,6 +5788,8 @@ pub(crate) static TYPES: &[&crate::descriptor::TypeDescriptor] = &[
     &crate::settings::org_settings::SESSION_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::SESSION_TIMEOUT_DESCRIPTOR,
+    #[cfg(feature = "packaging")]
+    &crate::packaging::packages::SETTABLE_DISTRIBUTION_TYPE_DESCRIPTOR,
     #[cfg(feature = "settings")]
     &crate::settings::org_settings::SETUP_COPILOT_SETTINGS_DESCRIPTOR,
     #[cfg(feature = "objects")]

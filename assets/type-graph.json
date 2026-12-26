@@ -1068,6 +1068,7 @@
     "DiscoveryStory": "cganalytics",
     "DiscoveryStoryOutcome": "discovery",
     "DistanceMeasurementUnit": "uncategorized",
+    "DistributionType": "uncategorized",
     "DocExtractDefFldrType": "uncategorized",
     "DocExtractReqStepType": "uncategorized",
     "DocProcDefinition": "documents",
@@ -2288,6 +2289,11 @@
     "Package2VersionCreateRequestError": "packaging",
     "PackageAncestryNodeData": "packaging",
     "PackageAncestryOptions": "packaging",
+    "PackageAuthorizationAddResult": "packaging",
+    "PackageAuthorizationOptions": "packaging",
+    "PackageAuthorizationRecord": "packaging",
+    "PackageAuthorizationRecordStatus": "packaging",
+    "PackageAuthorizationRemoveResult": "packaging",
     "PackageBundleVersionCreateRequestResult": "packaging",
     "PackageCreateOptions": "packaging",
     "PackageIdType": "packaging",
@@ -2315,6 +2321,20 @@
     "PackagePushRequestReportResultPackageVersionMetadataPackage": "packaging",
     "PackagePushScheduleQueryOptions": "packaging",
     "PackagePushScheduleResult": "packaging",
+    "PackageTrustLinkApproveOptions": "packaging",
+    "PackageTrustLinkApproveResult": "packaging",
+    "PackageTrustLinkDenyOptions": "packaging",
+    "PackageTrustLinkDenyResult": "packaging",
+    "PackageTrustLinkListStatusFilter": "packaging",
+    "PackageTrustLinkRecord": "packaging",
+    "PackageTrustLinkRequestOptions": "packaging",
+    "PackageTrustLinkRequestResult": "packaging",
+    "PackageTrustLinkRevokeOptions": "packaging",
+    "PackageTrustLinkRevokeResult": "packaging",
+    "PackageTrustLinkSelectorOptions": "packaging",
+    "PackageTrustLinkStatus": "packaging",
+    "PackageTrustLinkStatusResult": "packaging",
+    "PackageTrustLinkUnlinkResult": "packaging",
     "PackageType": "packaging",
     "PackageTypeMembers": "packaging",
     "PackageUpdateOptions": "packaging",
@@ -2871,6 +2891,7 @@
     "SessionSecurityLevel": "uncategorized",
     "SessionSettings": "settings",
     "SessionTimeout": "uncategorized",
+    "SettableDistributionType": "uncategorized",
     "SetupCopilotSettings": "settings",
     "SetupObjectVisibility": "common_enums",
     "SharedTo": "uncategorized",
@@ -32665,6 +32686,11 @@
     },
     {
       "relationship": "Contains",
+      "source": "Package2",
+      "target": "DistributionType"
+    },
+    {
+      "relationship": "Contains",
       "source": "Package2Version",
       "target": "Package2VersionCodeCoverage"
     },
@@ -32679,6 +32705,11 @@
       "target": "PackageAncestryNodeData"
     },
     {
+      "relationship": "Contains",
+      "source": "PackageAuthorizationRecord",
+      "target": "PackageAuthorizationRecordStatus"
+    },
+    {
       "relationship": "Extends",
       "source": "PackageBundleVersionCreateRequestResult",
       "target": "PkgBundleVersionCreateReq"
@@ -32687,6 +32718,11 @@
       "relationship": "Contains",
       "source": "PackageCreateOptions",
       "target": "PackageType"
+    },
+    {
+      "relationship": "Contains",
+      "source": "PackageCreateOptions",
+      "target": "SettableDistributionType"
     },
     {
       "relationship": "Contains",
@@ -32742,6 +32778,31 @@
       "relationship": "Contains",
       "source": "PackagePushRequestReportResult",
       "target": "PackagePushRequestReportResultPackageVersion"
+    },
+    {
+      "relationship": "Extends",
+      "source": "PackageTrustLinkApproveOptions",
+      "target": "PackageTrustLinkSelectorOptions"
+    },
+    {
+      "relationship": "Extends",
+      "source": "PackageTrustLinkDenyOptions",
+      "target": "PackageTrustLinkSelectorOptions"
+    },
+    {
+      "relationship": "Contains",
+      "source": "PackageTrustLinkRecord",
+      "target": "PackageTrustLinkStatus"
+    },
+    {
+      "relationship": "Extends",
+      "source": "PackageTrustLinkRevokeOptions",
+      "target": "PackageTrustLinkSelectorOptions"
+    },
+    {
+      "relationship": "Contains",
+      "source": "PackageUpdateOptions",
+      "target": "SettableDistributionType"
     },
     {
       "relationship": "Contains",
@@ -37455,6 +37516,7 @@
     "BundleVersionCreateOptionsPolling",
     "Package2VersionCodeCoverage",
     "Package2VersionCodeCoveragePercentages",
+    "PackageAuthorizationRecordStatus",
     "PackageInstallCreateRequestApexCompileType",
     "PackageInstallCreateRequestNameConflictResolution",
     "PackageInstallCreateRequestSecurityType",
@@ -38540,6 +38602,7 @@
     "DiscoveryStory",
     "DiscoveryStoryOutcome",
     "DistanceMeasurementUnit",
+    "DistributionType",
     "DocExtractDefFldrType",
     "DocExtractReqStepType",
     "DocProcDefinition",
@@ -39756,6 +39819,10 @@
     "Package2VersionCreateRequestError",
     "PackageAncestryNodeData",
     "PackageAncestryOptions",
+    "PackageAuthorizationAddResult",
+    "PackageAuthorizationOptions",
+    "PackageAuthorizationRecord",
+    "PackageAuthorizationRemoveResult",
     "PackageBundleVersionCreateRequestResult",
     "PackageCreateOptions",
     "PackageIdType",
@@ -39772,6 +39839,20 @@
     "PackagePushRequestReportResult",
     "PackagePushScheduleQueryOptions",
     "PackagePushScheduleResult",
+    "PackageTrustLinkApproveOptions",
+    "PackageTrustLinkApproveResult",
+    "PackageTrustLinkDenyOptions",
+    "PackageTrustLinkDenyResult",
+    "PackageTrustLinkListStatusFilter",
+    "PackageTrustLinkRecord",
+    "PackageTrustLinkRequestOptions",
+    "PackageTrustLinkRequestResult",
+    "PackageTrustLinkRevokeOptions",
+    "PackageTrustLinkRevokeResult",
+    "PackageTrustLinkSelectorOptions",
+    "PackageTrustLinkStatus",
+    "PackageTrustLinkStatusResult",
+    "PackageTrustLinkUnlinkResult",
     "PackageType",
     "PackageTypeMembers",
     "PackageUpdateOptions",
@@ -40323,6 +40404,7 @@
     "SessionSecurityLevel",
     "SessionSettings",
     "SessionTimeout",
+    "SettableDistributionType",
     "SetupCopilotSettings",
     "SetupObjectVisibility",
     "SharedTo",
