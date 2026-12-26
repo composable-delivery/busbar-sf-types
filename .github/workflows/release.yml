@@ -61,7 +61,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
 
       # The generator's tests read the declarations under node_modules.
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: "20"
       - run: npm ci
