@@ -4,8 +4,10 @@
 #
 #   benchmarks/run-release.sh
 #
-# Run it on the release commit, on a machine doing nothing else. It needs the fixtures
-# submodule, Node 22 and the toolchain of rust-toolchain.toml.
+# Run it on a machine doing nothing else. It needs the fixtures submodule, Node 22 and the
+# toolchain of rust-toolchain.toml. The numbers of a release are those of the Benchmarks
+# workflow (README.md): the release refuses a file that a workflow run did not measure.
+# The results file records the hash of what was measured (scripts/measured-inputs.sh).
 #
 # Environment, all optional:
 #   BENCH_RUNNER          name of the machine in the results ("local <os> <arch>")
@@ -23,7 +25,8 @@
 # run writes results/<version>+<commit>.json, and labels the page with that name.
 #
 # A feature set of the compile cost that fails makes the exit code non-zero after the page is
-# rendered. Under GitHub Actions the step output `page=true` says that it was.
+# rendered. Under GitHub Actions the step output `page=true` says that it was, and `results`
+# names the results file.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -94,5 +97,7 @@ if [ -z "${BENCH_SKIP_COMPILE:-}" ]; then
 fi
 
 node site/scripts/render-benchmarks.mjs --results "$results" --out docs/reference/benchmarks.md
-if [ -n "${GITHUB_OUTPUT:-}" ]; then echo "page=true" >>"$GITHUB_OUTPUT"; fi
+if [ -n "${GITHUB_OUTPUT:-}" ]; then
+  printf 'page=true\nresults=%s\n' "$results" >>"$GITHUB_OUTPUT"
+fi
 exit "$status"

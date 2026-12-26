@@ -151,6 +151,7 @@ writeResults(out, {
     date: new Date().toISOString().slice(0, 10),
     commit: from.commit,
     dirty: from.dirty,
+    measured_inputs: from.measured_inputs,
     toolchain: from.toolchain,
     rustc_verbose: from.rustc_verbose,
     runner: from.runner,

@@ -59,6 +59,7 @@ const meta = [
   `API version \`${env.api_version}\``,
   `${int(env.documents)} documents (${bytes(env.bytes)})`,
   `commit ${commit(env.commit)}`,
+  ...(env.measured_inputs ? [`measured inputs \`${env.measured_inputs.slice(0, 8)}\``] : []),
   `\`${env.toolchain}\``,
   `runner \`${env.runner}\``,
   `fixtures \`${env.fixtures_commit?.slice(0, 8) ?? 'unknown'}\``,
@@ -161,7 +162,7 @@ const lines = [
   ...(data.provisional
     ? [
         '> [!WARNING]',
-        '> **Provisional numbers**, to be replaced by the run on the release commit.',
+        '> **Provisional numbers**, to be replaced by a run of the Benchmarks workflow on the code being released.',
         '',
       ]
     : []),

@@ -1,7 +1,9 @@
 // What the benchmark scripts share: the shape of a results file and where its provenance comes
 // from. No dependencies beyond Node.
 //
-// A results file is `{ schema, version, provisional, environment, results }`. Each entry of
+// A results file is `{ schema, version, provisional, environment, results }`. In `environment`,
+// `measured_inputs` is the hash of what was measured (measured-inputs.sh) and `run_url` the
+// workflow run that measured it, or null. Each entry of
 // `results` is one number: `{ id, bench, feature_id, tier, subject, metric, value, unit, commit,
 // toolchain, runner }`, with `cargo_feature` where the number belongs to one Cargo feature.
 import { execFileSync } from 'node:child_process';
@@ -43,6 +45,13 @@ export function workspaceVersion() {
   return found[1];
 }
 
+const MEASURED_INPUTS = path.join(repoRoot, 'benchmarks', 'scripts', 'measured-inputs.sh');
+
+/** The hash of what HEAD measures. */
+export function measuredInputs() {
+  return run('bash', [MEASURED_INPUTS]);
+}
+
 /** The machine, toolchain and commit a measurement is made on. */
 export function provenance() {
   const cpu = os.cpus()[0]?.model?.trim() ?? 'unknown CPU';
@@ -56,9 +65,10 @@ export function provenance() {
   }
   return {
     commit: run('git', ['rev-parse', 'HEAD']),
+    measured_inputs: measuredInputs(),
     // Changes to what is measured, or to what measures it, that no commit holds.
     dirty:
-      run('git', ['status', '--porcelain', '--', 'crates', 'Cargo.toml', 'Cargo.lock']) !== '',
+      run('git', ['status', '--porcelain', '--', 'crates', ...run('bash', [MEASURED_INPUTS, '--paths']).split('\n')]) !== '',
     toolchain: rustc.split('\n')[0],
     rustc_verbose: rustc,
     runner: `${label}; ${cpu}`,
