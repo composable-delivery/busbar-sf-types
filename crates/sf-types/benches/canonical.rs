@@ -20,6 +20,7 @@ use busbar_sf_types::dyn_component::parse_component;
 use criterion::{criterion_group, criterion_main, Criterion, Throughput};
 
 mod parsing_documents;
+mod sampling;
 
 use parsing_documents::load_latest;
 
@@ -53,29 +54,22 @@ fn canonical_digest(criterion: &mut Criterion) {
     );
 
     let mut group = criterion.benchmark_group(format!("canonical {name}"));
-    group.sample_size(10);
     group.throughput(Throughput::Bytes(bytes as u64));
-    group.bench_function("parse", |bencher| {
-        bencher.iter(|| {
-            for (root, xml, _) in &documents {
-                black_box(parse_component(black_box(root), black_box(xml))).ok();
-            }
-        });
+    sampling::bench(&mut group, "parse", || {
+        for (root, xml, _) in &documents {
+            black_box(parse_component(black_box(root), black_box(xml))).ok();
+        }
     });
-    group.bench_function("document_parse", |bencher| {
-        bencher.iter(|| {
-            for (_, xml, _) in &documents {
-                black_box(Document::parse(black_box(xml))).ok();
-            }
-        });
+    sampling::bench(&mut group, "document_parse", || {
+        for (_, xml, _) in &documents {
+            black_box(Document::parse(black_box(xml))).ok();
+        }
     });
-    group.bench_function("document_parse_and_digest", |bencher| {
-        bencher.iter(|| {
-            for (_, xml, descriptor) in &documents {
-                let document = Document::parse(black_box(xml)).expect("a document parses");
-                black_box(canonical::digest(&document, descriptor, &options)).ok();
-            }
-        });
+    sampling::bench(&mut group, "document_parse_and_digest", || {
+        for (_, xml, descriptor) in &documents {
+            let document = Document::parse(black_box(xml)).expect("a document parses");
+            black_box(canonical::digest(&document, descriptor, &options)).ok();
+        }
     });
     group.finish();
 }

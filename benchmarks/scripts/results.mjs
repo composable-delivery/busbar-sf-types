@@ -6,6 +6,12 @@
 // workflow run that measured it, or null. Each entry of
 // `results` is one number: `{ id, bench, feature_id, tier, subject, metric, value, unit, commit,
 // toolchain, runner }`, with `cargo_feature` where the number belongs to one Cargo feature.
+//
+// The parts of a run may be measured on several machines, one for each bench. `runner` of an
+// entry is the machine that measured it, `<label>; <CPU>`; `environment.runner_label` is the
+// label they share, and `environment.runner` names every CPU.
+//
+//   node benchmarks/scripts/results.mjs --provenance <file>   # writes provenance() as JSON
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -72,8 +78,33 @@ export function provenance() {
     toolchain: rustc.split('\n')[0],
     rustc_verbose: rustc,
     runner: `${label}; ${cpu}`,
+    runner_label: label,
     cpu,
     fixtures_commit: fixtures,
+  };
+}
+
+/**
+ * What the provenances `parts` share, for the `environment` of a results file. Throws when they
+ * are not of one commit, one hash of measured inputs, one toolchain and one runner label.
+ */
+export function sharedProvenance(parts) {
+  const one = (key) => {
+    const values = [...new Set(parts.map((part) => part[key]))];
+    if (values.length !== 1) throw new Error(`The parts of the run do not share one ${key}: ${values.join(', ')}`);
+    return values[0];
+  };
+  const label = one('runner_label');
+  const cpus = [...new Set(parts.map((part) => part.cpu))].sort();
+  return {
+    commit: one('commit'),
+    measured_inputs: one('measured_inputs'),
+    dirty: parts.some((part) => part.dirty),
+    toolchain: one('toolchain'),
+    rustc_verbose: parts.find((part) => part.rustc_verbose)?.rustc_verbose,
+    runner: `${label}; ${cpus.join(', ')}`,
+    runner_label: label,
+    fixtures_commit: parts.find((part) => part.fixtures_commit)?.fixtures_commit ?? null,
   };
 }
 
@@ -102,4 +133,11 @@ export function writeResults(file, { results, ...head }) {
   const body = results.map((entry) => `    ${JSON.stringify(entry)}`).join(',\n');
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, `${opening},\n  "results": [\n${body}\n  ]\n}\n`);
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const flags = parseFlags(process.argv.slice(2));
+  if (!flags.provenance) throw new Error('Provide --provenance <file>.');
+  fs.mkdirSync(path.dirname(path.resolve(flags.provenance)), { recursive: true });
+  fs.writeFileSync(flags.provenance, `${JSON.stringify(provenance(), null, 2)}\n`);
 }

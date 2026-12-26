@@ -1,11 +1,12 @@
 name: Benchmarks
 
-# Two jobs that measure, for two purposes (benchmarks/README.md):
+# Jobs that measure, for two purposes (benchmarks/README.md):
 #
 # - On a pull request, `heap-gate` fails when `corpus_memory` allocates over 3% more than the
 #   committed baseline. Heap numbers are the same on every run; times are not, and gate nothing.
-# - Weekly and by hand, `release-run` runs `benchmarks/run-release.sh`: all five benches and the
-#   compile cost. The weekly run is a trend and commits nothing. A full run by hand that
+# - Weekly and by hand, `measure` runs the parts of `benchmarks/run-release.sh`, each on a runner
+#   of its own: the five benches and the compile cost. `collect` writes the results file and the
+#   page from them. The weekly run is a trend and commits nothing. A full run by hand that
 #   succeeds is committed with the benchmark page: onto the branch it was started on, or, started
 #   on `main`, to a pull request. The release accepts only numbers committed this way.
 
@@ -31,8 +32,8 @@ on:
         default: ""
         type: string
 
-# The jobs that build and measure read the repository only. The job that commits the results is
-# the one that may write, and it runs no code of the crate.
+# The jobs that build, measure and collect read the repository only. The job that commits the
+# results is the one that may write, and it runs no code of the crate.
 permissions:
   contents: read
 
@@ -82,72 +83,162 @@ jobs:
           path: memory.json
           retention-days: 30
 
-  release-run:
-    name: Release benchmarks
-    if: github.event_name != 'pull_request'
+  # A run by hand that names features measures those alone, and writes no results.
+  subset:
+    name: Benchmarks of some features
+    if: github.event_name == 'workflow_dispatch' && inputs.features != ''
     runs-on: ubuntu-24.04
-    # About 45 minutes are expected, most of them the compile cost of `all-types` and `full`.
-    timeout-minutes: 90
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    env:
+      BENCH_FEATURES: ${{ inputs.features }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+      - run: rustup toolchain install
+      - name: Run the benchmarks
+        run: benchmarks/run-release.sh
+      - name: Summarize
+        if: always()
+        run: |
+          for log in target/bench-run/memory.log target/bench-run/by_feature.log; do
+            if [ -f "$log" ]; then
+              {
+                echo '```text'
+                cat "$log"
+                echo '```'
+              } >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done
+      - name: Upload the logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: benchmark-subset
+          path: |
+            target/bench-run/
+            target/criterion/
+          retention-days: 30
+
+  # The parts of `benchmarks/run-release.sh`, each on a runner of its own: the run takes as long
+  # as its slowest part, and no part waits for another's build. Each throughput bench links with
+  # link-time optimization, which optimizes the whole crate again. The swap is a margin over the
+  # runner's 16 GB for that build, which once needed 20 GB, and for the compile cost of `full`.
+  measure:
+    name: Measure ${{ matrix.name }}
+    if: github.event_name != 'pull_request' && inputs.features == ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
     # `bash` fails a step when any command of a pipeline fails.
+    defaults:
+      run:
+        shell: bash
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: heap, part: heap, fixtures: true, swap: 0 }
+          - { name: corpus, part: corpus, fixtures: true, swap: 28 }
+          - { name: by_feature, part: by_feature, fixtures: true, swap: 28 }
+          - { name: json, part: json, fixtures: true, swap: 28 }
+          - { name: canonical, part: canonical, fixtures: true, swap: 28 }
+          - { name: compile-full, part: "compile:full", fixtures: false, swap: 8 }
+          - { name: compile-all-types, part: "compile:all-types", fixtures: false, swap: 0 }
+          # Every feature set that no part above names.
+          - { name: compile-rest, part: "compile-except:full,all-types", fixtures: false, swap: 0 }
+    env:
+      BENCH_RUNNER: ubuntu-24.04
+    steps:
+      # The fixtures are a submodule: the retrieves of one org at each supported API version.
+      - uses: actions/checkout@v7
+        with:
+          submodules: ${{ matrix.fixtures }}
+      - run: rustup toolchain install
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      # The compile cost is of clean builds: it takes nothing from a cache.
+      - uses: Swatinem/rust-cache@v2
+        if: matrix.fixtures
+        with:
+          key: bench-${{ matrix.name }}
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - name: Add swap for the build
+        if: matrix.swap > 0
+        env:
+          SWAP: ${{ matrix.swap }}
+        run: |
+          sudo fallocate -l "${SWAP}G" /swap-bench
+          sudo chmod 600 /swap-bench
+          sudo mkswap /swap-bench
+          sudo swapon /swap-bench
+      - name: Show the machine
+        run: |
+          lscpu | grep -E 'Model name|^CPU\(s\)'
+          free -h
+          df -h /
+
+      - name: Measure
+        env:
+          PART: ${{ matrix.part }}
+        run: benchmarks/run-release.sh measure "$PART"
+
+      # What the part measured, for the job that collects. The common root of the paths is
+      # `target`.
+      - name: Upload what was measured
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: bench-part-${{ matrix.name }}
+          path: |
+            target/bench-run/
+            target/criterion/
+          if-no-files-found: error
+          retention-days: 7
+
+  # Writes the results file and the page from what the parts measured. It builds and runs
+  # nothing of the crate.
+  collect:
+    name: Collect the results
+    needs: measure
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     defaults:
       run:
         shell: bash
     outputs:
       page: ${{ steps.run.outputs.page }}
     env:
-      BENCH_RUNNER: ubuntu-24.04
-      BENCH_FREE_BUILD_OUTPUT: "1"
-      BENCH_FEATURES: ${{ inputs.features }}
       BENCH_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
       - uses: actions/checkout@v7
-        with:
-          submodules: true
-      - run: rustup toolchain install
       - uses: actions/setup-node@v7
         with:
           node-version: "22"
-      - uses: Swatinem/rust-cache@v2
-        with:
-          key: bench
-          save-if: ${{ github.ref == 'refs/heads/main' }}
       # The checkout has no tags, and the script needs the version's tag: the results of a tagged
       # version are not measured again from another commit.
       - name: Fetch the tags
         run: git fetch --force --depth=1 origin "refs/tags/*:refs/tags/*"
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: bench-part-*
+          merge-multiple: true
+          path: target
 
-      # The largest build is the compile cost of `full`, which takes most of the runner's 16 GB.
-      # The swap is a margin for it; the benches themselves are built without link-time
-      # optimization (`[profile.bench]` in Cargo.toml) and need a quarter of that.
-      - name: Add swap for the build
-        run: |
-          sudo fallocate -l 8G /swap-bench
-          sudo chmod 600 /swap-bench
-          sudo mkswap /swap-bench
-          sudo swapon /swap-bench
-          free -h
-          df -h /
-
-      - name: Run the benchmarks
+      - name: Write the results and the page
         id: run
-        run: benchmarks/run-release.sh
+        run: benchmarks/run-release.sh collect
 
       - name: Summarize
         if: always()
         run: |
-          {
-            # The page without its front matter.
-            if [ -z "$BENCH_FEATURES" ] && [ -f docs/reference/benchmarks.md ]; then
-              awk 'seen >= 2 { print } /^---$/ { seen++ }' docs/reference/benchmarks.md
-            fi
-            for log in target/bench-run/memory.log target/bench-run/by_feature.log; do
-              if [ -n "$BENCH_FEATURES" ] && [ -f "$log" ]; then
-                echo '```text'
-                cat "$log"
-                echo '```'
-              fi
-            done
-          } >> "$GITHUB_STEP_SUMMARY"
+          # The page without its front matter.
+          if [ -f docs/reference/benchmarks.md ]; then
+            awk 'seen >= 2 { print } /^---$/ { seen++ }' docs/reference/benchmarks.md >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Upload the results
         if: always()
@@ -174,7 +265,7 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
-  # Commits the two files the job above made, and runs nothing of the crate or of the branch.
+  # Commits the two files `collect` made, and runs nothing of the crate or of the branch.
   # On a branch other than `main` the commit goes on top of that branch; `main` is protected,
   # so from there it goes to a pull request. That the numbers still are of the branch's code is
   # for the release to check (RELEASING.md).
@@ -184,10 +275,10 @@ jobs:
   # token may start.
   commit:
     name: Commit the benchmark results
-    needs: release-run
+    needs: collect
     if: >-
       ${{ github.event_name == 'workflow_dispatch' && github.ref_type == 'branch'
-      && needs.release-run.outputs.page == 'true' }}
+      && needs.collect.outputs.page == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -306,6 +397,9 @@ jobs:
             fi
           fi
 
-          # The workflows that hold the required checks.
-          gh workflow run ci.yml --ref "$TARGET"
-          gh workflow run deny.yml --ref "$TARGET"
+          # The workflows that hold the required checks. One that `main` does not hold yet
+          # cannot be started by hand.
+          for workflow in ci.yml deny.yml; do
+            gh workflow run "$workflow" --ref "$TARGET" \
+              || echo "::warning::$workflow was not started on $TARGET; start it by hand"
+          done

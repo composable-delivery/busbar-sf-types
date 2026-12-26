@@ -28,7 +28,7 @@ The benchmark page describes the code of the release, and the release refuses nu
    gh workflow run bench.yml --ref <branch>
    ```
 
-3. When the run succeeds, it commits `benchmarks/results/0.0.x.json` and the benchmark page to the branch, and starts `ci.yml` and `deny.yml` on the new commit. A run that fails commits nothing; its artifacts hold what it measured.
+3. The run measures each part on a runner of its own. When every part succeeds, it commits `benchmarks/results/0.0.x.json` and the benchmark page to the branch, and starts `ci.yml` and `deny.yml` on the new commit. A run that fails commits nothing; its artifacts hold what it measured.
    GitHub also creates `pull_request` runs for that commit and holds them until a maintainer approves them. If the started checks do not satisfy the ruleset, press **Approve and run** on the pull request. No pull request of this repository has shown yet that they do: try it once on a commit of a workflow after the ruleset is active and before the release.
 4. When the checks pass, merge the pull request **with a merge commit**, so that the measured commit stays in the history of `main`.
 

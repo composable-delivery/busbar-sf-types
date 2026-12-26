@@ -5,7 +5,8 @@
 #   benchmarks/scripts/heap.sh <report.json> [features]
 #
 # `corpus_memory` counts allocations and takes no samples, so it needs no fast code: little
-# optimization and no link-time optimization take far less memory and time.
+# optimization, no link-time optimization and sixteen codegen units take far less memory and
+# time, and count the same allocations.
 set -euo pipefail
 
 if [ $# -lt 1 ]; then
@@ -22,5 +23,6 @@ if [ -n "$features" ]; then
   flags=(--no-default-features --features "$features,dyn-component")
 fi
 
-CARGO_PROFILE_BENCH_OPT_LEVEL=1 CARGO_PROFILE_BENCH_LTO=false BENCH_JSON_OUT="$report" \
+CARGO_PROFILE_BENCH_OPT_LEVEL=1 CARGO_PROFILE_BENCH_LTO=false CARGO_PROFILE_BENCH_CODEGEN_UNITS=16 \
+  BENCH_JSON_OUT="$report" \
   cargo bench -p busbar-sf-types --bench corpus_memory --locked "${flags[@]}"

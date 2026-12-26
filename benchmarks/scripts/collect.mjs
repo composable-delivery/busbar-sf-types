@@ -1,11 +1,19 @@
 // Writes one results file from what the benchmarks left behind: the report of `corpus_memory`
-// (BENCH_JSON_OUT), Criterion's directory, and the logs of `json` and `canonical`, which print
-// the sizes of their inputs.
+// (BENCH_JSON_OUT), Criterion's directory, the logs of `json` and `canonical`, which print
+// the sizes of their inputs, and the files `compile-cost.mjs` wrote.
 //
 //   node benchmarks/scripts/collect.mjs --memory-json memory.json \
 //     --criterion-dir target/criterion --json-log json.log --canonical-log canonical.log
 //
-// The file is written anew: `compile-cost.mjs` adds its entries afterwards.
+// The parts of a run may come from several machines. With `--provenance-dir <dir>`, the entries
+// of a bench carry the provenance in `<dir>/<part>.provenance.json` (results.mjs), where the
+// part of `corpus_memory` is `heap` and that of another bench has its name; a bench without
+// such a file was measured here. `--compile-json <a,b>` adds the entries of files that
+// `compile-cost.mjs --out` wrote. The parts must be of one commit, the checkout's.
+//
+// `--require <benches>` and `--compile-sets <sets>` name what the file must hold: a bench
+// without numbers, or a set without both build times, fails the command.
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
@@ -15,6 +23,7 @@ import {
   provenance,
   readJson,
   repoRoot,
+  sharedProvenance,
   workspaceVersion,
   writeResults,
 } from './results.mjs';
@@ -22,8 +31,26 @@ import {
 const flags = parseFlags(process.argv.slice(2), ['provisional']);
 if (!flags['memory-json']) throw new Error('Provide --memory-json <path>.');
 
-const from = provenance();
-const entry = entryMaker(from);
+/** The part of a run that measures each bench. */
+const PART_OF = { corpus_memory: 'heap' };
+const provenances = new Map();
+let here = null;
+/** The provenance of the part that measured `bench`. */
+function provenanceOf(bench) {
+  const part = PART_OF[bench] ?? bench;
+  if (!provenances.has(part)) {
+    const file = flags['provenance-dir'] && path.join(flags['provenance-dir'], `${part}.provenance.json`);
+    provenances.set(part, file && fs.existsSync(file) ? readJson(file) : (here ??= provenance()));
+  }
+  return provenances.get(part);
+}
+const makers = new Map();
+/** An entry of the results, with the provenance of the part that measured its bench. */
+function entry(fields) {
+  const bench = fields.id.split('/')[0];
+  if (!makers.has(bench)) makers.set(bench, entryMaker(provenanceOf(bench)));
+  return makers.get(bench)(fields);
+}
 const memory = readJson(flags['memory-json']);
 const api = memory.api_version;
 const version = flags.version ?? workspaceVersion();
@@ -85,7 +112,9 @@ function* estimates(directory) {
       const bench = readJson(path.join(full, 'benchmark.json'));
       const estimate = readJson(path.join(full, 'estimates.json'));
       const ns = estimate.slope?.point_estimate ?? estimate.mean.point_estimate;
-      yield { group: bench.group_id, name: bench.function_id, ns, bytes: bench.throughput?.Bytes ?? null };
+      const sample = path.join(full, 'sample.json');
+      const samples = fs.existsSync(sample) ? readJson(sample).times.length : undefined;
+      yield { group: bench.group_id, name: bench.function_id, ns, samples, bytes: bench.throughput?.Bytes ?? null };
     }
   }
 }
@@ -110,10 +139,12 @@ function placeOf(group, name) {
 
 if (flags['criterion-dir'] && fs.existsSync(flags['criterion-dir'])) {
   const found = [...estimates(flags['criterion-dir'])];
-  for (const { group, name, ns, bytes } of found) {
+  for (const { group, name, ns, samples, bytes } of found) {
     const place = placeOf(group, name);
     if (!place.feature_id) throw new Error(`No feature of the registry for ${place.id}`);
-    results.push(entry({ ...place, metric: 'time', value: ns, unit: 'ns' }));
+    // `samples` is how many samples Criterion took: more for a short function (the benches'
+    // `sampling` module).
+    results.push(entry({ ...place, ...(samples ? { samples } : {}), metric: 'time', value: ns, unit: 'ns' }));
     if (bytes !== null) {
       results.push(entry({ ...place, metric: 'throughput', value: bytes / (ns / 1e9) / 2 ** 20, unit: 'MiB/s' }));
     }
@@ -141,6 +172,39 @@ if (flags['canonical-log']) {
   }
 }
 
+// The compile cost, which `compile-cost.mjs` measured and stamped, in the order of its sets.
+const list = (flag) => (flags[flag] ? flags[flag].split(',').filter(Boolean) : []);
+const compileSets = list('compile-sets');
+const compiled = [];
+for (const file of list('compile-json')) {
+  const part = readJson(file);
+  provenances.set(file, part.environment);
+  compiled.push(...part.results.filter((result) => result.bench === 'compile'));
+}
+const position = (result) => {
+  const at = compileSets.indexOf(result.tier);
+  return at === -1 ? compileSets.length : at;
+};
+results.push(...compiled.map((result, i) => [result, i]).sort(([a, i], [b, j]) => position(a) - position(b) || i - j).map(([result]) => result));
+
+// What the file must hold.
+const missing = list('require').filter((bench) => !results.some((result) => result.bench === bench));
+for (const set of compileSets) {
+  for (const mode of ['check', 'release']) {
+    const id = `compile/${set}/${mode}`;
+    if (!results.some((result) => result.id === id && result.metric === 'wall_time')) missing.push(id);
+  }
+}
+if (missing.length > 0) throw new Error(`The run has no numbers of: ${missing.join(', ')}`);
+
+// A run without a number still names where it was made.
+if (provenances.size === 0) provenances.set('here', provenance());
+const from = sharedProvenance([...provenances.values()]);
+const checkout = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: repoRoot, encoding: 'utf8' }).trim();
+if (from.commit !== checkout) {
+  throw new Error(`The parts were measured at commit ${from.commit}, and the checkout is ${checkout}`);
+}
+
 const out = flags.out ?? path.join(repoRoot, 'benchmarks', 'results', `${version}.json`);
 const benches = [...new Set(results.map((result) => result.bench))].sort();
 writeResults(out, {
@@ -155,12 +219,13 @@ writeResults(out, {
     toolchain: from.toolchain,
     rustc_verbose: from.rustc_verbose,
     runner: from.runner,
+    runner_label: from.runner_label,
     fixtures_commit: from.fixtures_commit,
     api_version: api,
     documents: memory.documents,
     bytes: memory.bytes,
-    memory_profile: 'bench, opt-level=1, lto=false (benchmarks/scripts/heap.sh)',
-    throughput_profile: "bench (opt-level=3, lto=false, codegen-units=16: Cargo's release defaults)",
+    memory_profile: 'bench, opt-level=1, lto=false, codegen-units=16 (benchmarks/scripts/heap.sh)',
+    throughput_profile: 'bench (opt-level=3, lto=true, codegen-units=1)',
     run_url: flags['run-url'] ?? null,
   },
   results,

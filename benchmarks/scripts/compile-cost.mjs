@@ -6,6 +6,8 @@
 //
 //   node benchmarks/scripts/compile-cost.mjs                       # the whole matrix
 //   node benchmarks/scripts/compile-cost.mjs --sets default,full --out results.json
+//   node benchmarks/scripts/compile-cost.mjs --except full,all-types   # every other set
+//   node benchmarks/scripts/compile-cost.mjs --list                # the names of the sets
 //
 // Every build has its own empty target directory below target/compile-cost, removed afterwards.
 // The release build uses Cargo's default release profile, which is what a dependent project has,
@@ -44,9 +46,15 @@ const SETS = {
   'text-pattern': ['text-pattern', 'sobjects-record-id-values'],
 };
 
-const flags = parseFlags(process.argv.slice(2));
-const names = flags.sets ? flags.sets.split(',') : Object.keys(SETS);
-const unknown = names.filter((name) => !SETS[name]);
+const flags = parseFlags(process.argv.slice(2), ['list']);
+if (flags.list) {
+  console.log(Object.keys(SETS).join(','));
+  process.exit(0);
+}
+if (flags.sets && flags.except) throw new Error('Give --sets or --except, not both.');
+const except = flags.except ? flags.except.split(',') : [];
+const names = flags.sets ? flags.sets.split(',') : Object.keys(SETS).filter((name) => !except.includes(name));
+const unknown = [...names, ...except].filter((name) => !SETS[name]);
 if (unknown.length > 0) throw new Error(`Unknown feature sets: ${unknown.join(', ')}`);
 const version = flags.version ?? workspaceVersion();
 const out = flags.out ?? path.join(repoRoot, 'benchmarks', 'results', `${version}.json`);
@@ -112,6 +120,8 @@ const file = fs.existsSync(out)
         toolchain: from.toolchain,
         rustc_verbose: from.rustc_verbose,
         runner: from.runner,
+        runner_label: from.runner_label,
+        cpu: from.cpu,
       },
       results: [],
     };

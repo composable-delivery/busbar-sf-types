@@ -30,10 +30,17 @@ export function problems(data, { version, hash, repository }) {
         : `it records no inputs hash, so it cannot be matched with the checkout (${hash})`,
     );
   }
+  // The parts of a run are measured on several runners of one label (`runner_label`), each
+  // with its own CPU. A file without the label is of one machine.
+  const sameRun = (entry) =>
+    entry.commit === env.commit &&
+    (env.runner_label
+      ? typeof entry.runner === 'string' && entry.runner.startsWith(`${env.runner_label}; `)
+      : entry.runner === env.runner);
   const results = data.results ?? [];
   if (results.length === 0) {
     found.push('it has no numbers');
-  } else if (results.some((entry) => entry.commit !== env.commit || entry.runner !== env.runner)) {
+  } else if (!results.every(sameRun)) {
     found.push('some of its numbers are of another commit or machine than the run it names');
   }
   return found;

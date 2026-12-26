@@ -18,6 +18,7 @@
 use criterion::{criterion_group, criterion_main, Criterion};
 
 mod parsing_documents;
+mod sampling;
 mod throughput;
 
 use parsing_documents::{load_latest, CorpusDocument};

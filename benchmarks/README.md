@@ -12,19 +12,29 @@ fixtures checked out (`git submodule update --init`) and a machine doing nothing
 environment variables it takes are listed at its top. Numbers measured this way are for looking
 at: a release accepts only those of the workflow.
 
+The run is made of parts: `heap`, the four throughput benches, and the compile cost. One part
+runs alone with `benchmarks/run-release.sh measure <part>`, and `benchmarks/run-release.sh collect`
+writes the results and the page from the parts measured, which may come from several machines.
+
+A throughput function takes between 10 and 100 samples, by the time one iteration takes
+(`crates/sf-types/benches/sampling`): 100 for a set of small documents, and Criterion's minimum
+of 10 for a pass over the whole corpus, which takes about a second. The results file records the
+number with each time.
+
 `results/<version>.json` of a tagged version is the record of the tagged commit, for the next
 version to compare with. When tag `v<version>` exists and `HEAD` is another commit, the run writes
 `results/<version>+<commit>.json` instead. The script sees local tags only: fetch them first
 (`git fetch --tags`).
 
-The results file is written after each compile cost feature set. A set that does not build, or
-that the free disk is too small to start, leaves the other numbers and the page in place and fails
-the run at the end.
+A compile cost feature set that does not build, or that the free disk is too small to start,
+leaves the other numbers and the page in place and fails the run at the end.
 
 ## The numbers of a release
 
-The **Benchmarks** workflow measures them on a hosted runner and commits them
-([RELEASING.md](../RELEASING.md#2-measure-then-merge)):
+The **Benchmarks** workflow measures them on hosted runners and commits them
+([RELEASING.md](../RELEASING.md#2-measure-then-merge)). Every part has a runner of its own, so
+the run takes as long as its slowest part. The runners are not one machine: the page names the
+CPU of each bench, and times compare within one bench only.
 
 1. Open the release pull request.
 2. Start Benchmarks by hand on its branch (Actions, Benchmarks, Run workflow), `features` empty.
@@ -32,9 +42,9 @@ The **Benchmarks** workflow measures them on a hosted runner and commits them
 4. Merge with a merge commit, rehearse the release, release.
 
 Started on `main`, which is protected, it pushes `auto-bench/docs` and opens or updates its pull
-request instead. A run that fails, for example because a compile cost set did, commits nothing:
-its artifacts and summary hold what it measured. The weekly run publishes its numbers as a trend
-(run summary and artifact) and commits nothing.
+request instead. A run of which a part fails, for example because a compile cost set did not
+build, commits nothing: its artifacts hold what the other parts measured. The weekly run
+publishes its numbers as a trend (run summary and artifact) and commits nothing.
 
 A results file names what it measured by a hash of the git tree entries of the paths that decide
 the numbers ([`scripts/measured-inputs.sh`](scripts/measured-inputs.sh)), not by a commit, so the
@@ -66,10 +76,10 @@ corpus or the toolchain, and say why.
 | Path | What it is |
 |---|---|
 | `run-release.sh` | the release run |
-| `results/<version>.json` | every number of one run, one entry per line: bench `id`, `feature_id` of the feature registry, input `tier`, `metric`, `value`, `unit`, `commit`, `toolchain`, `runner`; `environment` holds `measured_inputs` and `run_url` |
+| `results/<version>.json` | every number of one run, one entry per line: bench `id`, `feature_id` of the feature registry, input `tier`, `metric`, `value`, `unit`, `commit`, `toolchain`, the `runner` that measured it, and `samples` with a time; `environment` holds `measured_inputs`, `runner_label` and `run_url` |
 | `baseline/heap.json` | what the gate compares with |
 | `scripts/heap.sh` | how the heap numbers are built and measured |
-| `scripts/collect.mjs` | Criterion's and `corpus_memory`'s output to a results file |
+| `scripts/collect.mjs` | what the parts measured to one results file |
 | `scripts/compile-cost.mjs` | compile time, peak compiler memory and `.rlib` size per feature set |
 | `scripts/measured-inputs.sh` | the hash of what a run measures |
 | `scripts/check-results.mjs` | whether a version's results file may be released |

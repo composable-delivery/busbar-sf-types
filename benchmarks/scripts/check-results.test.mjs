@@ -34,6 +34,19 @@ test('a run of the workflow on the same inputs is accepted', () => {
   assert.deepEqual(problems(record(), expected), []);
 });
 
+test('the parts of a run may come from several runners of one label', () => {
+  const environment = { runner: 'hosted; cpu a, cpu b', runner_label: 'hosted' };
+  const parts = [
+    { commit: 'c', runner: 'hosted; cpu a' },
+    { commit: 'c', runner: 'hosted; cpu b' },
+  ];
+  assert.deepEqual(problems(record({ environment, results: parts }), expected), []);
+  const mixed = [...parts, { commit: 'c', runner: 'laptop; cpu a' }];
+  assert.match(problems(record({ environment, results: mixed }), expected)[0], /another commit or machine/);
+  const later = [...parts, { commit: 'd', runner: 'hosted; cpu a' }];
+  assert.match(problems(record({ environment, results: later }), expected)[0], /another commit or machine/);
+});
+
 test('each thing that makes numbers unfit for a release is refused', () => {
   const cases = [
     [record({ version: '1.2.2' }), /version 1\.2\.2/],

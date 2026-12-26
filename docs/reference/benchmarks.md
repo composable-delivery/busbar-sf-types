@@ -10,7 +10,7 @@ What reading, writing and building busbar-sf-types 0.0.2 costs, measured over th
 > [!NOTE]
 > Measured on API version `68.0` · 6,068 documents (95.54 MiB) · commit [`ac2b7d0e`](https://github.com/composable-delivery/busbar-sf-types/commit/ac2b7d0eeb6d82ec91ae11496aa0b1c3d6bcf227) · `rustc 1.100.1 (20ddd0171 2026-11-25)` · runner `developer laptop in use, not a quiet or hosted runner: macOS 14.4.1, Apple M2 Max, 12 cores, 64 GiB, AC power; other builds and tests ran; 1-min load about 3 to 11 during the timing benches, up to 20 during compile cost` · fixtures `500433f7` · 2026-12-25.
 >
-> Heap numbers are counted by the allocator and are the same on every run of one build. Times come from one machine, often a shared runner: compare them within one run, for example against `read_events`, and not across runs.
+> Heap numbers are counted by the allocator and are the same on every run of one build. Times come from shared runners: compare them within one bench of one run, for example against `read_events`, and not across benches or runs.
 
 ## Heap memory
 

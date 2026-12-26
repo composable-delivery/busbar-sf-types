@@ -67,6 +67,30 @@ const meta = [
   ...(env.run_url ? [`[workflow run](${env.run_url})`] : []),
 ];
 
+// The machines, when the benches did not all run on one: `<label>; <CPU>` of each entry.
+const benchesOn = new Map();
+for (const result of data.results) {
+  if (!benchesOn.has(result.runner)) benchesOn.set(result.runner, new Set());
+  benchesOn.get(result.runner).add(result.bench);
+}
+const cpuOf = (runner) => runner.split('; ').slice(1).join('; ') || runner;
+const machines =
+  benchesOn.size > 1
+    ? [
+        '>',
+        `> Each bench ran on a runner of its own: ${[...benchesOn]
+          .map(([runner, benches]) => `${[...benches].map((bench) => `\`${bench}\``).join(', ')} on \`${cpuOf(runner)}\``)
+          .join('; ')}.`,
+      ]
+    : [];
+
+// How many samples Criterion took, where the results say.
+const sampleCounts = data.results.map((result) => result.samples).filter((samples) => samples !== undefined);
+const sampled =
+  sampleCounts.length > 0
+    ? ` Each function took between ${Math.min(...sampleCounts)} and ${Math.max(...sampleCounts)} samples: the most when one iteration is short, the fewest when it is one pass over the whole corpus.`
+    : '';
+
 // Heap
 const operations = ['document_tree', 'parse', 'write'].filter((op) => byId.has(`corpus_memory/${op}`));
 const heapRows = operations.map((op) => {
@@ -169,7 +193,8 @@ const lines = [
   '> [!NOTE]',
   `> Measured on ${meta.join(' · ')}.`,
   '>',
-  '> Heap numbers are counted by the allocator and are the same on every run of one build. Times come from one machine, often a shared runner: compare them within one run, for example against `read_events`, and not across runs.',
+  '> Heap numbers are counted by the allocator and are the same on every run of one build. Times come from shared runners: compare them within one bench of one run, for example against `read_events`, and not across benches or runs.',
+  ...machines,
   '',
   '## Heap memory',
   '',
@@ -181,7 +206,7 @@ const lines = [
   '',
   '## Throughput',
   '',
-  `\`corpus\`: every document once per iteration. \`read_events\` is the XML reader alone, the floor for any read. Built as \`${env.throughput_profile}\`, as are the benches below.`,
+  `\`corpus\`: every document once per iteration. \`read_events\` is the XML reader alone, the floor for any read. Built as \`${env.throughput_profile}\`, as are the benches below.${sampled}`,
   '',
   ...tableOr(['Operation', 'Time', 'Throughput', 'vs. `read_events`'], throughputRows('corpus', ['read_events', 'parse', 'write'], 'read_events')),
   '',

@@ -8,6 +8,7 @@ use quick_xml::events::Event;
 use quick_xml::Reader;
 
 use crate::parsing_documents::CorpusDocument;
+use crate::sampling;
 
 fn read_to_end(xml: &str) {
     let mut reader = Reader::from_str(xml);
@@ -26,7 +27,8 @@ fn read_to_end(xml: &str) {
 
 /// Measures `documents` as the Criterion group `group_name`, whose throughput is the total
 /// bytes of the documents; every iteration covers the whole set. Prints the number of
-/// documents and bytes.
+/// documents and bytes. The number of samples of each function is that of
+/// [`sampling::bench`]: more for a small set than for a large one.
 ///
 /// | Function | Measures |
 /// |---|---|
@@ -48,32 +50,25 @@ pub fn measure(criterion: &mut Criterion, group_name: &str, documents: &[&Corpus
         .collect();
 
     let mut group = criterion.benchmark_group(group_name);
-    group.sample_size(10);
     group.throughput(Throughput::Bytes(bytes as u64));
-    group.bench_function("read_events", |bencher| {
-        bencher.iter(|| {
-            for document in documents {
-                read_to_end(black_box(&document.xml));
-            }
-        });
+    sampling::bench(&mut group, "read_events", || {
+        for document in documents {
+            read_to_end(black_box(&document.xml));
+        }
     });
-    group.bench_function("parse", |bencher| {
-        bencher.iter(|| {
-            for document in documents {
-                black_box(parse_component(
-                    black_box(&document.root),
-                    black_box(&document.xml),
-                ))
-                .ok();
-            }
-        });
+    sampling::bench(&mut group, "parse", || {
+        for document in documents {
+            black_box(parse_component(
+                black_box(&document.root),
+                black_box(&document.xml),
+            ))
+            .ok();
+        }
     });
-    group.bench_function("write", |bencher| {
-        bencher.iter(|| {
-            for component in &components {
-                black_box(black_box(component).erased_to_metadata_xml()).ok();
-            }
-        });
+    sampling::bench(&mut group, "write", || {
+        for component in &components {
+            black_box(black_box(component).erased_to_metadata_xml()).ok();
+        }
     });
     group.finish();
 }

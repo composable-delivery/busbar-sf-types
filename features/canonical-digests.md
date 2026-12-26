@@ -148,7 +148,8 @@ API surface (re-exported in src/canonical/mod.rs:87-98, 119-237):
   and the `child_element_names` example.
 - `examples/canonical_tree.rs` requires `canonical, all-types, registry` (Cargo.toml:75-76).
 - `benches/canonical.rs` is a Criterion group with `parse`, `document_parse` and
-  `document_parse_and_digest`, measuring throughput in bytes, with sample_size 10. It requires
+  `document_parse_and_digest`, measuring throughput in bytes, with 10 to 100 samples by the
+  time of one iteration (`benches/sampling`). It requires
   `all-types, dyn-component, canonical`.
 - CI runs the test suite with `canonical` enabled (.github/workflows/ci.yml, per the code
   report).
