@@ -1,5 +1,5 @@
-//! [`Adapter`], [`Transformer`], [`Decomposition`] and [`Recomposition`]: the strategy names of
-//! a registered type.
+//! [`Adapter`], [`Transformer`], [`Decomposition`], [`Recomposition`] and [`Transport`]: the
+//! strategy names of a registered type.
 
 /// How the files of a component are found, the `adapter` of a type's `strategies`.
 ///
@@ -25,6 +25,12 @@ pub enum Adapter {
     PartiallyDecomposed,
     /// The registry's `uiBundles`.
     UiBundles,
+    /// The registry's `computeApp`.
+    ComputeApp,
+    /// The registry's `d360`.
+    D360,
+    /// The registry's `enrichment`.
+    Enrichment,
 }
 
 /// How a component is converted between the source and the metadata formats, the `transformer`
@@ -50,6 +56,12 @@ pub enum Transformer {
     UiBundle,
     /// The registry's `profile`.
     Profile,
+    /// The registry's `computeApp`.
+    ComputeApp,
+    /// The registry's `d360`.
+    D360,
+    /// The registry's `enrichment`.
+    Enrichment,
 }
 
 /// Where the elements of child types are written when a component is decomposed, the
@@ -70,4 +82,13 @@ pub enum Decomposition {
 pub enum Recomposition {
     /// The parent starts as an empty object when the child types are added to it.
     StartEmpty,
+}
+
+/// How a component is deployed and retrieved when not through the Metadata API, the
+/// `transport` of a type's `strategies`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[non_exhaustive]
+pub enum Transport {
+    /// The registry's `computeApp`.
+    ComputeApp,
 }

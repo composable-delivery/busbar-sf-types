@@ -568,3 +568,23 @@ fn the_child_limit_is_inclusive() {
     let error = child_components(parent, &document(CHILDREN_MAX + 1)).expect_err("past the limit");
     assert!(message(error).contains(&CHILDREN_MAX.to_string()));
 }
+
+#[test]
+fn the_fields_of_an_enrichment_a_transport_and_a_manifest_exclusion_are_stated() {
+    let enrichment_type =
+        registry::type_named("CustomObject.PilotAIGeneratedDescriptionEnrichment")
+            .expect("the registry lists the enrichment");
+    let enrichment = enrichment_type.enrichment().expect("it is an enrichment");
+    assert_eq!(enrichment.target_type(), "CustomObject");
+    assert_eq!(enrichment.target_directory(), "objects");
+    assert_eq!(enrichment.directory(), "aiGeneratedDescriptions");
+    assert_eq!(enrichment_type.adapter(), Adapter::Enrichment);
+
+    let app = registry::type_named("ComputeApp").expect("the registry lists ComputeApp");
+    assert_eq!(app.transport(), Some(registry::Transport::ComputeApp));
+    assert_eq!(app.enrichment(), None);
+
+    let member = registry::type_named("DataspaceMember").expect("the registry lists it");
+    assert!(member.exclude_from_manifest());
+    assert!(!app.exclude_from_manifest());
+}

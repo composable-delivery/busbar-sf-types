@@ -1,6 +1,6 @@
 //! [`RegisteredType`]: one entry of [the registry](crate#terms).
 
-use super::{Adapter, Decomposition, Recomposition, Transformer};
+use super::{Adapter, Decomposition, Recomposition, Transformer, Transport};
 use crate::descriptor::TypeDescriptor;
 
 /// One metadata type of the registry: a top-level type or a child type.
@@ -35,6 +35,9 @@ pub struct RegisteredType {
     transformer: Option<Transformer>,
     decomposition: Option<Decomposition>,
     recomposition: Option<Recomposition>,
+    transport: Option<Transport>,
+    exclude_from_manifest: bool,
+    enrichment: Option<Enrichment>,
 }
 
 /// The constructor and the `with_` methods the generated table is written with.
@@ -70,6 +73,9 @@ impl RegisteredType {
             transformer: None,
             decomposition: None,
             recomposition: None,
+            transport: None,
+            exclude_from_manifest: false,
+            enrichment: None,
         }
     }
 
@@ -180,6 +186,21 @@ impl RegisteredType {
 
     pub(super) const fn with_recomposition(mut self, recomposition: Recomposition) -> Self {
         self.recomposition = Some(recomposition);
+        self
+    }
+
+    pub(super) const fn with_transport(mut self, transport: Transport) -> Self {
+        self.transport = Some(transport);
+        self
+    }
+
+    pub(super) const fn with_exclude_from_manifest(mut self, exclude: bool) -> Self {
+        self.exclude_from_manifest = exclude;
+        self
+    }
+
+    pub(super) const fn with_enrichment(mut self, enrichment: Enrichment) -> Self {
+        self.enrichment = Some(enrichment);
         self
     }
 }
@@ -355,6 +376,25 @@ impl RegisteredType {
         self.recomposition
     }
 
+    /// Returns the [`Transport`] of the type, when the registry names one.
+    #[must_use]
+    pub const fn transport(&self) -> Option<Transport> {
+        self.transport
+    }
+
+    /// Returns whether a manifest leaves the component out, although a deploy or a retrieve
+    /// carries its files, because the Metadata API accepts it only as part of its parent.
+    #[must_use]
+    pub const fn exclude_from_manifest(&self) -> bool {
+        self.exclude_from_manifest
+    }
+
+    /// Returns, for an enrichment type, what it is attached to.
+    #[must_use]
+    pub const fn enrichment(&self) -> Option<Enrichment> {
+        self.enrichment
+    }
+
     /// Returns the type that [`folder_type`](Self::folder_type) names.
     #[must_use]
     pub fn folder(&self) -> Option<&'static RegisteredType> {
@@ -408,5 +448,45 @@ impl RegisteredType {
     #[must_use]
     pub fn documentation_url(&self) -> Option<&'static str> {
         crate::descriptor::documentation_page_url(self.name)
+    }
+}
+
+/// What an enrichment type is attached to, the `enrichment` of a registered type.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub struct Enrichment {
+    target_type: &'static str,
+    target_directory: &'static str,
+    directory: &'static str,
+}
+
+impl Enrichment {
+    pub(super) const fn new(
+        target_type: &'static str,
+        target_directory: &'static str,
+        directory: &'static str,
+    ) -> Self {
+        Self {
+            target_type,
+            target_directory,
+            directory,
+        }
+    }
+
+    /// Returns the name of the type the enrichment is attached to, such as `CustomObject`.
+    #[must_use]
+    pub const fn target_type(&self) -> &'static str {
+        self.target_type
+    }
+
+    /// Returns the directory of that type, such as `objects`.
+    #[must_use]
+    pub const fn target_directory(&self) -> &'static str {
+        self.target_directory
+    }
+
+    /// Returns the last segment of the enrichment's own directory.
+    #[must_use]
+    pub const fn directory(&self) -> &'static str {
+        self.directory
     }
 }

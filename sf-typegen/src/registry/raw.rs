@@ -109,6 +109,11 @@ pub struct RegistryType {
     /// Whether the component can be partially deleted. Absent is false.
     #[serde(default)]
     pub supports_partial_delete: bool,
+    /// Whether a manifest leaves the component out, though its files are sent. Absent is false.
+    #[serde(default)]
+    pub exclude_from_manifest: bool,
+    /// For an enrichment type, the type whose components it is attached to.
+    pub enrichment: Option<Enrichment>,
     /// The id of the type returned whenever this type is requested.
     pub alias_for: Option<String>,
     /// The child types.
@@ -119,6 +124,18 @@ pub struct RegistryType {
 
 fn yes() -> bool {
     true
+}
+
+/// The `enrichment` of a type.
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields, rename_all = "camelCase")]
+pub struct Enrichment {
+    /// The name of the type the enrichment is attached to.
+    pub target_type: String,
+    /// The directory of that type.
+    pub target_directory: String,
+    /// The last segment of the enrichment's directory.
+    pub directory: String,
 }
 
 /// The `children` of a type.
@@ -148,6 +165,8 @@ pub struct Strategies {
     pub decomposition: Option<Decomposition>,
     /// How a decomposed component is put back together.
     pub recomposition: Option<Recomposition>,
+    /// How a component is deployed and retrieved, when not through the Metadata API.
+    pub transport: Option<Transport>,
 }
 
 /// The values of `strategies.adapter`. The variant names are the library's.
@@ -170,6 +189,12 @@ pub enum Adapter {
     PartiallyDecomposed,
     /// `uiBundles`
     UiBundles,
+    /// `computeApp`
+    ComputeApp,
+    /// `d360`
+    D360,
+    /// `enrichment`
+    Enrichment,
 }
 
 /// The values of `strategies.transformer`.
@@ -194,6 +219,12 @@ pub enum Transformer {
     UiBundle,
     /// `profile`
     Profile,
+    /// `computeApp`
+    ComputeApp,
+    /// `d360`
+    D360,
+    /// `enrichment`
+    Enrichment,
 }
 
 /// The values of `strategies.decomposition`.
@@ -212,4 +243,12 @@ pub enum Decomposition {
 pub enum Recomposition {
     /// `startEmpty`
     StartEmpty,
+}
+
+/// The values of `strategies.transport`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum Transport {
+    /// `computeApp`
+    ComputeApp,
 }
