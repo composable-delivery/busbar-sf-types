@@ -26,19 +26,20 @@ jobs:
   regen:
     name: Regenerate Types (npm + codegen) and enforce clean diff
     runs-on: ubuntu-latest
-    # On a push to main this job pushes a branch and opens a pull request with regenerated
-    # types; it also keeps the typegen report issue.
-    permissions:
-      contents: write
-      issues: write
-      pull-requests: write
+    # This job runs code of npm packages and crates, so its token only reads. The two jobs
+    # after it write: the typegen report issue, and the pull request with regenerated types.
+    outputs:
+      changes: ${{ steps.check-changes.outputs.changes }}
+      generated: ${{ steps.generate.outcome }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Set up Node
         uses: actions/setup-node@v7
         with:
-          node-version: "20"
+          node-version: "22"
           cache: "npm"
 
       - name: Install npm dependencies (@salesforce/types)
@@ -50,6 +51,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
 
       - name: Regenerate Rust types from @salesforce/types
+        id: generate
         run: bash ./scripts/generate.sh
 
       - name: Upload typegen reports
@@ -58,16 +60,8 @@ jobs:
         with:
           name: typegen-reports
           path: .typegen-reports/
-
-      - name: Create/update typegen rollup issue (missing overlays / uncategorized)
-        if: always()
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TYPEGEN_REPORT_DIR: .typegen-reports
-          TYPEGEN_ISSUE_TITLE_PREFIX: "Typegen report"
-          TYPEGEN_ISSUE_LABELS: "typegen,generation"
-          TYPEGEN_CLOSE_WHEN_CLEAN: "true"
-        run: node .github/actions/typegen-issues/index.js
+          # The directory's name starts with a dot: without this nothing is uploaded.
+          include-hidden-files: true
 
       # Check if regeneration produced any changes
       - name: Check for changes after regeneration
@@ -82,52 +76,20 @@ jobs:
             echo "::notice::No changes detected after regeneration"
           fi
 
-      # On push to main: if regeneration produced changes, automatically create a PR
-      # This allows main to have commits that don't include regenerated output,
-      # and CI will create a follow-up PR with the regenerated types.
-      - name: Create branch and PR for changes (main branch only)
+      # On push to main the changes are not a failure: the job `regen-pr` opens a pull request
+      # with them. This allows main to have commits that don't include regenerated output.
+      - name: Write the changes to a patch (main branch only)
         if: steps.check-changes.outputs.changes == 'true' && github.ref == 'refs/heads/main' && github.event_name == 'push'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # Through the environment, so that the shell never parses the message.
-          HEAD_COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
-        run: |
-          # Configure git
-          git config --global user.name 'github-actions[bot]'
-          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
-          
-          # Create a branch name with commit SHA and run ID for uniqueness
-          BRANCH_NAME="auto-regen/types-${GITHUB_SHA::7}-${GITHUB_RUN_ID}"
-          
-          # Create and switch to new branch
-          git checkout -b "$BRANCH_NAME"
-          
-          # Stage all changes
-          git add -A
-          
-          # Commit changes
-          git commit -m "chore: auto-regenerate types from latest @salesforce/types This is an automated commit created by CI when type regeneration produced changes that were not committed. Original commit: ${{ github.sha }}"
-          
-          # Push to remote
-          git push origin "$BRANCH_NAME"
-          
-          # Get the original commit message for context
-          ORIGINAL_MSG="$HEAD_COMMIT_MESSAGE"
-          if [[ -z "$ORIGINAL_MSG" ]]; then
-            ORIGINAL_MSG="(manual workflow dispatch)"
-          fi
-          
-          # Create PR
-          gh pr create \
-            --title "Auto-regenerate types from @salesforce/types" \
-            --body "This PR was automatically created because type regeneration produced changes that were not committed.
+        run: scripts/generated-changes.sh save "$RUNNER_TEMP/generated.patch"
 
-          **Original commit:** ${{ github.sha }}
-          **Triggered by:** $ORIGINAL_MSG
-          
-          Please review the changes and merge if they look correct." \
-            --base main \
-            --head "$BRANCH_NAME"
+      - name: Upload the patch (main branch only)
+        if: steps.check-changes.outputs.changes == 'true' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+        uses: actions/upload-artifact@v7
+        with:
+          name: generated-patch
+          path: ${{ runner.temp }}/generated.patch
+          if-no-files-found: error
+          retention-days: 1
 
       # On pull requests and other events: fail if there are uncommitted changes
       # This ensures that PRs have committed their regenerated output.
@@ -138,6 +100,105 @@ jobs:
           echo "::error::Please run './scripts/generate.sh' locally and commit the changes."
           git diff
           exit 1
+
+  # This job and `regen-pr` always run, and their steps have the conditions: the release
+  # refuses a commit whose CI run holds a check that was skipped.
+  typegen-issue:
+    name: Typegen report issue
+    needs: [regen]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+        if: needs.regen.outputs.generated == 'success'
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v8
+        if: needs.regen.outputs.generated == 'success'
+        with:
+          name: typegen-reports
+          path: ${{ runner.temp }}/typegen-reports
+
+      - name: Create/update typegen rollup issue (missing overlays / uncategorized)
+        if: needs.regen.outputs.generated == 'success'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TYPEGEN_REPORT_DIR: ${{ runner.temp }}/typegen-reports
+          TYPEGEN_ISSUE_TITLE_PREFIX: "Typegen report"
+          TYPEGEN_ISSUE_LABELS: "typegen,generation"
+          TYPEGEN_CLOSE_WHEN_CLEAN: "true"
+        run: node .github/actions/typegen-issues/index.js
+
+  regen-pr:
+    name: Pull request for regenerated types
+    needs: [regen]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      WANTED: >-
+        ${{ github.event_name == 'push' && github.ref == 'refs/heads/main'
+        && needs.regen.outputs.changes == 'true' }}
+    steps:
+      - uses: actions/checkout@v7
+        if: env.WANTED == 'true'
+
+      - uses: actions/download-artifact@v8
+        if: env.WANTED == 'true'
+        with:
+          name: generated-patch
+          path: ${{ runner.temp }}/generated
+
+      - name: Create branch and PR for changes
+        if: env.WANTED == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Through the environment, so that the shell never parses the message.
+          HEAD_COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          # Configure git
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git config core.hooksPath /dev/null
+
+          # Create a branch name with commit SHA and run ID for uniqueness
+          BRANCH_NAME="auto-regen/types-${GITHUB_SHA::7}-${GITHUB_RUN_ID}"
+
+          # Create and switch to new branch
+          git checkout -b "$BRANCH_NAME"
+
+          # Stage the generated changes
+          scripts/generated-changes.sh apply "$RUNNER_TEMP/generated/generated.patch"
+
+          # Commit changes
+          git commit -m "chore: auto-regenerate types from latest @salesforce/types This is an automated commit created by CI when type regeneration produced changes that were not committed. Original commit: ${{ github.sha }}"
+
+          # Push to remote
+          git push origin "$BRANCH_NAME"
+
+          # Get the original commit message for context
+          ORIGINAL_MSG="$HEAD_COMMIT_MESSAGE"
+          if [[ -z "$ORIGINAL_MSG" ]]; then
+            ORIGINAL_MSG="(manual workflow dispatch)"
+          fi
+
+          # Create PR
+          gh pr create \
+            --title "Auto-regenerate types from @salesforce/types" \
+            --body "This PR was automatically created because type regeneration produced changes that were not committed.
+
+          **Original commit:** ${{ github.sha }}
+          **Triggered by:** $ORIGINAL_MSG
+
+          Please review the changes and merge if they look correct." \
+            --base main \
+            --head "$BRANCH_NAME"
 
   clippy:
     name: Clippy (-D warnings)
@@ -182,7 +243,7 @@ jobs:
       # The generator's tests read the declarations under node_modules.
       - uses: actions/setup-node@v7
         with:
-          node-version: "20"
+          node-version: "22"
       - run: npm ci
       # One test runs `cargo tree --offline` over every feature, so every locked crate is fetched.
       - run: cargo fetch --locked

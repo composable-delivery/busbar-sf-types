@@ -15,24 +15,29 @@ concurrency:
   group: update-salesforce-types-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: false
 
+# Only the job `commit` may write, and it runs no code of an npm package or a crate.
 permissions:
-  contents: write
-  pull-requests: write
-  # To start CI on the commits this workflow pushes: GITHUB_TOKEN's pushes start no workflow.
-  actions: write
+  contents: read
 
 jobs:
-  update-types:
+  generate:
+    name: Regenerate the types
     runs-on: ubuntu-latest
+    outputs:
+      changes: ${{ steps.patch.outputs.changes }}
+      salesforce_types_version: ${{ steps.versions.outputs.salesforce_types_version }}
+      salesforce_packaging_version: ${{ steps.versions.outputs.salesforce_packaging_version }}
+      crate_version: ${{ steps.versions.outputs.crate_version }}
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ github.head_ref }}
-      
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: '20'
+          node-version: "22"
           cache: 'npm'
 
       - name: Set up Rust
@@ -69,102 +74,111 @@ jobs:
             echo "crate_version=$CRATE_VERSION"
           } >> "$GITHUB_OUTPUT"
 
-      - name: Check if open PR exists for this version
-        id: check-pr
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          SFDC_VERSION: ${{ steps.versions.outputs.salesforce_types_version }}
+      # Fails when the generator wrote a file that the patch would leave out.
+      - name: Write the generated changes to a patch
+        id: patch
         run: |
-          # Search for existing PRs with version-based branch name pattern
-          # Branch format: types/salesforce-X.Y.Z
-          BRANCH_PATTERN="types/salesforce-${SFDC_VERSION}"
-          
-          PR_COUNT=$(gh pr list \
-            --head "$BRANCH_PATTERN" \
-            --state open \
-            --json number \
-            --jq 'length' 2>/dev/null || echo "0")
-          
-          if [ "$PR_COUNT" -gt 0 ]; then
-            echo "has_open_pr=true" >> "$GITHUB_OUTPUT"
-            echo "Found existing open PR for version $SFDC_VERSION"
-          else
-            echo "has_open_pr=false" >> "$GITHUB_OUTPUT"
-            echo "No existing PR for version $SFDC_VERSION"
-          fi
-
-      - name: Check for changes
-        id: git-check
-        run: |
-          # Use git status to also detect untracked new files (e.g., new category modules)
-          if [[ -n "$(git status --porcelain=v1)" ]]; then
+          scripts/generated-changes.sh save "$RUNNER_TEMP/generated.patch"
+          if [ -s "$RUNNER_TEMP/generated.patch" ]; then
             echo "changes=true" >> "$GITHUB_OUTPUT"
           else
             echo "changes=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Commit and Push changes
-        if: steps.git-check.outputs.changes == 'true'
+      - name: Upload the patch
+        if: steps.patch.outputs.changes == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: generated-patch
+          path: ${{ runner.temp }}/generated.patch
+          if-no-files-found: error
+          retention-days: 1
+
+  # On a pull request the commit goes to its branch; otherwise to a pull request of its own.
+  # A pull request from a fork gives no token that may write.
+  commit:
+    name: Commit the regenerated types
+    needs: [generate]
+    if: >-
+      ${{ needs.generate.outputs.changes == 'true' && (github.event_name != 'pull_request'
+      || github.event.pull_request.head.repo.full_name == github.repository) }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      # To start CI on the commits this job pushes: GITHUB_TOKEN's pushes start no workflow.
+      actions: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: generated-patch
+          path: ${{ runner.temp }}/generated
+
+      - name: Commit, push and start CI
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_REF: ${{ github.head_ref }}
+          SFDC_VERSION: ${{ needs.generate.outputs.salesforce_types_version }}
+          PACKAGING_VERSION: ${{ needs.generate.outputs.salesforce_packaging_version }}
+          CRATE_VERSION: ${{ needs.generate.outputs.crate_version }}
         run: |
-          git config --global user.name 'github-actions[bot]'
-          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
-          git add crates/sf-types/src/ crates/sf-types/Cargo.toml .typegen-reports/ sf-typegen/schema/documentation-pages.json
-          
-          # If this is a PR (e.g. from Dependabot), commit to the branch
-          if [ "$GITHUB_EVENT_NAME" == "pull_request" ]; then
-             git commit -m "chore: regenerate types for updated @salesforce/types"
-             
-             # Pull with rebase to handle any remote changes
-             git pull --rebase origin "$HEAD_REF" || {
-               echo "Rebase failed, aborting rebase and trying merge"
-               git rebase --abort
-               git pull origin "$HEAD_REF"
-             }
-             
-             # Retry push up to 3 times in case of race conditions
-             for i in 1 2 3; do
-               if git push; then
-                 echo "Push succeeded"
-                 break
-               else
-                 if [ $i -lt 3 ]; then
-                   echo "Push failed, attempt $i of 3. Pulling and retrying..."
-                   git pull --rebase origin "$HEAD_REF" || {
-                     git rebase --abort
-                     git pull origin "$HEAD_REF"
-                   }
-                   sleep 2
-                 else
-                   echo "Push failed after 3 attempts"
-                   exit 1
-                 fi
-               fi
-             done
-             for workflow in ci.yml deny.yml; do
-               gh workflow run "$workflow" --ref "$HEAD_REF" \
-                 || echo "::warning::$workflow was not started on $HEAD_REF; start it by hand"
-             done
-          else
-             # If this is a scheduled/manual run, only create PR if no existing PR for this version
-             if [ "$HAS_OPEN_PR" == "true" ]; then
-               echo "Skipping PR creation: an open PR already exists for @salesforce/types@$SFDC_VERSION"
-               exit 0
-             fi
+          # The versions come from the job that ran the packages' code.
+          for version in "$SFDC_VERSION" "$PACKAGING_VERSION" "$CRATE_VERSION"; do
+            if ! [[ "$version" =~ ^[0-9A-Za-z.+-]+$ ]]; then
+              echo "::error::'$version' is not a version"
+              exit 1
+            fi
+          done
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git config core.hooksPath /dev/null
+          scripts/generated-changes.sh apply "$RUNNER_TEMP/generated/generated.patch"
 
-             # Create PR with version-based branch name
-             # Branch format: types/salesforce-X.Y.Z
-             BRANCH_NAME="types/salesforce-$SFDC_VERSION"
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            git commit -m "chore: regenerate types for updated @salesforce/types"
+            # No force: when the branch has moved, the commit is put on top of it.
+            for attempt in 1 2 3; do
+              if git push origin "HEAD:refs/heads/$HEAD_REF"; then
+                break
+              elif [ "$attempt" -eq 3 ]; then
+                echo "::error::Could not push to $HEAD_REF"
+                exit 1
+              fi
+              git pull --rebase origin "$HEAD_REF" || {
+                echo "Rebase failed, aborting it and trying a merge"
+                git rebase --abort || true
+                git pull --no-rebase --no-edit origin "$HEAD_REF"
+              }
+            done
+            for workflow in ci.yml deny.yml; do
+              gh workflow run "$workflow" --ref "$HEAD_REF" \
+                || echo "::warning::$workflow was not started on $HEAD_REF; start it by hand"
+            done
+            exit 0
+          fi
 
-             git commit -m "chore: regenerate types for @salesforce/types@$SFDC_VERSION"
-             git checkout -b "$BRANCH_NAME"
+          # A scheduled or manual run opens a pull request, one per version of the types.
+          branch="types/salesforce-$SFDC_VERSION"
+          open=$(gh pr list --head "$branch" --state open --json number --jq 'length')
+          if [ "$open" -gt 0 ]; then
+            echo "Skipping PR creation: an open PR already exists for @salesforce/types@$SFDC_VERSION"
+            exit 0
+          fi
+          git commit -m "chore: regenerate types for @salesforce/types@$SFDC_VERSION"
+          git checkout -b "$branch"
 
-             # The branch is this workflow's own, regenerated from main on
-             # every run, and no open PR uses it (checked above). A branch left
-             # by an earlier run is replaced, not merged into.
-             git push --force origin "$BRANCH_NAME"
+          # The branch is this workflow's own, regenerated from main on every run, and no open
+          # PR uses it (checked above). A branch left by an earlier run is replaced.
+          git push --force origin "$branch"
 
-             # The package names are in backticks, so the body mentions no one.
-             cat > "$RUNNER_TEMP/body.md" <<BODY
+          # The package names are in backticks, so the body mentions no one.
+          cat > "$RUNNER_TEMP/body.md" <<BODY
           ## Generated from \`@salesforce/types\` $SFDC_VERSION
 
           - \`@salesforce/types\` $SFDC_VERSION
@@ -174,25 +188,25 @@ jobs:
           The generator wrote the changes under \`crates/sf-types\`, and its reports are in
           \`.typegen-reports/\`. CI was started on this branch; its checks show on the commit.
           BODY
-             gh pr create \
-               --title "chore: types for @salesforce/types@$SFDC_VERSION" \
-               --body-file "$RUNNER_TEMP/body.md"
-             gh workflow run ci.yml --ref "$BRANCH_NAME"
-             gh workflow run deny.yml --ref "$BRANCH_NAME"
-          fi
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          HEAD_REF: ${{ github.head_ref }}
-          HAS_OPEN_PR: ${{ steps.check-pr.outputs.has_open_pr }}
-          SFDC_VERSION: ${{ steps.versions.outputs.salesforce_types_version }}
-          PACKAGING_VERSION: ${{ steps.versions.outputs.salesforce_packaging_version }}
-          CRATE_VERSION: ${{ steps.versions.outputs.crate_version }}
+          gh pr create --head "$branch" \
+            --title "chore: types for @salesforce/types@$SFDC_VERSION" \
+            --body-file "$RUNNER_TEMP/body.md"
+          gh workflow run ci.yml --ref "$branch"
+          gh workflow run deny.yml --ref "$branch"
+
+  registry:
+    name: Check the vendored metadata registry
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
 
       # The metadata registry is vendored from source-deploy-retrieve and nothing above
       # refreshes it. The copy must be the file of the commit its SOURCE names; a newer file
       # upstream is reported for a maintainer to take, and changes nothing here.
       - name: Check the vendored metadata registry
-        if: always()
         run: |
           dir=sf-typegen/registry/source-deploy-retrieve
           status=0
