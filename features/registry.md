@@ -114,7 +114,7 @@ at 100 by the API, so the file-level match was not checked.
 ## Evidence
 
 - `crates/sf-types/tests/registry.rs`: 34 tests (ApexClass directory and adapter, CustomObject decomposition, child to parent, legacy suffixes, `child_components`). Requires `registry`.
-- `crates/sf-types/tests/registry_full.rs` (`all-types` + `registry`): `WITHOUT_DESCRIPTOR = 69` registry types have no generated descriptor (line 7). This is a tripwire that changes whenever SDR or the generated types change. Every descriptor maps to a component of the same name.
+- `crates/sf-types/tests/registry_full.rs` (`all-types` + `registry`): `WITHOUT_DESCRIPTOR = 81` registry types have no generated descriptor (line 7). This is a tripwire that changes whenever SDR or the generated types change. Every descriptor maps to a component of the same name.
 - `tests/canonical` requires `registry`. `settings_types`, `org_support` and `org_support_baseline` exercise `type_of` and `OrgSupport`.
 - CI runs `cargo test` with `all-types,...,registry,...` (`.github/workflows/ci.yml:195,200,219`).
 - Doctests in `registry/mod.rs` and `children.rs`. Example: `examples/canonical_tree.rs`.
@@ -137,7 +137,7 @@ Still open: the module takes no path and converts no project; the accessors of t
 - `type_of(SecuritySettings)` returns `Settings`, which has no descriptor. `IndustriesManufacturingSettings` is a documented exception. Both are easy to trip over.
 - `registry_type_name` can be a child type that is unaddressable without its parent (for example, `CustomFieldTranslation`).
 - `OrgSupport` also needs `registry`. A user who enables type categories alone gets neither.
-- `WITHOUT_DESCRIPTOR = 69` is a hard-coded tripwire. Any SDR or type refresh changes it, which is intended, but it adds churn.
+- `WITHOUT_DESCRIPTOR = 81` is a hard-coded tripwire. Any SDR or type refresh changes it, which is intended, but it adds churn.
 - Removing `MetadataType::IS_FOLDER_TYPE` / `SUPPORTS_WILDCARD` (`CHANGES-0.0.2.md:139`) is a breaking change. Their replacements require this feature.
 
 ## Benchmark needs
@@ -158,5 +158,5 @@ None exist today. Worth measuring:
 3. Should `type_with_suffix` return every candidate (an iterator) instead of one arbitrary type?
 4. Is a typed resolver for source paths (decomposition and placement) in scope for this crate, or does it belong in busbar-sf-api, with `component_archive.rs` as the reference?
 5. Does `registry` build for `wasm32-unknown-unknown`? It has not been verified, and `sf-wasm-types` might want it.
-6. Should the 568 and 69 counts be published, for example in `features.md`, so users can see coverage against SDR?
+6. Should the 568 and 81 counts be published, for example in `features.md`, so users can see coverage against SDR?
 7. Status is set to preview: the API is new in 0.0.2, already used downstream, and exposes about 25 accessors that mirror SDR's JSON. SDR schema changes could force changes to the API. Is that the intended stability promise?
