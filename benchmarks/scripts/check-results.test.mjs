@@ -96,6 +96,8 @@ test('the inputs hash follows the measured code and not the results or the docum
   assert.equal(commit('benchmarks/baseline/heap.json', '{}'), first);
   const changed = commit('crates/sf-types/src/lib.rs', 'two');
   assert.notEqual(changed, first);
-  assert.notEqual(commit('Cargo.lock', 'locked'), changed);
+  const locked = commit('Cargo.lock', 'locked');
+  assert.notEqual(locked, changed);
+  assert.notEqual(commit('.github/workflows/bench.yml', 'env'), locked);
   fs.rmSync(scratch, { recursive: true });
 });

@@ -32,6 +32,8 @@ paths=(
   benchmarks/scripts/compile-cost.mjs
   benchmarks/scripts/results.mjs
   benchmarks/scripts/measured-inputs.sh
+  # The runner and the environment of the run.
+  .github/workflows/bench.yml
 )
 
 if [ "${1:-}" = "--paths" ]; then
