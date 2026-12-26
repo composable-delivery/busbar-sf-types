@@ -18,20 +18,20 @@ serde_json.workspace = true
 schemars = { version = "1.2", optional = true, features = ["derive"] }
 # Decimal, the type of a field the schema gives as xsd:double; serde-str reads it from text.
 rust_decimal = { version = "1.43.0", default-features = false, features = ["serde-str"] }
-quick-xml = { version = "0.42.0", features = ["serialize"] }
-jiff = { version = "1.0.1", features = ["serde"] }
+quick-xml = { version = "0.43.0", features = ["serialize"] }
+jiff = { version = "1.1.1", features = ["serde"] }
 # record_id::ParseRecordIdError and ParseKeyPrefixError
 thiserror.workspace = true
 secrecy = { version = "0.10.3", optional = true, features = ["serde"] }
 # values::TextPattern, behind `text-pattern`: the one grammar of a pattern and a FromStr.
 regex = { version = "1.13.2", optional = true, default-features = false, features = ["std", "unicode-gencat"] }
 # values::Origin, behind `origin`.
-url = { version = "2.5.8", optional = true }
-http = { version = "1.5.0", optional = true }
+url = { version = "2.5.9", optional = true }
+http = { version = "1.6.0", optional = true }
 blake3 = { version = "1.8.9", default-features = false, features = ["std"], optional = true }
 
 [dev-dependencies]
-jsonschema = { version = "0.61.2", default-features = false }
+jsonschema = { version = "0.67.0", default-features = false }
 proptest = { version = "1.12.0", default-features = false, features = ["std"] }
 static_assertions = "1.1.0"
 # tests/deserializer_depth.rs reads the crate's own sources as parsed items, never as text

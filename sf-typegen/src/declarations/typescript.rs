@@ -205,7 +205,7 @@ pub(super) fn parse_file(path: &Path) -> Result<ParsedFile, GenerationError> {
     let allocator = Allocator::default();
     let source_type = SourceType::from_path(path).unwrap_or_else(|_| SourceType::ts());
     let parsed = Parser::new(&allocator, &source, source_type).parse();
-    if let Some(error) = parsed.errors.first() {
+    if let Some(error) = parsed.diagnostics.errors().next() {
         return Err(GenerationError::Parse {
             file: path.to_path_buf(),
             message: error.to_string(),

@@ -75,13 +75,14 @@ impl FromStr for Digest {
             return Err(error());
         }
         let mut bytes = [0_u8; 32];
-        for (byte, pair) in bytes.iter_mut().zip(hex.as_bytes().chunks_exact(2)) {
+        let (pairs, _) = hex.as_bytes().as_chunks::<2>();
+        for (byte, &[high, low]) in bytes.iter_mut().zip(pairs) {
             let digit = |c: u8| match c {
                 b'0'..=b'9' => Some(c - b'0'),
                 b'a'..=b'f' => Some(c - b'a' + 10),
                 _ => None,
             };
-            let (Some(high), Some(low)) = (digit(pair[0]), digit(pair[1])) else {
+            let (Some(high), Some(low)) = (digit(high), digit(low)) else {
                 return Err(error());
             };
             *byte = high << 4 | low;
