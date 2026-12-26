@@ -1,6 +1,6 @@
 # Releasing busbar-sf-types
 
-A release is made by starting the [Release workflow](.github/workflows/release.yml) by hand. Do not push a `v*` tag: the workflow creates it, after crates.io has accepted the crate.
+A release is made by starting the [Release workflow](.github/workflows/release.yml) by hand, and every step of it runs in GitHub Actions. No publish token is stored: crates.io trusts the workflow ([trusted publishing](#trusted-publishing-on-cratesio)). Do not push a `v*` tag: the workflow creates it, after crates.io has accepted the crate.
 
 A version on crates.io cannot be replaced or deleted, only [yanked](#rollback). Everything the crate ships (code, crate README, rustdoc, licence files) is fixed at publish.
 
@@ -8,24 +8,36 @@ A version on crates.io cannot be replaced or deleted, only [yanked](#rollback). 
 
 ## 1. Prepare the commit
 
-On `main`, through pull requests:
+On the branch of the release pull request (or already on `main`):
 
 - [ ] `version` under `[workspace.package]` in `Cargo.toml` is `0.0.x`, and `Cargo.lock` agrees.
 - [ ] `CHANGES-0.0.x.md` exists and describes the changes since the last **published** version. The workflow takes the GitHub release notes from it.
 - [ ] The install lines in the READMEs and `docs/` name `0.0.x`.
 - [ ] `features/`: every `pr: pending` is replaced by its PR number, each `status` is right, and `ruby scripts/check-feature-registry.rb` passes.
 - [ ] `docs/reference/stability.md` states what CI proves. Compare its Rust version and platform statements with the jobs of `ci.yml`.
-- [ ] The [maintainer settings](#maintainer-settings) are in place, and the token has not expired.
+- [ ] The [maintainer settings](#maintainer-settings) are in place.
 
-## 2. Benchmark run
+## 2. Measure, then merge
 
-The benchmark page describes the code of the release, so measure last.
+The benchmark page describes the code of the release, and the release refuses numbers of any other code. So measure last, on the branch of the release pull request:
+
+1. Open the pull request to `main`, and bring `main` into its branch if `main` has moved.
+2. Start **Benchmarks** by hand on that branch, with `features` empty:
+
+   ```sh
+   gh workflow run bench.yml --ref <branch>
+   ```
+
+3. When the run succeeds, it commits `benchmarks/results/0.0.x.json` and the benchmark page to the branch, and starts `ci.yml` and `deny.yml` on the new commit. A run that fails commits nothing; its artifacts hold what it measured.
+4. When the checks pass, merge the pull request **with a merge commit**, so that the measured commit stays in the history of `main`.
+
+The results file records a hash of what was measured: the crate's sources and benches, the manifests, `Cargo.lock`, the toolchain, the fixtures and the benchmark scripts ([`measured-inputs.sh`](benchmarks/scripts/measured-inputs.sh)). The commit of the results does not change it. A change to any of those paths does, on the branch or on `main`: start Benchmarks again. To see what the release will say about a checkout:
 
 ```sh
-gh workflow run bench.yml --ref main
+node benchmarks/scripts/check-results.mjs
 ```
 
-Leave `features` empty. The run opens or updates a pull request for `docs/reference/benchmarks.md`. That pull request gets no CI by itself (`GITHUB_TOKEN` started it): run `gh workflow run ci.yml --ref <its branch>`, then merge it. After this, change nothing under `crates/sf-types/src`, `crates/sf-types/benches` or in `Cargo.lock`; if you must, measure again.
+If the change is already on `main`, start Benchmarks on `main`: it opens a pull request from `auto-bench/docs` and starts the checks on it. Merge that one, and release its merge commit.
 
 ## 3. Rehearse
 
@@ -35,7 +47,9 @@ Note the commit to be released: `git rev-parse origin/main`. Wait for its CI run
 gh workflow run release.yml --ref main -f version=0.0.x -f dry_run=true
 ```
 
-This checks that the commit is on `main`, that its CI run and every check of that run succeeded, that no `auto-regen/types-…` pull request is open for it (CI on `main` succeeds when regeneration changes the types, and opens one), that the version matches `Cargo.toml` and is neither tagged nor published, and that the feature registry holds. It then runs `cargo deny check`, checks the `full` feature, lists the packaged files, runs `cargo publish --dry-run` and checks the size. It publishes nothing. Read the file list in the log, and the size in the run's summary.
+The run waits for the reviewer of the `crates.io` environment to approve it, as the real release does.
+
+This checks that the commit is on `main`, that its CI run and every check of that run succeeded, that no `auto-regen/types-…` pull request is open for it (CI on `main` succeeds when regeneration changes the types, and opens one), that the version matches `Cargo.toml` and is neither tagged nor published, that the feature registry holds, and that the [benchmark results](#2-measure-then-merge) of the version were measured by a workflow run on this code. It then runs `cargo deny check`, checks the `full` feature, lists the packaged files, runs `cargo publish --dry-run` and checks the size. Last, the `publish` job gets a token from crates.io by trusted publishing, runs `cargo publish --dry-run` again and drops the token: a rehearsal that passes shows that crates.io accepts this workflow and environment. It publishes nothing. Read the file list in the log, and the size in the run's summary.
 
 What the workflow does not run, on the same commit:
 
@@ -63,13 +77,14 @@ What the workflow does not run, on the same commit:
 gh workflow run release.yml --ref main -f version=0.0.x -f dry_run=false
 ```
 
-If `main` has moved since the rehearsal, this releases the newer commit: rehearse that one first. With a required reviewer on the `crates.io` environment, the run waits for approval before it publishes. It publishes, creates the tag `v0.0.x` and the GitHub release, then reads the version back from crates.io.
+If `main` has moved since the rehearsal, this releases the newer commit: rehearse that one first. The run waits for the reviewer of the `crates.io` environment to approve it before it publishes. It publishes, creates the tag `v0.0.x` and the GitHub release, then reads the version back from crates.io.
 
 If a job fails:
 
 | Failed job | State | Do |
 |---|---|---|
-| `preflight`, `rehearse` | Nothing happened | Fix on `main`, wait for CI, start a new run |
+| `preflight`, `rehearse` | Nothing happened | Fix on `main`, wait for CI, start a new run. Refused benchmark results: start Benchmarks on `main` (step 2) |
+| `publish`, in a rehearsal | Nothing happened | A token was refused: compare the [publisher on crates.io](#trusted-publishing-on-cratesio) with the workflow file and environment |
 | `publish` | No tag. Check [crates.io](https://crates.io/crates/busbar-sf-types/versions) in case the upload arrived | Not there: fix the cause and start a new run. There: create the release by hand (below) |
 | `release` | Published, not tagged | **Re-run failed jobs** on the same run. A new run is refused, because the version is published |
 | `verify` | Published and tagged | Usually the index is late: re-run failed jobs |
@@ -121,9 +136,10 @@ These are repository and crates.io settings. No file in the repository applies t
 
 ### Protect `main` (Settings, Rules, Rulesets)
 
-- Require a pull request, and block force pushes and deletion.
-- Require these status checks: every job of `ci.yml` (`Format`, `Regenerate Types (npm + codegen) and enforce clean diff`, `Clippy (-D warnings)`, `Test`, `Fixture tests`, `Documentation`, `Documentation site`, and any added since), `cargo deny check` and `Feature registry`.
-- A pull request opened by a workflow with `GITHUB_TOKEN` gets no CI by itself. The types-update workflow starts `ci.yml` and `deny.yml` on its branch; for the others (benchmark page, auto-regeneration) start it with `gh workflow run ci.yml --ref <branch>`. A `cargo deny check` or `Feature registry` that such a branch lacks is started the same way, with `deny.yml`.
+- Require a pull request, and block force pushes and deletion. Allow merge commits: a squash or a rebase would leave the measured commit out of the history of `main`.
+- Require these status checks: every job of `ci.yml` (`Format`, `Regenerate Types (npm + codegen) and enforce clean diff`, `Clippy (-D warnings)`, `Test`, `Fixture tests`, `Documentation`, `Documentation site`, and any added since), and, if wanted, `cargo deny check` and `Feature registry` of `deny.yml`.
+- A push or a pull request that a workflow makes with `GITHUB_TOKEN` starts no workflow. The benchmarks and types-update workflows start `ci.yml` and `deny.yml` on the branch they push. For an auto-regeneration pull request of `ci.yml`, start them by hand: `gh workflow run ci.yml --ref <branch>`, and the same with `deny.yml`.
+- Under Settings, Actions, General, allow GitHub Actions to create and approve pull requests: the workflows open some.
 
 ### Protect the release tags
 
@@ -131,15 +147,20 @@ A tag ruleset for `v*` that blocks **updates** and **deletions**. Do not restric
 
 ### The `crates.io` environment (Settings, Environments)
 
-- Add a required reviewer.
+- Add a required reviewer. The reviewer approves the `publish` job of every run, rehearsal and release.
 - Limit deployment branches to `main`.
 
-### The publish credential
+### Trusted publishing on crates.io
 
-The workflow reads the secret `CARGO_REGISTRY_TOKEN` (an organisation secret shared with this repository). The dry run does not use it, so a rehearsal does not prove that it works.
+Once, by an owner of the crate: on crates.io, the crate's Settings, Trusted Publishing, Add, GitHub:
 
-- Before each release, check on crates.io (Account Settings, API Tokens) that the token has not expired and that its scopes allow `publish-update` for `busbar-sf-types`.
-- Or replace it with [trusted publishing](https://crates.io/docs/trusted-publishing), which keeps no long-lived token:
-  1. In the crate's settings on crates.io, add a GitHub publisher: owner `composable-delivery`, repository `busbar-sf-types`, workflow `release.yml`, environment `crates.io`.
-  2. In the `publish` job, add `permissions: { contents: read, id-token: write }` and a step `uses: rust-lang/crates-io-auth-action@v1` with `id: auth`; set `CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}` on the publish step.
-  3. After one release by it, remove the repository's access to the secret.
+| Field | Value |
+|---|---|
+| Repository owner | `composable-delivery` |
+| Repository name | `busbar-sf-types` |
+| Workflow filename | `release.yml` |
+| Environment | `crates.io` |
+
+The `publish` job then gets a token that lasts 30 minutes by [`rust-lang/crates-io-auth-action`](https://github.com/rust-lang/crates-io-auth-action), and the action revokes it when the job ends. The repository needs no publish secret. Renaming the workflow file or the environment, or moving the repository, means changing this entry.
+
+After a release has been made this way, tick **Require trusted publishing for all new versions** on the same page: crates.io then refuses a publish with an API token.
