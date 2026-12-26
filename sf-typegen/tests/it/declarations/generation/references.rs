@@ -248,3 +248,14 @@ fn box_appears_only_on_a_field_whose_unboxing_reintroduces_a_cycle() {
         }
     }
 }
+
+#[test]
+fn extract_of_a_declared_enum_is_an_enum_of_the_named_values_in_the_order_of_the_source() {
+    let generated = generate("extract_aliases");
+    let path = generated.path_of("SettableKind");
+    assert_eq!(generated.shape("Holder", "settable"), opt(ty(&path)));
+    assert_eq!(
+        generated.enum_variants("SettableKind"),
+        [("Second".to_owned(), None), ("Third".to_owned(), None)]
+    );
+}

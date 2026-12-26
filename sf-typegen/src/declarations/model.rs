@@ -312,6 +312,7 @@ impl<'p> Builder<'p> {
             inline_owner: BTreeMap::new(),
         };
         builder.structs_for_object_aliases();
+        builder.enums_for_extract_aliases();
         builder.drop_structs_with_unwritable_bases()?;
         builder.assign_ids()?;
         Ok(builder)
@@ -350,6 +351,65 @@ impl<'p> Builder<'p> {
                 },
             );
         }
+    }
+
+    /// Turns each alias `type A = Extract<B, 'x' | 'y'>`, where `B` is a declared enum of
+    /// string literals, into an enum of the values of `B` that are named, in `B`'s order. Any
+    /// other use of `Extract` stays an alias, which is reported as generic where it is used.
+    fn enums_for_extract_aliases(&mut self) {
+        let enums: Vec<(DeclarationId, Vec<String>)> = self
+            .shapes
+            .iter()
+            .filter_map(|(id, shape)| Some((id.clone(), self.extracted(id, shape)?)))
+            .collect();
+        for (id, values) in enums {
+            self.shapes.insert(id, Shape::Enum(values));
+        }
+    }
+
+    /// The values of the enum that the alias `id` extracts, `None` when it is not one that
+    /// [`Self::enums_for_extract_aliases`] rewrites.
+    fn extracted(&self, id: &DeclarationId, shape: &Shape<'p>) -> Option<Vec<String>> {
+        let Shape::Alias(ty) = shape else {
+            return None;
+        };
+        let TsKind::Reference { path, args } = &ty.kind else {
+            return None;
+        };
+        let ([name], [source, filter]) = (path.as_slice(), args.as_slice()) else {
+            return None;
+        };
+        let resolve = |path: &[String]| self.program.resolve(id.file, id.namespace(), path).ok();
+        if name != "Extract" || !matches!(resolve(path), Some(Binding::NotFound)) {
+            return None;
+        }
+        let TsKind::Reference { path, args } = &source.kind else {
+            return None;
+        };
+        let Some(Binding::Declaration(target)) = resolve(path) else {
+            return None;
+        };
+        let target = self.alias_target(target, 0)?;
+        let Some(Shape::Enum(values)) = self.shapes.get(&target) else {
+            return None;
+        };
+        let alternatives = match &filter.kind {
+            TsKind::Union(alternatives) => alternatives.as_slice(),
+            _ => std::slice::from_ref(filter),
+        };
+        let named: BTreeSet<&String> = alternatives
+            .iter()
+            .map(|a| match &a.kind {
+                TsKind::StringLiteral(value) => Some(value),
+                _ => None,
+            })
+            .collect::<Option<_>>()?;
+        let values: Vec<String> = values
+            .iter()
+            .filter(|value| named.contains(value))
+            .cloned()
+            .collect();
+        (args.is_empty() && !values.is_empty()).then_some(values)
     }
 
     /// Turns each struct whose bases cannot all be written (a base outside the sources, an
