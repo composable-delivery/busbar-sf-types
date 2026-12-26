@@ -198,7 +198,7 @@ fn types_are_sorted_with_unique_names() {
             .all(|pair| pair[0].name() < pair[1].name()),
         "types() is sorted by name with no duplicate"
     );
-    assert_eq!(types().len(), 543);
+    assert_eq!(types().len(), 568);
     assert_eq!(SOURCE_COMMIT.len(), 40);
 }
 
