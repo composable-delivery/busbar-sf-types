@@ -78,7 +78,7 @@ const machines =
   benchesOn.size > 1
     ? [
         '>',
-        `> Each bench ran on a runner of its own: ${[...benchesOn]
+        `> The parts of the run were measured on runners of their own. Their CPUs: ${[...benchesOn]
           .map(([runner, benches]) => `${[...benches].map((bench) => `\`${bench}\``).join(', ')} on \`${cpuOf(runner)}\``)
           .join('; ')}.`,
       ]

@@ -12,7 +12,7 @@ What reading, writing and building busbar-sf-types 0.0.2 costs, measured over th
 >
 > Heap numbers are counted by the allocator and are the same on every run of one build. Times come from shared runners: compare them within one bench of one run, for example against `read_events`, and not across benches or runs.
 >
-> Each bench ran on a runner of its own: `corpus_memory`, `compile` on `AMD EPYC 7763 64-Core Processor`; `corpus` on `AMD EPYC 9V45 96-Core Processor`; `json`, `by_feature`, `compile` on `AMD EPYC 9V74 80-Core Processor`; `canonical` on `Intel(R) Xeon(R) 6973P-C`.
+> The parts of the run were measured on runners of their own. Their CPUs: `corpus_memory`, `compile` on `AMD EPYC 7763 64-Core Processor`; `corpus` on `AMD EPYC 9V45 96-Core Processor`; `json`, `by_feature`, `compile` on `AMD EPYC 9V74 80-Core Processor`; `canonical` on `Intel(R) Xeon(R) 6973P-C`.
 
 ## Heap memory
 
