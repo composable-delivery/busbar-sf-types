@@ -171,7 +171,14 @@ jobs:
         env:
           SWAP: ${{ matrix.swap }}
         run: |
-          sudo fallocate -l "${SWAP}G" /swap-bench
+          # No more than the disk has free beside 10 GB for the build.
+          free="$(df --output=avail -BG / | tail -n 1 | tr -dc '0-9')"
+          size="$(( free - 10 < SWAP ? free - 10 : SWAP ))"
+          if [ "$size" -lt 1 ]; then
+            echo "::warning::The disk has ${free} GB free: no swap was added"
+            exit 0
+          fi
+          sudo fallocate -l "${size}G" /swap-bench
           sudo chmod 600 /swap-bench
           sudo mkswap /swap-bench
           sudo swapon /swap-bench
@@ -181,10 +188,20 @@ jobs:
           free -h
           df -h /
 
+      # The most memory in use is sampled beside the part: it says what swap a part needs.
       - name: Measure
         env:
           PART: ${{ matrix.part }}
-        run: benchmarks/run-release.sh measure "$PART"
+        run: |
+          samples="$RUNNER_TEMP/memory-in-use"
+          (while sleep 5; do free -m | awk '/^Mem:/ { used = $3 } /^Swap:/ { print used + $3 }'; done >"$samples") &
+          sampler=$!
+          status=0
+          benchmarks/run-release.sh measure "$PART" || status=$?
+          kill "$sampler"
+          echo "Most memory in use while measuring \`$PART\`: $(sort -n "$samples" | tail -n 1) MiB of RAM and swap" \
+            | tee -a "$GITHUB_STEP_SUMMARY"
+          exit "$status"
 
       # What the part measured, for the job that collects. The common root of the paths is
       # `target`.
