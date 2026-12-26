@@ -19,7 +19,7 @@ depends_on: [descriptor-and-org-support, type-generation-and-coverage, registry]
 
 ## What it is
 
-With the opt-in Cargo feature `documentation-links`, the crate holds the title of Salesforce's Metadata API Developer Guide and the URL of each page its index lists, 753 pages in the committed `sf-typegen/schema/documentation-pages.json`. It holds no text of the guide. The table is generated (`crates/sf-types/src/documentation_table.rs`) and the lookup is by exact name. The feature only adds items.
+With the opt-in Cargo feature `documentation-links`, the crate holds the title of Salesforce's Metadata API Developer Guide and the URL of each page its index lists, 748 pages in the committed `sf-typegen/schema/documentation-pages.json`. It holds no text of the guide. The table is generated (`crates/sf-types/src/documentation_table.rs`) and the lookup is by exact name. The feature only adds items.
 
 It is a record of its own because it has its own Cargo feature and input. It adds one method to types of the `registry` record, which `registry` must enable.
 
@@ -28,7 +28,7 @@ API surface:
 - `TypeDescriptor::documentation_url()`: the page under the Salesforce name; `None` for `ToolingRecord` and `Index` kinds.
 - With `registry`: `registry::RegisteredType::documentation_url()`.
 
-In a build of `all-types`, 496 of 694 metadata component descriptors, 186 of 306 settings types and 402 of 543 registry types have a page (counted at 0.0.2 with a temporary program).
+In a build of `all-types`, 496 of 694 metadata component descriptors, 185 of 306 settings types and 415 of 568 top-level registry types have a page (counted at 0.0.2 with a temporary program).
 
 ## Jobs to be done
 
@@ -77,7 +77,7 @@ As of 0.0.2: guide `docs/how-to/link-a-type-to-its-documentation.md`, its blocks
 
 ## Benchmark needs
 
-- Binary size: 753 URLs, about 87 KB of URL text before names and references; compiled size not measured. `benchmarks/scripts/compile-cost.mjs` has a set for the feature.
+- Binary size: 748 URLs, about 87 KB of URL text before names and references; compiled size not measured. `benchmarks/scripts/compile-cost.mjs` has a set for the feature.
 - Lookup is a binary search; not worth a benchmark.
 
 ## Open questions

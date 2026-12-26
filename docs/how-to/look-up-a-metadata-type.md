@@ -124,7 +124,7 @@ It refuses a document longer than 32 MiB, one with a document type declaration, 
 
 `types` returns the top-level types only. A child type such as `CustomField` comes from its parent's `children()`; `type_named`, `type_with_suffix` and `type_with_id` find child types too.
 
-A `RegisteredType` states `name()`, `directory_name()`, `suffix()`, `in_folder()`, `folder_type()`, `children()` and the strategies `adapter()`, `transformer()`, `decomposition()` and `recomposition()`. `descriptor()` returns the descriptor of the generated type of the same name, when that type's feature is enabled.
+A `RegisteredType` states `name()`, `directory_name()`, `suffix()`, `in_folder()`, `folder_type()`, `children()` and the strategies `adapter()`, `transformer()`, `decomposition()`, `recomposition()` and `transport()`. `exclude_from_manifest()` says that a manifest leaves the component out, and `enrichment()` what an enrichment type is attached to. `descriptor()` returns the descriptor of the generated type of the same name, when that type's feature is enabled.
 
 ## What the module does not do
 
