@@ -1,9 +1,9 @@
 //! The registry of metadata types and its lookups.
 
 use busbar_sf_types::registry::{
-    child_components, parent_of, strict_directory, type_named, type_with_id, type_with_suffix,
-    types, types_in, Adapter, ChildComponent, Decomposition, RegisteredType, Transformer,
-    CHILDREN_MAX, CHILDREN_MAX_DEPTH, CHILDREN_MAX_NAME_LEN, SOURCE_COMMIT,
+    self, child_components, parent_of, strict_directory, type_named, type_with_id,
+    type_with_suffix, types, types_in, Adapter, ChildComponent, Decomposition, RegisteredType,
+    Transformer, CHILDREN_MAX, CHILDREN_MAX_DEPTH, CHILDREN_MAX_NAME_LEN, SOURCE_COMMIT,
 };
 use busbar_sf_types::traits::XmlError;
 use std::fs;
