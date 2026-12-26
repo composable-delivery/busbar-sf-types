@@ -27,9 +27,9 @@ mod packaging {
     };
     use busbar_sf_types::packaging::packages::{
         InstalledPackage, Package2Version, Package2VersionCreateRequest, PackageAncestryOptions,
-        PackageInstallCreateRequest, PackageOptions, PackageUploadRequest,
-        PackageVersionCreateRequest, PackageVersionDependencyOptions, PackageVersionOptions,
-        PackageVersionUpdateOptions, SubscriberPackageVersionOptions,
+        PackageAuthorizationOptions, PackageInstallCreateRequest, PackageOptions,
+        PackageUploadRequest, PackageVersionCreateRequest, PackageVersionDependencyOptions,
+        PackageVersionOptions, PackageVersionUpdateOptions, SubscriberPackageVersionOptions,
     };
     use serde::{de::DeserializeOwned, Serialize};
     use serde_json::{json, Value};
@@ -75,11 +75,18 @@ mod packaging {
         assert_redacted::<PackageVersionUpdateOptions>(&["InstallKey"]);
         assert_redacted::<PackageAncestryOptions>(&["connection"]);
         assert_redacted::<PackageOptions>(&["connection"]);
-        assert_redacted::<PackageVersionDependencyOptions>(&["connection"]);
+        assert_redacted::<PackageVersionDependencyOptions>(&["connection", "installationKey"]);
+        assert_redacted::<PackageAuthorizationOptions>(&["connection"]);
         assert_redacted::<PackageVersionOptions>(&["connection"]);
         assert_redacted::<BundleInstallOptions>(&["connection"]);
         assert_redacted::<BundleUninstallOptions>(&["connection"]);
         assert_redacted::<BundleVersionCreateOptions>(&["connection"]);
+    }
+
+    #[cfg(feature = "messaging")]
+    #[test]
+    fn package_conversion_options_do_not_write_the_installation_key_in_debug() {
+        assert_redacted::<busbar_sf_types::ConvertPackageOptions>(&["installationKey"]);
     }
 
     #[test]

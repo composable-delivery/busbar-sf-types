@@ -14,6 +14,7 @@ const SECRET_FIELDS: &[(&str, &str)] = &[
     ("BundleUninstallOptions", "connection"),
     ("BundleVersionCreateOptions", "connection"),
     ("ConnectedAppOauthConfig", "consumerSecret"),
+    ("ConvertPackageOptions", "installationKey"),
     ("DataConnectorS3", "s3SecretKey"),
     ("ExternalDataSource", "oauthRefreshToken"),
     ("ExternalDataSource", "oauthToken"),
@@ -32,11 +33,13 @@ const SECRET_FIELDS: &[(&str, &str)] = &[
     ("Package2Version", "InstallKey"),
     ("Package2VersionCreateRequest", "InstallKey"),
     ("PackageAncestryOptions", "connection"),
+    ("PackageAuthorizationOptions", "connection"),
     ("PackageInstallCreateRequest", "Password"),
     ("PackageOptions", "connection"),
     ("PackageUploadRequest", "Password"),
     ("PackageVersionCreateRequest", "InstallKey"),
     ("PackageVersionDependencyOptions", "connection"),
+    ("PackageVersionDependencyOptions", "installationKey"),
     ("PackageVersionOptions", "connection"),
     ("PackageVersionUpdateOptions", "InstallKey"),
     ("SubscriberPackageVersionOptions", "connection"),
@@ -59,7 +62,13 @@ mod tests {
     use std::path::Path;
 
     /// The parts of a wire name, compared without case, that mark a text field as a secret.
-    const MARKS: &[&str] = &["password", "secret", "installkey", "token"];
+    const MARKS: &[&str] = &[
+        "password",
+        "secret",
+        "installkey",
+        "installationkey",
+        "token",
+    ];
 
     /// The text fields whose names hold one of [`MARKS`] and whose values grant no access:
     /// page names, URLs, templates, policies, audiences and the names of tokens.
@@ -161,6 +170,21 @@ mod tests {
                 "no text field {owner}.{wire} is declared"
             );
         }
+    }
+
+    /// A connection to an org holds its access token.
+    #[test]
+    fn every_untyped_connection_is_listed() {
+        let unlisted: BTreeSet<(String, String)> = declared_fields()
+            .into_iter()
+            .filter(|(_, wire, text)| *text && wire == "connection")
+            .map(|(owner, wire, _)| (owner, wire))
+            .filter(|(owner, wire)| !SECRET_FIELDS.contains(&(owner.as_str(), wire.as_str())))
+            .collect();
+        assert!(
+            unlisted.is_empty(),
+            "add each to SECRET_FIELDS: {unlisted:#?}"
+        );
     }
 
     #[test]
