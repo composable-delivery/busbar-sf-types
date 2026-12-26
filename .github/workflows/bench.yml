@@ -4,9 +4,10 @@ name: Benchmarks
 #
 # - On a pull request, `heap-gate` fails when `corpus_memory` allocates over 3% more than the
 #   committed baseline. Heap numbers are the same on every run; times are not, and gate nothing.
-# - Weekly, by hand and on a published release, `release-run` runs `benchmarks/run-release.sh`:
-#   all five benches and the compile cost. Its numbers are a trend. A run by hand on `main`, or
-#   for a release, opens a rolling pull request with the results file and the benchmark page.
+# - Weekly and by hand, `release-run` runs `benchmarks/run-release.sh`: all five benches and the
+#   compile cost. The weekly run is a trend and commits nothing. A full run by hand that
+#   succeeds is committed with the benchmark page: onto the branch it was started on, or, started
+#   on `main`, to a pull request. The release accepts only numbers committed this way.
 
 on:
   pull_request:
@@ -22,8 +23,6 @@ on:
       - ".github/workflows/bench.yml"
   schedule:
     - cron: "23 4 * * 1"
-  release:
-    types: [published]
   workflow_dispatch:
     inputs:
       features:
@@ -32,8 +31,8 @@ on:
         default: ""
         type: string
 
-# The jobs that build and measure read the repository only. The job that opens the pull request
-# for the benchmark page is the one that may write, and it runs no code of the crate.
+# The jobs that build and measure read the repository only. The job that commits the results is
+# the one that may write, and it runs no code of the crate.
 permissions:
   contents: read
 
@@ -62,8 +61,8 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: "22"
-      - name: Test the gate
-        run: node --test benchmarks/scripts/gate.test.mjs
+      - name: Test the benchmark scripts
+        run: node --test benchmarks/scripts/*.test.mjs
       - name: Check that the page is what its results file renders
         run: |
           results=$(grep -o 'benchmarks/results/[^`]*\.json' docs/reference/benchmarks.md | head -n 1)
@@ -89,6 +88,10 @@ jobs:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 240
+    # `bash` fails a step when any command of a pipeline fails.
+    defaults:
+      run:
+        shell: bash
     outputs:
       page: ${{ steps.run.outputs.page }}
     env:
@@ -113,15 +116,23 @@ jobs:
       - name: Fetch the tags
         run: git fetch --force --depth=1 origin "refs/tags/*:refs/tags/*"
 
-      # `bash` fails a step when any command of a pipeline fails.
+      # The optimized build of every metadata type, with link-time optimization, needs more
+      # than the runner's 16 GB: without more swap the compiler is killed.
+      - name: Add swap for the build
+        run: |
+          sudo fallocate -l 28G /swap-bench
+          sudo chmod 600 /swap-bench
+          sudo mkswap /swap-bench
+          sudo swapon /swap-bench
+          free -h
+          df -h /
+
       - name: Run the benchmarks
         id: run
-        shell: bash
         run: benchmarks/run-release.sh
 
       - name: Summarize
         if: always()
-        shell: bash
         run: |
           {
             # The page without its front matter.
@@ -149,70 +160,115 @@ jobs:
             target/criterion/
           retention-days: 90
 
-      # The page and its data alone, for the job that opens the pull request. Also when the run
-      # failed after the page was rendered: a feature set of the compile cost did not build.
+      # The page and its results file alone, for the job that commits them.
       - name: Upload the benchmark page
-        if: ${{ !cancelled() && steps.run.outputs.page == 'true' && github.event_name != 'schedule' }}
+        if: ${{ steps.run.outputs.page == 'true' && github.event_name == 'workflow_dispatch' }}
         uses: actions/upload-artifact@v7
         with:
           name: benchmark-page
           # The common root of these paths is the root of the repository.
           path: |
-            benchmarks/results/*.json
+            ${{ steps.run.outputs.results }}
             docs/reference/benchmarks.md
           if-no-files-found: error
           retention-days: 1
 
-  # Opens the pull request that updates the benchmark page, or updates the open one. It takes the
-  # files the job above made and runs nothing of the crate, so the token that may write is
-  # given to these steps only.
-  page:
-    name: Benchmark page pull request
+  # Commits the files the job above made and runs nothing of the crate, so the token that may
+  # write is given to these steps only. On a branch other than `main` the commit goes on top of
+  # that branch; `main` is protected, so from there it goes to a pull request.
+  #
+  # Nothing that GITHUB_TOKEN pushes or opens starts a workflow, so the required checks of the
+  # new commit are started here: `workflow_dispatch` is an event the token may start.
+  commit:
+    name: Commit the benchmark results
     needs: release-run
     if: >-
-      ${{ !cancelled() && needs.release-run.outputs.page == 'true'
-      && (github.event_name == 'release'
-      || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')) }}
+      ${{ github.event_name == 'workflow_dispatch' && github.ref_type == 'branch'
+      && needs.release-run.outputs.page == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
       contents: write
       pull-requests: write
+      actions: write
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: main
+          ref: ${{ github.ref_name }}
       - uses: actions/download-artifact@v8
         with:
           name: benchmark-page
-      - name: Open or update the pull request
+          path: ${{ runner.temp }}/benchmark-page
+      - name: Commit, push and start CI
         shell: bash
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.ref_name }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          RUN_RESULT: ${{ needs.release-run.result }}
         run: |
-          git add benchmarks/results docs/reference/benchmarks.md
-          if git diff --cached --quiet; then
-            echo "The benchmark page and results are unchanged."
-            exit 0
-          fi
+          page="$RUNNER_TEMP/benchmark-page"
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
-          git checkout -B auto-bench/docs
-          git commit -m "docs: update benchmark results for ${GITHUB_SHA::8}"
-          git push --force origin auto-bench/docs
-          PR_NUMBER="$(gh pr list --head auto-bench/docs --state open --json number --jq '.[0].number // empty')"
-          BODY="Automated update of the benchmark page and its results file from benchmark run ${RUN_URL} (commit \`${GITHUB_SHA::8}\`)."
-          if [ "$RUN_RESULT" != success ]; then
-            BODY="${BODY} The run failed after it rendered the page: compile cost numbers may be missing, and its log says which."
-          fi
-          if [ -n "$PR_NUMBER" ]; then
-            gh pr edit "$PR_NUMBER" --body "$BODY"
+
+          # Commits the downloaded files on HEAD; fails with status 3 when they change nothing.
+          commit_results() {
+            cp -R "$page/." .
+            git add benchmarks/results docs/reference/benchmarks.md
+            if git diff --cached --quiet; then
+              return 3
+            fi
+            git commit -m "docs: update benchmark results for ${GITHUB_SHA::8}"
+          }
+
+          if [ "$BRANCH" = main ]; then
+            target=auto-bench/docs
+            git checkout -B "$target"
+            status=0
+            commit_results || status=$?
+            if [ "$status" -eq 3 ]; then
+              echo "The benchmark page and results are unchanged."
+              exit 0
+            elif [ "$status" -ne 0 ]; then
+              exit "$status"
+            fi
+            # The branch is this workflow's own.
+            git push --force origin "$target"
+            body="Automated update of the benchmark page and its results file from benchmark run ${RUN_URL} (commit \`${GITHUB_SHA::8}\`). CI was started on this branch; its checks show on the commit."
+            number="$(gh pr list --head "$target" --state open --json number --jq '.[0].number // empty')"
+            if [ -n "$number" ]; then
+              gh pr edit "$number" --body "$body"
+            else
+              gh pr create --base main --head "$target" \
+                --title "docs: update benchmark results" --body "$body"
+            fi
           else
-            gh pr create \
-              --base main \
-              --head auto-bench/docs \
-              --title "docs: update benchmark results" \
-              --body "$BODY"
+            target="$BRANCH"
+            # No force: when the branch moves between the fetch and the push, start again.
+            for attempt in 1 2 3; do
+              git fetch --depth=1 origin "$BRANCH"
+              git checkout --force --detach FETCH_HEAD
+              measured=$(jq -r .environment.measured_inputs "$page"/benchmarks/results/*.json)
+              tip=$(benchmarks/scripts/measured-inputs.sh)
+              if [ "$tip" != "$measured" ]; then
+                echo "::warning::$BRANCH has moved to code that was not measured (inputs $tip, measured $measured): the release will refuse these numbers. Start Benchmarks again."
+              fi
+              status=0
+              commit_results || status=$?
+              if [ "$status" -eq 3 ]; then
+                echo "The benchmark page and results are unchanged."
+                exit 0
+              elif [ "$status" -ne 0 ]; then
+                exit "$status"
+              fi
+              if git push origin "HEAD:refs/heads/$BRANCH"; then
+                break
+              elif [ "$attempt" -eq 3 ]; then
+                echo "::error::Could not push to $BRANCH"
+                exit 1
+              fi
+            done
           fi
+
+          # The workflows that hold the required checks.
+          gh workflow run ci.yml --ref "$target"
+          gh workflow run deny.yml --ref "$target"
