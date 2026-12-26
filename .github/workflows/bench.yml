@@ -173,12 +173,14 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
-  # Commits the files the job above made and runs nothing of the crate, so the token that may
-  # write is given to these steps only. On a branch other than `main` the commit goes on top of
-  # that branch; `main` is protected, so from there it goes to a pull request.
+  # Commits the two files the job above made, and runs nothing of the crate or of the branch.
+  # On a branch other than `main` the commit goes on top of that branch; `main` is protected,
+  # so from there it goes to a pull request. That the numbers still are of the branch's code is
+  # for the release to check (RELEASING.md).
   #
-  # Nothing that GITHUB_TOKEN pushes or opens starts a workflow, so the required checks of the
-  # new commit are started here: `workflow_dispatch` is an event the token may start.
+  # What GITHUB_TOKEN pushes or opens starts no run without a maintainer's approval, so the
+  # required checks of the new commit are started here: `workflow_dispatch` is an event the
+  # token may start.
   commit:
     name: Commit the benchmark results
     needs: release-run
@@ -199,21 +201,48 @@ jobs:
         with:
           name: benchmark-page
           path: ${{ runner.temp }}/benchmark-page
-      - name: Commit, push and start CI
+      - name: Commit and push
+        id: push
         shell: bash
         env:
-          GH_TOKEN: ${{ github.token }}
           BRANCH: ${{ github.ref_name }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           page="$RUNNER_TEMP/benchmark-page"
+          # The artifact comes from the job that ran the crate and its dependencies: it must
+          # hold the page and one results file, and nothing else.
+          doc=docs/reference/benchmarks.md
+          pattern='^benchmarks/results/[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?(\+[0-9a-f]{8})?\.json$'
+          results=
+          found_doc=
+          while IFS= read -r -d '' file; do
+            name="${file#"$page"/}"
+            if [ -L "$file" ] || [ ! -f "$file" ]; then
+              echo "::error::The artifact holds something that is not a plain file"
+              exit 1
+            elif [ "$name" = "$doc" ]; then
+              found_doc=1
+            elif [ -z "$results" ] && [[ "$name" =~ $pattern ]]; then
+              results="$name"
+            else
+              echo "::error::The artifact holds a file that is not expected"
+              exit 1
+            fi
+          done < <(find "$page" ! -type d -print0)
+          if [ -z "$results" ] || [ -z "$found_doc" ]; then
+            echo "::error::The artifact must hold $doc and one results file"
+            exit 1
+          fi
+
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git config core.hooksPath /dev/null
 
-          # Commits the downloaded files on HEAD; fails with status 3 when they change nothing.
+          # Commits the two files on HEAD; fails with status 3 when they change nothing.
           commit_results() {
-            cp -R "$page/." .
-            git add benchmarks/results docs/reference/benchmarks.md
+            mkdir -p benchmarks/results docs/reference
+            cp "$page/$results" "$results"
+            cp "$page/$doc" "$doc"
+            git add -- "$results" "$doc"
             if git diff --cached --quiet; then
               return 3
             fi
@@ -233,25 +262,12 @@ jobs:
             fi
             # The branch is this workflow's own.
             git push --force origin "$target"
-            body="Automated update of the benchmark page and its results file from benchmark run ${RUN_URL} (commit \`${GITHUB_SHA::8}\`). CI was started on this branch; its checks show on the commit."
-            number="$(gh pr list --head "$target" --state open --json number --jq '.[0].number // empty')"
-            if [ -n "$number" ]; then
-              gh pr edit "$number" --body "$body"
-            else
-              gh pr create --base main --head "$target" \
-                --title "docs: update benchmark results" --body "$body"
-            fi
           else
             target="$BRANCH"
             # No force: when the branch moves between the fetch and the push, start again.
             for attempt in 1 2 3; do
               git fetch --depth=1 origin "$BRANCH"
               git checkout --force --detach FETCH_HEAD
-              measured=$(jq -r .environment.measured_inputs "$page"/benchmarks/results/*.json)
-              tip=$(benchmarks/scripts/measured-inputs.sh)
-              if [ "$tip" != "$measured" ]; then
-                echo "::warning::$BRANCH has moved to code that was not measured (inputs $tip, measured $measured): the release will refuse these numbers. Start Benchmarks again."
-              fi
               status=0
               commit_results || status=$?
               if [ "$status" -eq 3 ]; then
@@ -268,7 +284,27 @@ jobs:
               fi
             done
           fi
+          echo "target=$target" >> "$GITHUB_OUTPUT"
+
+      - name: Open the pull request and start CI
+        if: steps.push.outputs.target != ''
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET: ${{ steps.push.outputs.target }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ "$TARGET" != "$GITHUB_REF_NAME" ]; then
+            body="Automated update of the benchmark page and its results file from benchmark run ${RUN_URL} (commit \`${GITHUB_SHA::8}\`). CI was started on this branch; its checks show on the commit."
+            number="$(gh pr list --head "$TARGET" --state open --json number --jq '.[0].number // empty')"
+            if [ -n "$number" ]; then
+              gh pr edit "$number" --body "$body"
+            else
+              gh pr create --base main --head "$TARGET" \
+                --title "docs: update benchmark results" --body "$body"
+            fi
+          fi
 
           # The workflows that hold the required checks.
-          gh workflow run ci.yml --ref "$target"
-          gh workflow run deny.yml --ref "$target"
+          gh workflow run ci.yml --ref "$TARGET"
+          gh workflow run deny.yml --ref "$TARGET"
