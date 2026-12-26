@@ -104850,9 +104850,6 @@ impl crate::descriptor::Described for Territory2SupportedObject {
     const DESCRIPTOR: &'static crate::descriptor::TypeDescriptor =
         &TERRITORY_2_SUPPORTED_OBJECT_DESCRIPTOR;
 }
-/// The Metadata API type `ThunderbirdVoiceSettings`.
-///
-/// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-thunderbirdvoicesettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
 pub struct ThunderbirdVoiceSettings {
