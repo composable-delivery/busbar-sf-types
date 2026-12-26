@@ -5,7 +5,7 @@ description: The sources busbar-sf-types is generated from, what is generated an
 
 # How the types are generated
 
-The crate has 3214 generated types. They are written by a generator, `sf-typegen`, from files Salesforce publishes. The generator and its inputs are in the same repository as the crate.
+The crate has 3235 generated types. They are written by a generator, `sf-typegen`, from files Salesforce publishes. The generator and its inputs are in the same repository as the crate.
 
 ## The sources
 
