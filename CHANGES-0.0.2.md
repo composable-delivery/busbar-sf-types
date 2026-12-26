@@ -35,7 +35,7 @@ The crate documentation and README of 0.0.1 named the dependency `sf-generated-t
 - `descriptor::undeclared_elements`, `undeclared_values` and `nil_required_elements` check the text of a document against a type without deserializing it (no feature).
 - `dyn_component` parses, reads and updates a document as the type a string names (`dyn-component`).
 - `registry` is the metadata type registry of Salesforce's source-deploy-retrieve library 13.20.0 (`registry`).
-- The `packaging` types are those of `@salesforce/packaging` 5.1.3, among them the records, options and results of package authorizations and package trust links, and `DistributionType` with the `distribution_type` of `Package2`, `PackageCreateOptions` and `PackageUpdateOptions`.
+- The `packaging` types are those of `@salesforce/packaging` 5.1.3, among them the records, options and results of package authorizations and package trust links, `DistributionType` with the `distribution_type` of `Package2`, `PackageCreateOptions` and `PackageUpdateOptions`, and the `installation_key` of `PackageVersionDependencyOptions`.
 - `canonical` reads a document against its type in a canonical form and gives BLAKE3 digests (`canonical`).
 - The checks can be made as the API version a package states, 66.0 to 68.0 (`api-versions`).
 - A Metadata API component states the scratch org features and settings that Salesforce's Metadata Coverage Report names for it (`scratch-org-requirements`).
