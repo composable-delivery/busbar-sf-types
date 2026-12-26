@@ -22,16 +22,17 @@ On the branch of the release pull request (or already on `main`):
 The benchmark page describes the code of the release, and the release refuses numbers of any other code. So measure last, on the branch of the release pull request:
 
 1. Open the pull request to `main`, and bring `main` into its branch if `main` has moved.
-2. Start **Benchmarks** by hand on that branch, with `features` empty:
+2. The pull request changes `package.json`, so **Update Salesforce Types** runs on it at each push a person makes, and commits to the branch when the live inputs give other types. Such a commit changes what is measured: wait for that run to finish, and pull any commit it made. Then start **Benchmarks** by hand on the branch, with `features` empty:
 
    ```sh
    gh workflow run bench.yml --ref <branch>
    ```
 
 3. When the run succeeds, it commits `benchmarks/results/0.0.x.json` and the benchmark page to the branch, and starts `ci.yml` and `deny.yml` on the new commit. A run that fails commits nothing; its artifacts hold what it measured.
+   GitHub also creates `pull_request` runs for that commit and holds them until a maintainer approves them. If the started checks do not satisfy the ruleset, press **Approve and run** on the pull request. No pull request of this repository has shown yet that they do: try it once on a commit of a workflow after the ruleset is active and before the release.
 4. When the checks pass, merge the pull request **with a merge commit**, so that the measured commit stays in the history of `main`.
 
-The results file records a hash of what was measured: the crate's sources and benches, the manifests, `Cargo.lock`, the toolchain, the fixtures and the benchmark scripts ([`measured-inputs.sh`](benchmarks/scripts/measured-inputs.sh)). The commit of the results does not change it. A change to any of those paths does, on the branch or on `main`: start Benchmarks again. To see what the release will say about a checkout:
+The results file records a hash of what was measured: the crate's sources and benches, the manifests, `Cargo.lock`, the toolchain, the fixtures, the benchmark scripts and `bench.yml` ([`measured-inputs.sh`](benchmarks/scripts/measured-inputs.sh)). The commit of the results does not change it. A change to any of those paths does, on the branch or on `main`: start Benchmarks again. To see what the release will say about a checkout:
 
 ```sh
 node benchmarks/scripts/check-results.mjs
@@ -77,7 +78,7 @@ What the workflow does not run, on the same commit:
 gh workflow run release.yml --ref main -f version=0.0.x -f dry_run=false
 ```
 
-If `main` has moved since the rehearsal, this releases the newer commit: rehearse that one first. The run waits for the reviewer of the `crates.io` environment to approve it before it publishes. It publishes, creates the tag `v0.0.x` and the GitHub release, then reads the version back from crates.io.
+If `main` has moved since the rehearsal, this releases the newer commit: rehearse that one first. The run waits for the reviewer of the `crates.io` environment to approve it before it publishes. It publishes (without building the package again: `rehearse` did), creates the tag `v0.0.x` and the GitHub release, then reads the version back from crates.io.
 
 If a job fails:
 
@@ -137,8 +138,8 @@ These are repository and crates.io settings. No file in the repository applies t
 ### Protect `main` (Settings, Rules, Rulesets)
 
 - Require a pull request, and block force pushes and deletion. Allow merge commits: a squash or a rebase would leave the measured commit out of the history of `main`.
-- Require these status checks: every job of `ci.yml` (`Format`, `Regenerate Types (npm + codegen) and enforce clean diff`, `Clippy (-D warnings)`, `Test`, `Fixture tests`, `Documentation`, `Documentation site`, and any added since), and, if wanted, `cargo deny check` and `Feature registry` of `deny.yml`.
-- A push or a pull request that a workflow makes with `GITHUB_TOKEN` starts no workflow. The benchmarks and types-update workflows start `ci.yml` and `deny.yml` on the branch they push. For an auto-regeneration pull request of `ci.yml`, start them by hand: `gh workflow run ci.yml --ref <branch>`, and the same with `deny.yml`.
+- Require these status checks: every job of `ci.yml` (`Format`, `Regenerate Types (npm + codegen) and enforce clean diff`, `Clippy (-D warnings)`, `Test`, `Fixture tests`, `Documentation`, `Documentation site`, `Typegen report issue`, `Pull request for regenerated types`, and any added since), and, if wanted, `cargo deny check` and `Feature registry` of `deny.yml`.
+- For a push or a pull request that a workflow makes with `GITHUB_TOKEN`, GitHub starts no run by itself: it holds the `pull_request` runs until a maintainer approves them (**Approve and run**). The benchmarks and types-update workflows therefore start `ci.yml` and `deny.yml` on the branch they push. For an auto-regeneration pull request of `ci.yml`, approve the runs, or start them by hand: `gh workflow run ci.yml --ref <branch>`, and the same with `deny.yml`.
 - Under Settings, Actions, General, allow GitHub Actions to create and approve pull requests: the workflows open some.
 
 ### Protect the release tags
