@@ -43,32 +43,32 @@ Validate the front matter with any YAML 1.1 parser (for example `ruby -ryaml`); 
 
 ## Index
 
-"Last changed" is the last PR in the record's history that touched the feature, with the date it reached `main`.
+"Last changed" is the last PR in the record's history that touched the feature, with the date it reached `main`. #169 is the pull request of the 0.0.2 release.
 
 | id | name | status | cargo features | introduced | last changed | value | top job |
 |---|---|---|---|---|---|---|---|
 | [typed-xml-documents](typed-xml-documents.md) | Typed reads and writes of metadata XML | preview | none (always) | 0.0.1 (initial commit); strict in 0.0.2 | #161 (2026-12-23) | high | Read and write Metadata API payloads as typed structs without silent data loss |
-| [document-model](document-model.md) | Document: a metadata document as written | preview | none (always) | 0.0.2 (#113) | #160 (2026-12-23) | high | Change one value in a file kept in git and get a one-line diff |
-| [descriptor-and-org-support](descriptor-and-org-support.md) | Type descriptors, catalog and OrgSupport | preview | none; `metadata_api` + `registry` for OrgSupport | 0.0.2 (#113, #135) | #161 (2026-12-23) | high | Look up a type's name, kind, fields and feature from a static table, no Node runtime |
-| [document-checks-and-dyn-component](document-checks-and-dyn-component.md) | Document checks and parse-by-type-name | preview | none (checks); `dyn-component`; `api-versions` | 0.0.2 (#113) | #161 (2026-12-23) | high | Validate changed `*-meta.xml` offline in CI with path-level findings |
-| [api-versions](api-versions.md) | Checks as a package's API version | preview | `api-versions` | 0.0.2 (#113) | #161 (2026-12-23) | medium | Find what an older production org will refuse before a deploy |
+| [document-model](document-model.md) | Document: a metadata document as written | preview | none (always) | 0.0.2 (#113) | #169 | high | Change one value in a file kept in git and get a one-line diff |
+| [descriptor-and-org-support](descriptor-and-org-support.md) | Type descriptors, catalog and OrgSupport | preview | none; `metadata_api` + `registry` for OrgSupport | 0.0.2 (#113, #135) | #169 | high | Look up a type's name, kind, fields and feature from a static table, no Node runtime |
+| [document-checks-and-dyn-component](document-checks-and-dyn-component.md) | Document checks and parse-by-type-name | preview | none (checks); `dyn-component`; `api-versions` | 0.0.2 (#113) | #169 | high | Validate changed `*-meta.xml` offline in CI with path-level findings |
+| [api-versions](api-versions.md) | Checks as a package's API version | preview | `api-versions` | 0.0.2 (#113) | #169 | medium | Find what an older production org will refuse before a deploy |
 | [scratch-org-requirements](scratch-org-requirements.md) | Scratch org requirements of a type | preview | `scratch-org-requirements` | 0.0.2 (#134) | #135 (2026-12-13 via #113) | medium | Derive the scratch features and settings a metadata set needs |
-| [declaration-sources](declaration-sources.md) | Which input declared a type, field or enum value | preview | `declaration-sources` | 0.0.2 (pending) | pending | medium | Tell whether Salesforce's package or this project declared a field |
-| [documentation-links](documentation-links.md) | Links from a type to its documentation page | preview | `documentation-links` | 0.0.2 (pending) | pending | medium | Show the reference page of the type in front of a user or agent |
-| [registry](registry.md) | Metadata type registry (SDR table) | preview | `registry` | 0.0.2 (#113) | #132 (2026-12-13 via #113) | high | Classify project files by suffix/directory and find the parent type in Rust |
-| [canonical-digests](canonical-digests.md) | Canonical form and BLAKE3 digests | preview | `canonical` | 0.0.2 (#128) | #161 (2026-12-23) | high | Compare retrieves by digest so order and formatting noise is not a change |
-| [sobjects-record-id-values](sobjects-record-id-values.md) | Typed sObject records, record IDs and checked values | preview | none (vocabulary); `text-pattern`; `origin`; 10 x `sobject-*`; `all-sobjects` | 0.0.2 (#113, #129) | #113 (2026-12-13) | medium | Deserialize Tooling/REST results into checked records with lossless picklists |
-| [builders](builders.md) | Generated constructors and setters | preview | `builders` | 0.0.2 (#141, #142) | #142 (2026-12-14) | medium | Build metadata fixtures in one expression, without XML boilerplate |
-| [json-and-schemars](json-and-schemars.md) | JSON serde and JSON Schema | preview | none (serde JSON); `schemars`; `text-pattern` | 0.0.2 (#98) | #162 (2026-12-23) | medium | Give an LLM the exact schema of a metadata type and reject invented fields |
-| [type-generation-and-coverage](type-generation-and-coverage.md) | Generated Metadata, settings and packaging types | preview | `common` (default), ~190 category features, `settings`, `packaging`, `metadata_api`, `deploy`, `all-types`, `full`, ... | 0.0.1 (initial commit); reworked in 0.0.2 | #154 (2026-12-23) | high | Complete, schema-faithful metadata types so nobody hand-models XML |
+| [declaration-sources](declaration-sources.md) | Which input declared a type, field or enum value | preview | `declaration-sources` | 0.0.2 (#169) | #169 | medium | Tell whether Salesforce's package or this project declared a field |
+| [documentation-links](documentation-links.md) | Links from a type to its documentation page | preview | `documentation-links` | 0.0.2 (#169) | #169 | medium | Show the reference page of the type in front of a user or agent |
+| [registry](registry.md) | Metadata type registry (SDR table) | preview | `registry` | 0.0.2 (#113) | #169 | high | Classify project files by suffix/directory and find the parent type in Rust |
+| [canonical-digests](canonical-digests.md) | Canonical form and BLAKE3 digests | preview | `canonical` | 0.0.2 (#128) | #169 | high | Compare retrieves by digest so order and formatting noise is not a change |
+| [sobjects-record-id-values](sobjects-record-id-values.md) | Typed sObject records, record IDs and checked values | preview | none (vocabulary); `text-pattern`; `origin`; 10 x `sobject-*`; `all-sobjects` | 0.0.2 (#113, #129) | #169 | medium | Deserialize Tooling/REST results into checked records with lossless picklists |
+| [builders](builders.md) | Generated constructors and setters | preview | `builders` | 0.0.2 (#141, #142) | #169 | medium | Build metadata fixtures in one expression, without XML boilerplate |
+| [json-and-schemars](json-and-schemars.md) | JSON serde and JSON Schema | preview | none (serde JSON); `schemars`; `text-pattern` | 0.0.2 (#98) | #169 | medium | Give an LLM the exact schema of a metadata type and reject invented fields |
+| [type-generation-and-coverage](type-generation-and-coverage.md) | Generated Metadata, settings and packaging types | preview | `common` (default), ~190 category features, `settings`, `packaging`, `metadata_api`, `deploy`, `all-types`, `full`, ... | 0.0.1 (initial commit); reworked in 0.0.2 | #169 | high | Complete, schema-faithful metadata types so nobody hand-models XML |
 
 Every hand-named Cargo feature of `crates/sf-types/Cargo.toml` is listed in the `cargo_features` of a record; the generated category features are covered as a group by `type-generation-and-coverage`. `scripts/check-feature-registry.rb` checks this.
 
 `full` enables every feature of the crate. `all-types` enables every generated type category, `all-sobjects` the ten `sobject-*` features, and `metadata-etl` is `all-types`, `api-versions` and `scratch-org-requirements`, which is what `full` enabled on `main` before the groups. In the published 0.0.1, `full` was every category and the `uncategorized` module.
 
-## Pending entries
+## Changes of the release pull request
 
-The 0.0.2 release branches have no pull request numbers yet. Their `changed:` entries say `pr: pending`; RELEASING.md replaces each with its number before the tag. Changes there that belong to an area and to no record:
+The changes made on the 0.0.2 release branches carry the number of the release pull request, #169. A `changed:` entry says `pr: pending` until its change has a pull request; RELEASING.md replaces each with its number before the tag. Changes of #169 that belong to an area and to no record:
 
 | change | area |
 |---|---|

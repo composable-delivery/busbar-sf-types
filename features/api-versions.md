@@ -11,7 +11,7 @@ changed:
   - { release: 0.0.2, pr: 132, summary: "api_versions tests read a retrieved 68.0 Flow fixture from sf-metadata-fixtures in place of an inline document" }
   - { release: 0.0.2, pr: 160, summary: "parse_component_strict_at renamed parse_component_at; typed reads now always check, and the version-checked message is shared with XmlError" }
   - { release: 0.0.2, pr: 161, summary: "the checks (and so the _at checks) also refuse undeclared attributes; messages say 'elements or attributes'" }
-  - { release: 0.0.2, pr: pending, summary: "PrivacySettings is accepted at 66.0 and 67.0, on the evidence of the retrieves (sf-typegen/schema/api-version-evidence.toml)" }
+  - { release: 0.0.2, pr: 169, summary: "PrivacySettings is accepted at 66.0 and 67.0, on the evidence of the retrieves (sf-typegen/schema/api-version-evidence.toml)" }
 docs: [docs/how-to/check-as-an-api-version.md, docs/reference/features.md, docs/how-to/choose-features.md, docs/index.md, CHANGES-0.0.2.md, README.md, crates/sf-types/README.md]
 examples: [crates/sf-types/examples/api_versions.rs]
 tests: [crates/sf-types/tests/api_versions.rs, sf-typegen/src/api_versions/, sf-typegen/src/declarations/versions.rs]

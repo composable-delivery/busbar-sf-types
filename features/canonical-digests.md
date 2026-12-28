@@ -14,7 +14,7 @@ changed:
   - { release: 0.0.2, pr: 156, summary: "canonical bench loads only API_VERSION (68.0)" }
   - { release: 0.0.2, pr: 160, summary: "canonical bench measures a single `parse` instead of lenient/strict pairs" }
   - { release: 0.0.2, pr: 161, summary: "deny_unknown_fields on serialized Digests / UnclassifiedList" }
-  - { release: 0.0.2, pr: pending, summary: "full now enables it: full is every feature of the crate, checked by sf-typegen/tests/it/feature_groups.rs" }
+  - { release: 0.0.2, pr: 169, summary: "full now enables it: full is every feature of the crate, checked by sf-typegen/tests/it/feature_groups.rs" }
 docs:
   - docs/how-to/compare-two-copies-of-a-component.md
   - crates/sf-types/src/canonical/mod.rs

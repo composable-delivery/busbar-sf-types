@@ -17,8 +17,8 @@ changed:
   - { release: 0.0.2, pr: 132, summary: "tests/numeric_values.rs: Decimal schema checked with jsonschema against the deserializer (stacked; reached main via #139/#113)" }
   - { release: 0.0.2, pr: 142, summary: "docs.rs and CI doc build run without schemars (2f3f3666)" }
   - { release: 0.0.2, pr: 162, summary: "benches/json.rs: JSON beside XML for Profile, PermissionSet, CustomObject" }
-  - { release: 0.0.2, pr: pending, summary: "full now enables it: full is every feature of the crate, checked by sf-typegen/tests/it/feature_groups.rs" }
-  - { release: 0.0.2, pr: pending, summary: "tests/schema_agreement.rs: what the reader accepts validates; the schema of a struct refuses an undeclared key, as its reader does" }
+  - { release: 0.0.2, pr: 169, summary: "full now enables it: full is every feature of the crate, checked by sf-typegen/tests/it/feature_groups.rs" }
+  - { release: 0.0.2, pr: 169, summary: "tests/schema_agreement.rs: what the reader accepts validates; the schema of a struct refuses an undeclared key, as its reader does" }
 docs:
   - docs/how-to/check-json-against-a-schema.md
   - crates/sf-types/src/lib.md

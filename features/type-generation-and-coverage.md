@@ -23,9 +23,9 @@ changed:
   - { release: 0.0.2, pr: 154, summary: "@salesforce/types 1.9.0: regenerated dataprivacy.rs and documentation-pages.json only (2 files)" }
   - { release: 0.0.2, pr: 156, summary: "generated list-field deserializers allocate less (fixes #119)" }
   - { release: 0.0.2, pr: 160, summary: "every generated typed read checks the document; refuses undeclared keys and attributes" }
-  - { release: 0.0.2, pr: pending, summary: "all-types holds every generated type category; full is every feature; metadata-etl is what full was on main before (all-types, api-versions, scratch-org-requirements)" }
-  - { release: 0.0.2, pr: pending, summary: "Debug prints [REDACTED] for 33 fields of 26 types that hold a credential (sf-typegen/src/declarations/secret_fields.rs)" }
-  - { release: 0.0.2, pr: pending, summary: "@salesforce/packaging 5.1.3: 21 more packaging types and 4 more fields; Extract of a declared enum is an enum; 36 redacted fields of 28 types" }
+  - { release: 0.0.2, pr: 169, summary: "all-types holds every generated type category; full is every feature; metadata-etl is what full was on main before (all-types, api-versions, scratch-org-requirements)" }
+  - { release: 0.0.2, pr: 169, summary: "Debug prints [REDACTED] for 33 fields of 26 types that hold a credential (sf-typegen/src/declarations/secret_fields.rs)" }
+  - { release: 0.0.2, pr: 169, summary: "@salesforce/packaging 5.1.3: 21 more packaging types and 4 more fields; Extract of a declared enum is an enum; 36 redacted fields of 28 types" }
 docs: [docs/how-to/choose-features.md, docs/explanation/how-the-types-are-generated.md, docs/reference/features.md, docs/reference/modules.md, docs/how-to/upgrade-from-0-0-1.md, docs/how-to/look-up-a-metadata-type.md, docs/explanation/docs-rs-without-schemars.md, CHANGES-0.0.2.md, CONTRIBUTING.md, crates/sf-types/src/lib.md, README.md]
 examples: [crates/sf-types/examples/type_generation_and_coverage.rs]
 tests: [sf-typegen/tests/it/, crates/sf-types/tests/settings_types.rs, crates/sf-types/tests/required_enums.rs, crates/sf-types/tests/omitted_types.rs, crates/sf-types/tests/numeric_values.rs, crates/sf-types/tests/fidelity.rs, crates/sf-types/tests/deserializer_depth.rs, crates/sf-types/tests/secret_redaction.rs, fixture-components/]
@@ -89,7 +89,7 @@ API surface:
 | 0.0.2 | #113 | Umbrella to main (2026-12-13). It includes exact enums (65d4b80b, a334bc45), org-feature-named Cargo features (70a5030f), settings MEMBER_NAME (ab5f2a04, 54bb78f4), describeMetadata at 68.0 (ba3cb404), API_VERSION (2befef74), refusal of unmatched overlays and uncategorized components (cae7f12d), and documentation links (01e3b76a) |
 | 0.0.2 | #156 | List-field allocation fix (196dd7f1, a3cec537, 394db18b), fixes #119 |
 | 0.0.2 | #160 | Every typed read checks the document (f7814d49, f7e10ab5) |
-| 0.0.2 | pending | Regenerated for @salesforce/packaging 5.1.3 and the current documentation index; the generator writes `Extract` of a declared enum as an enum, and three more fields are redacted |
+| 0.0.2 | #169 | Regenerated for @salesforce/packaging 5.1.3 and the current documentation index; the generator writes `Extract` of a declared enum as an enum, and three more fields are redacted |
 | 0.0.2 | #154 | Regenerated for @salesforce/types 1.9.0. Only dataprivacy.rs and documentation-pages.json changed. The PR title says "crate v1.9.0", which is wrong: the crate is 0.0.2 |
 
 PR #133 does not resolve in gh. Which commits inside #113 belong to which stacked PR was attributed from commit messages and not fully verified.

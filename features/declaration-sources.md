@@ -6,9 +6,9 @@ cargo_features: [declaration-sources]
 in_default: false
 in_full: true
 modules: ["busbar_sf_types::descriptor"]
-introduced: { release: 0.0.2, prs: [pending] }
+introduced: { release: 0.0.2, prs: [169] }
 changed:
-  - { release: 0.0.2, pr: pending, summary: "feature added: the generator writes the declaration table; TypeDescriptor::declared_by, field_declaration and value_declared_by; declaration_inputs" }
+  - { release: 0.0.2, pr: 169, summary: "feature added: the generator writes the declaration table; TypeDescriptor::declared_by, field_declaration and value_declared_by; declaration_inputs" }
 docs: [docs/how-to/find-which-input-declared-a-field.md, docs/reference/features.md, docs/reference/modules.md, docs/how-to/choose-features.md, docs/explanation/how-the-types-are-generated.md, docs/index.md, CHANGES-0.0.2.md, README.md, crates/sf-types/README.md]
 examples: [crates/sf-types/examples/declaration_sources.rs]
 tests: [crates/sf-types/tests/declaration_sources.rs, crates/sf-types/src/descriptor/declarations/type_declaration.rs, sf-typegen/tests/it/declaration_table.rs]
@@ -55,7 +55,7 @@ busbar-sf-api does not use it: a search of its `crates/` for these names found n
 
 | Release | PR | Change |
 |---|---|---|
-| 0.0.2 | pending | Feature added |
+| 0.0.2 | #169 | Feature added |
 
 ## Evidence
 

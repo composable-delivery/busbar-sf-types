@@ -6,9 +6,9 @@ cargo_features: [documentation-links]
 in_default: false
 in_full: true
 modules: ["busbar_sf_types::descriptor", "busbar_sf_types::registry"]
-introduced: { release: 0.0.2, prs: [pending] }
+introduced: { release: 0.0.2, prs: [169] }
 changed:
-  - { release: 0.0.2, pr: pending, summary: "feature added: the generator writes the table of pages; documentation_page_url, documentation_guide_title, TypeDescriptor::documentation_url and, with registry, RegisteredType::documentation_url" }
+  - { release: 0.0.2, pr: 169, summary: "feature added: the generator writes the table of pages; documentation_page_url, documentation_guide_title, TypeDescriptor::documentation_url and, with registry, RegisteredType::documentation_url" }
 docs: [docs/how-to/link-a-type-to-its-documentation.md, docs/reference/features.md, docs/reference/modules.md, docs/how-to/choose-features.md, docs/explanation/how-the-types-are-generated.md, docs/index.md, CHANGES-0.0.2.md, README.md, crates/sf-types/README.md]
 examples: [crates/sf-types/examples/documentation_links.rs]
 tests: [crates/sf-types/tests/documentation_links.rs, sf-typegen/tests/it/documentation_table.rs, sf-typegen/tests/it/documentation_pages.rs]
@@ -55,7 +55,7 @@ The same links can be built by hand from the guide's index. The generated types'
 
 | Release | PR | Change |
 |---|---|---|
-| 0.0.2 | pending | Feature added |
+| 0.0.2 | #169 | Feature added |
 
 ## Evidence
 

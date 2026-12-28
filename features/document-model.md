@@ -12,7 +12,7 @@ changed:
   - { release: 0.0.2, pr: 158, summary: "corpus update-property tests (tests/corpus/updates.rs) run on every thread of the machine; reached main via #160" }
   - { release: 0.0.2, pr: 159, summary: "update_component dispatches through DynComponent::erased_update and returns Document::update's UpdateError; UpdateComponentError removed" }
   - { release: 0.0.2, pr: 160, summary: "Document::read makes the undeclared-element, undeclared-enum and xsi:nil checks of every typed read; update refuses such documents with UpdateError::Read" }
-  - { release: 0.0.2, pr: pending, summary: "Document::parse refuses a second byte-order mark and a tag with an empty name" }
+  - { release: 0.0.2, pr: 169, summary: "Document::parse refuses a second byte-order mark and a tag with an empty name" }
 docs:
   - docs/how-to/change-a-document.md
   - docs/how-to/read-and-write-a-document.md

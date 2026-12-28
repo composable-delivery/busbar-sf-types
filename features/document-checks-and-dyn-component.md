@@ -14,7 +14,7 @@ changed:
   - { release: 0.0.2, pr: 159, summary: "update_component and DynComponent::erased_update write a component back into a Document" }
   - { release: 0.0.2, pr: 160, summary: "Every from_metadata_xml and Document::read runs the checks, not just parse_component" }
   - { release: 0.0.2, pr: 161, summary: "Undeclared attributes, unprefixed type/nil and unknown JSON keys are refused (merged into feat/strict-reads)" }
-  - { release: 0.0.2, pr: pending, summary: "full now enables it: full is every feature of the crate, checked by sf-typegen/tests/it/feature_groups.rs" }
+  - { release: 0.0.2, pr: 169, summary: "full now enables it: full is every feature of the crate, checked by sf-typegen/tests/it/feature_groups.rs" }
 docs:
   - docs/how-to/parse-by-type-name.md
   - docs/how-to/check-as-an-api-version.md

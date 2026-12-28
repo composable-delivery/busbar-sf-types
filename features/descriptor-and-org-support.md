@@ -15,8 +15,8 @@ changed:
   - { release: 0.0.2, pr: 135, summary: "OrgSupport and Support added; folder type judged by its content type (18a4249a); via #139 then #113" }
   - { release: 0.0.2, pr: 160, summary: "every typed read checks the document against its type (f7814d49, descriptor/undeclared.rs)" }
   - { release: 0.0.2, pr: 161, summary: "refuse every undeclared key and attribute (f7e10ab5); reached main with #160" }
-  - { release: 0.0.2, pr: pending, summary: "full now enables it: full is every feature of the crate, checked by sf-typegen/tests/it/feature_groups.rs" }
-  - { release: 0.0.2, pr: pending, summary: "settings_types, settings_type and SettingsListing list every generated settings type with no feature; documentation-links and declaration-sources add accessors to TypeDescriptor (records of those ids)" }
+  - { release: 0.0.2, pr: 169, summary: "full now enables it: full is every feature of the crate, checked by sf-typegen/tests/it/feature_groups.rs" }
+  - { release: 0.0.2, pr: 169, summary: "settings_types, settings_type and SettingsListing list every generated settings type with no feature; documentation-links and declaration-sources add accessors to TypeDescriptor (records of those ids)" }
 docs:
   - docs/how-to/check-what-an-org-declares.md
   - crates/sf-types/src/descriptor/mod.rs

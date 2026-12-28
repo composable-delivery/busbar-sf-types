@@ -12,10 +12,10 @@ changed:
   - { release: 0.0.2, pr: 128, summary: "canonical digests read registry child types through registry::type_of (carried to main by #113)" }
   - { release: 0.0.2, pr: 131, summary: "generator reads uniqueIdElement and the beta permission-set preset to mark 44 lists as sets (carried to main by #113)" }
   - { release: 0.0.2, pr: 132, summary: "registry tests read retrieved documents as inputs (carried to main by #113)" }
-  - { release: 0.0.2, pr: pending, summary: "full now enables it: full is every feature of the crate, checked by sf-typegen/tests/it/feature_groups.rs" }
-  - { release: 0.0.2, pr: pending, summary: "child_components refuses a document over Limits::DEFAULT.max_input_bytes() and a document type declaration" }
-  - { release: 0.0.2, pr: pending, summary: "RegisteredType::documentation_url with documentation-links (record documentation-links)" }
-  - { release: 0.0.2, pr: pending, summary: "source-deploy-retrieve 13.20.0: 25 more types; transport, exclude_from_manifest, enrichment and the computeApp, d360 and enrichment strategies" }
+  - { release: 0.0.2, pr: 169, summary: "full now enables it: full is every feature of the crate, checked by sf-typegen/tests/it/feature_groups.rs" }
+  - { release: 0.0.2, pr: 169, summary: "child_components refuses a document over Limits::DEFAULT.max_input_bytes() and a document type declaration" }
+  - { release: 0.0.2, pr: 169, summary: "RegisteredType::documentation_url with documentation-links (record documentation-links)" }
+  - { release: 0.0.2, pr: 169, summary: "source-deploy-retrieve 13.20.0: 25 more types; transport, exclude_from_manifest, enrichment and the computeApp, d360 and enrichment strategies" }
 docs:
   - docs/how-to/look-up-a-metadata-type.md
   - docs/how-to/choose-features.md
@@ -101,7 +101,7 @@ the raw JSON and compares it with a captured `describeMetadata` at API 68.0.
 | 0.0.2 | #113 | 12da7dee quick-xml 0.42.0 limits; ba3cb404 describeMetadata recaptured at 68.0 for the describe check |
 | 0.0.2 | #113 | ab5f2a04 settings types map to `Settings`; `TypeDescriptor::registry_type_name()` / `settings_member()` |
 | 0.0.2 | #113 | 8d25694a, 62c3b1ea, 08ef4bc0 legacy-suffix and `registry_type_name` documentation |
-| 0.0.2 | pending | Registry taken from source-deploy-retrieve 13.20.0, with the fields and strategies it adds |
+| 0.0.2 | #169 | Registry taken from source-deploy-retrieve 13.20.0, with the fields and strategies it adds |
 | 0.0.2 | #113 | 4052fb4f module docs corrected; 93f48794 docs site with the look-up how-to |
 | 0.0.2 | #128 (into fix/generated-type-references, to main via #113) | Canonical digests use registry children through `type_of` |
 | 0.0.2 | #131 (into fix/omissions-proved-by-the-retrieve, to main via #113) | Generator reads set semantics for 44 lists from `uniqueIdElement` and the beta preset |

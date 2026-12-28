@@ -8,7 +8,7 @@ in_full: true
 modules: ["busbar_sf_types::metadata", "busbar_sf_types::common", "busbar_sf_types::packaging", "busbar_sf_types::settings"]
 introduced: { release: 0.0.2, prs: [141, 142] }
 changed:
-  - { release: 0.0.2, pr: pending, summary: "full now enables it: full is every feature of the crate, checked by sf-typegen/tests/it/feature_groups.rs" }
+  - { release: 0.0.2, pr: 169, summary: "full now enables it: full is every feature of the crate, checked by sf-typegen/tests/it/feature_groups.rs" }
 docs: [docs/how-to/build-a-component.md, docs/reference/features.md, docs/how-to/choose-features.md, docs/explanation/docs-rs-without-schemars.md, crates/sf-types/src/lib.md, README.md, CHANGES-0.0.2.md]
 examples: [crates/sf-types/examples/builders.rs]
 tests: [crates/sf-types/tests/constructors.rs, sf-typegen/src/declarations/constructors.rs (unit tests), fixture-components]
