@@ -8,11 +8,11 @@ description: Heap memory, throughput and compile cost of busbar-sf-types, measur
 What reading, writing and building busbar-sf-types 0.0.2 costs, measured over the metadata documents retrieved from one Salesforce org. This page is rendered from [`benchmarks/results/0.0.2.json`](https://github.com/composable-delivery/busbar-sf-types/blob/main/benchmarks/results/0.0.2.json) by `site/scripts/render-benchmarks.mjs`.
 
 > [!NOTE]
-> Measured on API version `68.0` · 6,068 documents (95.54 MiB) · commit [`a3c2d596`](https://github.com/composable-delivery/busbar-sf-types/commit/a3c2d5960e35776fe3186e6be4fbad7d18bab2a2) · measured inputs `96153c6c` · `rustc 1.100.1 (20ddd0171 2026-11-25)` · runner `ubuntu-24.04; AMD EPYC 7763 64-Core Processor, AMD EPYC 9V45 96-Core Processor, AMD EPYC 9V74 80-Core Processor, Intel(R) Xeon(R) 6973P-C` · fixtures `500433f7` · 2026-12-26 · [workflow run](https://github.com/composable-delivery/busbar-sf-types/actions/runs/52023655459).
+> Measured on API version `68.0` · 6,068 documents (95.54 MiB) · commit [`1c162c3c`](https://github.com/composable-delivery/busbar-sf-types/commit/1c162c3cfc4037388f13a3c51dfe3d0e96d9a327) · measured inputs `dff0b44e` · `rustc 1.100.1 (20ddd0171 2026-11-25)` · runner `ubuntu-24.04; AMD EPYC 7763 64-Core Processor, AMD EPYC 9V45 96-Core Processor, AMD EPYC 9V74 80-Core Processor, INTEL(R) XEON(R) PLATINUM 8573C, Intel(R) Xeon(R) 6973P-C` · fixtures `500433f7` · 2026-12-28 · [workflow run](https://github.com/composable-delivery/busbar-sf-types/actions/runs/52200896224).
 >
 > Heap numbers are counted by the allocator and are the same on every run of one build. Times come from shared runners: compare them within one bench of one run, for example against `read_events`, and not across benches or runs.
 >
-> The parts of the run were measured on runners of their own. Their CPUs: `corpus_memory`, `compile` on `AMD EPYC 7763 64-Core Processor`; `corpus` on `AMD EPYC 9V45 96-Core Processor`; `json`, `by_feature`, `compile` on `AMD EPYC 9V74 80-Core Processor`; `canonical` on `Intel(R) Xeon(R) 6973P-C`.
+> The parts of the run were measured on runners of their own. Their CPUs: `corpus_memory`, `json` on `AMD EPYC 7763 64-Core Processor`; `corpus` on `Intel(R) Xeon(R) 6973P-C`; `by_feature` on `INTEL(R) XEON(R) PLATINUM 8573C`; `canonical` on `AMD EPYC 9V74 80-Core Processor`; `compile` on `AMD EPYC 9V45 96-Core Processor`.
 
 ## Heap memory
 
@@ -32,9 +32,9 @@ What reading, writing and building busbar-sf-types 0.0.2 costs, measured over th
 
 | Operation | Time | Throughput | vs. `read_events` |
 |---|---:|---:|---:|
-| `read_events` | 176.60 ms | 541.0 MiB/s | 1.00× |
-| `parse` | 881.73 ms | 108.4 MiB/s | 4.99× |
-| `write` | 109.40 ms | 873.3 MiB/s | 0.62× |
+| `read_events` | 164.17 ms | 582.0 MiB/s | 1.00× |
+| `parse` | 938.14 ms | 101.8 MiB/s | 5.71× |
+| `write` | 128.54 ms | 743.3 MiB/s | 0.78× |
 
 ## Canonical digests
 
@@ -42,9 +42,9 @@ What reading, writing and building busbar-sf-types 0.0.2 costs, measured over th
 
 | Operation | Time | Throughput | vs. `parse` |
 |---|---:|---:|---:|
-| `parse` | 976.46 ms | 97.8 MiB/s | 1.00× |
-| `document_parse` | 686.97 ms | 139.1 MiB/s | 0.70× |
-| `document_parse_and_digest` | 2.505 s | 38.1 MiB/s | 2.57× |
+| `parse` | 1.185 s | 80.6 MiB/s | 1.00× |
+| `document_parse` | 730.71 ms | 130.8 MiB/s | 0.62× |
+| `document_parse_and_digest` | 2.562 s | 37.3 MiB/s | 2.16× |
 
 ## JSON beside XML
 
@@ -52,9 +52,9 @@ What reading, writing and building busbar-sf-types 0.0.2 costs, measured over th
 
 | Type | Read XML | Write XML | Read JSON | Write JSON | JSON size / XML size |
 |---|---:|---:|---:|---:|---:|
-| `CustomObject` | 71.1 MiB/s | 452.9 MiB/s | 508.2 MiB/s | 1136.1 MiB/s | 0.52× |
-| `PermissionSet` | 83.2 MiB/s | 704.5 MiB/s | 1078.8 MiB/s | 2335.4 MiB/s | 0.46× |
-| `Profile` | 84.2 MiB/s | 794.5 MiB/s | 1008.3 MiB/s | 2321.8 MiB/s | 0.46× |
+| `CustomObject` | 55.1 MiB/s | 393.6 MiB/s | 367.4 MiB/s | 1143.9 MiB/s | 0.52× |
+| `PermissionSet` | 65.1 MiB/s | 561.9 MiB/s | 785.0 MiB/s | 1781.3 MiB/s | 0.46× |
+| `Profile` | 66.1 MiB/s | 620.1 MiB/s | 707.2 MiB/s | 1855.4 MiB/s | 0.46× |
 
 ## By Cargo feature
 
@@ -64,16 +64,16 @@ What reading, writing and building busbar-sf-types 0.0.2 costs, measured over th
 
 | Feature | Input | `read_events` | Parse | Parse time / reader time | Write |
 |---|---:|---:|---:|---:|---:|
-| `permissions` | 78.34 MiB | 474.8 MiB/s | 84.6 MiB/s | 5.61× | 788.2 MiB/s |
-| `objects` | 10.72 MiB | 456.0 MiB/s | 74.6 MiB/s | 6.11× | 371.6 MiB/s |
-| `layouts` | 2.66 MiB | 488.2 MiB/s | 74.5 MiB/s | 6.55× | 536.6 MiB/s |
-| `custommetadata` | 1014.8 KiB | 541.3 MiB/s | 89.3 MiB/s | 6.06× | 369.7 MiB/s |
-| `settings` | 813.4 KiB | 542.1 MiB/s | 91.3 MiB/s | 5.94× | 692.6 MiB/s |
-| `packaging` | 569.3 KiB | 612.2 MiB/s | 110.0 MiB/s | 5.56× | 1011.8 MiB/s |
-| `reports` | 487.9 KiB | 502.0 MiB/s | 80.2 MiB/s | 6.26× | 451.7 MiB/s |
-| `apex` | 398.7 KiB | 492.7 MiB/s | 73.9 MiB/s | 6.67× | 483.4 MiB/s |
-| `automation` | 95.0 KiB | 641.9 MiB/s | 95.2 MiB/s | 6.75× | 612.2 MiB/s |
-| `quickactions` | 87.8 KiB | 552.4 MiB/s | 88.7 MiB/s | 6.23× | 584.5 MiB/s |
+| `permissions` | 78.34 MiB | 400.7 MiB/s | 76.6 MiB/s | 5.23× | 639.3 MiB/s |
+| `objects` | 10.72 MiB | 357.4 MiB/s | 64.1 MiB/s | 5.57× | 305.9 MiB/s |
+| `layouts` | 2.66 MiB | 390.4 MiB/s | 62.7 MiB/s | 6.22× | 440.7 MiB/s |
+| `custommetadata` | 1014.8 KiB | 423.4 MiB/s | 79.1 MiB/s | 5.35× | 302.2 MiB/s |
+| `settings` | 813.4 KiB | 429.7 MiB/s | 80.9 MiB/s | 5.31× | 567.3 MiB/s |
+| `packaging` | 569.3 KiB | 459.5 MiB/s | 100.3 MiB/s | 4.58× | 822.7 MiB/s |
+| `reports` | 487.9 KiB | 365.6 MiB/s | 67.3 MiB/s | 5.43× | 350.3 MiB/s |
+| `apex` | 398.7 KiB | 383.2 MiB/s | 68.8 MiB/s | 5.57× | 404.2 MiB/s |
+| `automation` | 95.0 KiB | 448.1 MiB/s | 75.1 MiB/s | 5.97× | 515.2 MiB/s |
+| `quickactions` | 87.8 KiB | 449.1 MiB/s | 75.6 MiB/s | 5.94× | 493.6 MiB/s |
 
 ### Heap memory
 
@@ -165,23 +165,23 @@ A clean build of the library and its dependencies for each feature set: `default
 
 | Feature set | `check` | `check` peak memory | Release build | Release peak memory | `.rlib` |
 |---|---:|---:|---:|---:|---:|
-| `default` | 5.9 s | 486.20 MiB | 14.2 s | 530.65 MiB | 10.60 MiB |
-| `all-types` | 60.6 s | 3546.29 MiB | 91.9 s | 3802.13 MiB | 191.56 MiB |
-| `full` | 134.1 s | 6828.65 MiB | 546.3 s | 10198.13 MiB | 553.82 MiB |
-| `permissions` | 6.4 s | 522.12 MiB | 14.6 s | 571.18 MiB | 12.88 MiB |
-| `api-versions` | 5.9 s | 489.37 MiB | 14.2 s | 536.60 MiB | 10.89 MiB |
-| `builders` | 5.9 s | 490.93 MiB | 14.0 s | 538.51 MiB | 10.48 MiB |
-| `canonical` | 6.5 s | 505.13 MiB | 15.5 s | 551.70 MiB | 11.50 MiB |
-| `declaration-sources` | 6.3 s | 572.05 MiB | 14.8 s | 595.73 MiB | 13.77 MiB |
-| `documentation-links` | 5.8 s | 489.35 MiB | 14.0 s | 530.46 MiB | 11.20 MiB |
-| `dyn-component` | 5.9 s | 487.81 MiB | 14.0 s | 531.69 MiB | 10.65 MiB |
-| `origin` | 7.8 s | 502.15 MiB | 21.3 s | 548.16 MiB | 10.78 MiB |
-| `registry` | 5.9 s | 495.87 MiB | 14.1 s | 538.54 MiB | 11.92 MiB |
-| `schemars` | 6.9 s | 522.39 MiB | 17.6 s | 612.13 MiB | 14.65 MiB |
-| `scratch-org-requirements` | 6.0 s | 496.25 MiB | 13.7 s | 539.79 MiB | 11.12 MiB |
-| `text-pattern` | 6.2 s | 490.88 MiB | 17.4 s | 532.71 MiB | 10.70 MiB |
+| `default` | 4.9 s | 486.49 MiB | 12.1 s | 530.71 MiB | 10.60 MiB |
+| `all-types` | 56.2 s | 3548.91 MiB | 90.0 s | 3792.70 MiB | 191.56 MiB |
+| `full` | 81.8 s | 6825.23 MiB | 353.5 s | 10162.31 MiB | 553.82 MiB |
+| `permissions` | 5.5 s | 522.37 MiB | 12.6 s | 570.27 MiB | 12.88 MiB |
+| `api-versions` | 5.3 s | 489.48 MiB | 12.5 s | 535.46 MiB | 10.89 MiB |
+| `builders` | 5.8 s | 490.73 MiB | 12.5 s | 538.57 MiB | 10.48 MiB |
+| `canonical` | 6.0 s | 505.33 MiB | 14.1 s | 552.72 MiB | 11.50 MiB |
+| `declaration-sources` | 5.9 s | 573.01 MiB | 13.8 s | 595.52 MiB | 13.77 MiB |
+| `documentation-links` | 5.5 s | 489.10 MiB | 14.0 s | 534.75 MiB | 11.20 MiB |
+| `dyn-component` | 6.1 s | 487.95 MiB | 13.8 s | 533.55 MiB | 10.65 MiB |
+| `origin` | 8.5 s | 502.00 MiB | 21.8 s | 543.79 MiB | 10.78 MiB |
+| `registry` | 6.2 s | 496.25 MiB | 13.7 s | 540.18 MiB | 11.92 MiB |
+| `schemars` | 7.1 s | 522.31 MiB | 16.8 s | 618.13 MiB | 14.65 MiB |
+| `scratch-org-requirements` | 6.0 s | 495.75 MiB | 13.3 s | 531.54 MiB | 11.12 MiB |
+| `text-pattern` | 6.0 s | 490.87 MiB | 16.8 s | 537.02 MiB | 10.70 MiB |
 
-Measured at commit [`a3c2d596`](https://github.com/composable-delivery/busbar-sf-types/commit/a3c2d5960e35776fe3186e6be4fbad7d18bab2a2) on `ubuntu-24.04; AMD EPYC 9V74 80-Core Processor` (clean, jobs=4, release: opt-level=3, lto=false, codegen-units=16); commit [`a3c2d596`](https://github.com/composable-delivery/busbar-sf-types/commit/a3c2d5960e35776fe3186e6be4fbad7d18bab2a2) on `ubuntu-24.04; AMD EPYC 7763 64-Core Processor` (clean, jobs=4, release: opt-level=3, lto=false, codegen-units=16).
+Measured at commit [`1c162c3c`](https://github.com/composable-delivery/busbar-sf-types/commit/1c162c3cfc4037388f13a3c51dfe3d0e96d9a327) on `ubuntu-24.04; AMD EPYC 9V45 96-Core Processor` (clean, jobs=4, release: opt-level=3, lto=false, codegen-units=16).
 
 ## Reproducing
 
