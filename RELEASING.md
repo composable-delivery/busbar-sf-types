@@ -29,7 +29,7 @@ The benchmark page describes the code of the release, and the release refuses nu
    ```
 
 3. The run measures each part on a runner of its own. When every part succeeds, it commits `benchmarks/results/0.0.x.json` and the benchmark page to the branch, and starts `ci.yml` on the new commit. A run that fails commits nothing; its artifacts hold what it measured.
-   GitHub also creates `pull_request` runs for that commit and holds them until a maintainer approves them. If the started checks do not satisfy the ruleset, press **Approve and run** on the pull request. No pull request of this repository has shown yet that they do: try it once on a commit of a workflow after the ruleset is active and before the release.
+   GitHub holds the `pull_request` runs of that commit until a maintainer approves them, and the pull request stays blocked meanwhile: the run of `ci.yml` that the workflow started shows on the commit and does not count for the pull request. Press **Approve workflows to run** on the pull request, and wait for `ci-gate`.
 4. When the checks pass, merge the pull request **with a merge commit**, so that the measured commit stays in the history of `main`.
 
 The results file records a hash of what was measured: the crate's sources and benches, the manifests, `Cargo.lock`, the toolchain, the fixtures, the benchmark scripts and `bench.yml` ([`measured-inputs.sh`](benchmarks/scripts/measured-inputs.sh)). The commit of the results does not change it. A change to any of those paths does, on the branch or on `main`: start Benchmarks again. To see what the release will say about a checkout:
@@ -150,7 +150,7 @@ No ruleset has a bypass. To merge without the check, an owner of the organizatio
 
 - `ci-gate` is the last job of `ci.yml`. It waits for every other job of the workflow, among them the two of `deny.yml`, and fails unless each succeeded or was skipped. A job added to `ci.yml` is required once `ci-gate` needs it, and `ci-gate` fails until it does.
 - The heap gate of `bench.yml` and the registry check of `update-types.yml` run for a pull request that changes their paths. They are not required.
-- For a push or a pull request that a workflow makes with `GITHUB_TOKEN`, GitHub starts no run by itself: it holds the `pull_request` runs until a maintainer approves them (**Approve and run**). The benchmarks and types-update workflows therefore start `ci.yml` on the branch they push. For an auto-regeneration pull request of `ci.yml`, approve the runs, or start them by hand: `gh workflow run ci.yml --ref <branch>`.
+- For a push or a pull request that a workflow makes with `GITHUB_TOKEN`, GitHub holds the `pull_request` runs until a maintainer approves them (**Approve workflows to run** on the pull request). Only those runs satisfy `ci-gate`. The benchmarks and types-update workflows also start `ci.yml` on the branch they push: that run shows the result on the commit before anyone approves, and does not unblock the pull request. The same holds for an auto-regeneration pull request of `ci.yml`.
 - Under Settings, Actions, General, allow GitHub Actions to create and approve pull requests: the workflows open some.
 
 ### The `crates.io` environment (Settings, Environments)
