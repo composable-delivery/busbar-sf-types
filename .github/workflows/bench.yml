@@ -125,8 +125,8 @@ jobs:
 
   # The parts of `benchmarks/run-release.sh`, each on a runner of its own: the run takes as long
   # as its slowest part, and no part waits for another's build. Each throughput bench links with
-  # link-time optimization, which optimizes the whole crate again. The swap is a margin over the
-  # runner's 16 GB for that build, which once needed 20 GB, and for the compile cost of `full`.
+  # link-time optimization, which optimizes the whole crate again: about ten minutes, and 8 GB
+  # of the runner's 16. The compile cost of `full` takes 11 GB, and has swap as a margin.
   measure:
     name: Measure ${{ matrix.name }}
     if: github.event_name != 'pull_request' && inputs.features == ''
@@ -141,10 +141,10 @@ jobs:
       matrix:
         include:
           - { name: heap, part: heap, fixtures: true, swap: 0 }
-          - { name: corpus, part: corpus, fixtures: true, swap: 28 }
-          - { name: by_feature, part: by_feature, fixtures: true, swap: 28 }
-          - { name: json, part: json, fixtures: true, swap: 28 }
-          - { name: canonical, part: canonical, fixtures: true, swap: 28 }
+          - { name: corpus, part: corpus, fixtures: true, swap: 0 }
+          - { name: by_feature, part: by_feature, fixtures: true, swap: 0 }
+          - { name: json, part: json, fixtures: true, swap: 0 }
+          - { name: canonical, part: canonical, fixtures: true, swap: 0 }
           - { name: compile-full, part: "compile:full", fixtures: false, swap: 8 }
           - { name: compile-all-types, part: "compile:all-types", fixtures: false, swap: 0 }
           # Every feature set that no part above names.
