@@ -3,12 +3,12 @@ name: cargo-deny
 # Advisories, licences, duplicate quick-xml and sources of the locked dependencies; deny.toml
 # holds the rules. Weekly too, because an advisory can appear with no change here.
 # The second job checks the feature registry in features/ against the tree.
+#
+# CI calls this workflow for a push and a pull request, so that its jobs are among those the
+# `ci-gate` job of ci.yml waits for.
 
 on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
+  workflow_call:
   schedule:
     - cron: "17 6 * * 1"
   workflow_dispatch:

@@ -578,3 +578,54 @@ jobs:
 
       - name: Check the internal links of the built site
         run: npm run check-links
+
+  # Advisories, licences and sources of the dependencies, and the feature registry.
+  deny:
+    name: cargo-deny
+    uses: ./.github/workflows/deny.yml
+
+  # The one check that a pull request to `main` is required to pass: the organization's ruleset
+  # names `ci-gate` and no other job (RELEASING.md). It fails unless every other job succeeded or
+  # was skipped. Without it a job that fails leaves the jobs that need it skipped, and GitHub
+  # counts a skipped job as passed.
+  ci-gate:
+    name: ci-gate
+    if: ${{ always() }}
+    needs:
+      - fmt
+      - regen
+      - typegen-issue
+      - regen-pr
+      - clippy
+      - test
+      - fixtures
+      - feature-tests
+      - each-feature
+      - groups
+      - msrv
+      - wasm
+      - benches
+      - docsrs
+      - examples
+      - snippets
+      - docs
+      - site
+      - deny
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      # A job that this one does not wait for would not be required.
+      - name: Every job of the workflow is waited for
+        run: |
+          ruby -ryaml -e '
+            jobs = YAML.load_file(".github/workflows/ci.yml").fetch("jobs")
+            missing = jobs.keys - ["ci-gate"] - Array(jobs.fetch("ci-gate")["needs"])
+            abort("ci-gate does not wait for: #{missing.join(", ")}") unless missing.empty?
+          '
+      - name: Every job succeeded or was skipped
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          jq -r 'to_entries[] | "\(.key): \(.value.result)"' <<<"$NEEDS"
+          jq -e 'all(.[]; .result == "success" or .result == "skipped")' <<<"$NEEDS" >/dev/null

@@ -414,9 +414,5 @@ jobs:
             fi
           fi
 
-          # The workflows that hold the required checks. One that `main` does not hold yet
-          # cannot be started by hand.
-          for workflow in ci.yml deny.yml; do
-            gh workflow run "$workflow" --ref "$TARGET" \
-              || echo "::warning::$workflow was not started on $TARGET; start it by hand"
-          done
+          # The workflow that holds the required check, `ci-gate`.
+          gh workflow run ci.yml --ref "$TARGET"

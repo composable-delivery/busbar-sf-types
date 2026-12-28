@@ -28,7 +28,7 @@ The benchmark page describes the code of the release, and the release refuses nu
    gh workflow run bench.yml --ref <branch>
    ```
 
-3. The run measures each part on a runner of its own. When every part succeeds, it commits `benchmarks/results/0.0.x.json` and the benchmark page to the branch, and starts `ci.yml` and `deny.yml` on the new commit. A run that fails commits nothing; its artifacts hold what it measured.
+3. The run measures each part on a runner of its own. When every part succeeds, it commits `benchmarks/results/0.0.x.json` and the benchmark page to the branch, and starts `ci.yml` on the new commit. A run that fails commits nothing; its artifacts hold what it measured.
    GitHub also creates `pull_request` runs for that commit and holds them until a maintainer approves them. If the started checks do not satisfy the ruleset, press **Approve and run** on the pull request. No pull request of this repository has shown yet that they do: try it once on a commit of a workflow after the ruleset is active and before the release.
 4. When the checks pass, merge the pull request **with a merge commit**, so that the measured commit stays in the history of `main`.
 
@@ -133,18 +133,25 @@ Then:
 
 ## Maintainer settings
 
-These are repository and crates.io settings. No file in the repository applies them.
+These are organization, repository and crates.io settings. No file in the repository applies them.
 
-### Protect `main` (Settings, Rules, Rulesets)
+### Protect `main` and the release tags (organization rulesets)
 
-- Require a pull request, and block force pushes and deletion. Allow merge commits: a squash or a rebase would leave the measured commit out of the history of `main`.
-- Require these status checks: every job of `ci.yml` (`Format`, `Regenerate Types (npm + codegen) and enforce clean diff`, `Clippy (-D warnings)`, `Test`, `Fixture tests`, `Documentation`, `Documentation site`, `Typegen report issue`, `Pull request for regenerated types`, and any added since), and, if wanted, `cargo deny check` and `Feature registry` of `deny.yml`.
-- For a push or a pull request that a workflow makes with `GITHUB_TOKEN`, GitHub starts no run by itself: it holds the `pull_request` runs until a maintainer approves them (**Approve and run**). The benchmarks and types-update workflows therefore start `ci.yml` and `deny.yml` on the branch they push. For an auto-regeneration pull request of `ci.yml`, approve the runs, or start them by hand: `gh workflow run ci.yml --ref <branch>`, and the same with `deny.yml`.
+Rulesets of the organization protect this repository. Each selects its repositories by a custom property, so the same rulesets serve every repository that is given the values. This repository has `standards-tier` = `pull-request` and `ci-gate` = `required` (Settings, Custom properties).
+
+| Property | Ruleset | What it does |
+|---|---|---|
+| `standards-tier` = `pull-request` | default branch: no deletion or force-push | Blocks deletion and force pushes of `main` |
+| `standards-tier` = `pull-request` | default branch: pull request | Requires a pull request, with no approval. It allows merge commits: a squash or a rebase would leave the measured commit out of the history of `main` |
+| `standards-tier` = `pull-request` | release tags: no update or deletion | A `v*` tag is not moved and not deleted. Creation is not restricted: the release workflow creates the tag with `GITHUB_TOKEN`, and would be refused |
+| `ci-gate` = `required` | default branch: ci-gate | Requires the check `ci-gate` of a pull request |
+
+No ruleset has a bypass. To merge without the check, an owner of the organization clears `ci-gate` on the repository, and sets it again afterwards.
+
+- `ci-gate` is the last job of `ci.yml`. It waits for every other job of the workflow, among them the two of `deny.yml`, and fails unless each succeeded or was skipped. A job added to `ci.yml` is required once `ci-gate` needs it, and `ci-gate` fails until it does.
+- The heap gate of `bench.yml` and the registry check of `update-types.yml` run for a pull request that changes their paths. They are not required.
+- For a push or a pull request that a workflow makes with `GITHUB_TOKEN`, GitHub starts no run by itself: it holds the `pull_request` runs until a maintainer approves them (**Approve and run**). The benchmarks and types-update workflows therefore start `ci.yml` on the branch they push. For an auto-regeneration pull request of `ci.yml`, approve the runs, or start them by hand: `gh workflow run ci.yml --ref <branch>`.
 - Under Settings, Actions, General, allow GitHub Actions to create and approve pull requests: the workflows open some.
-
-### Protect the release tags
-
-A tag ruleset for `v*` that blocks **updates** and **deletions**. Do not restrict creation: the release workflow creates the tag with `GITHUB_TOKEN`, and would be refused.
 
 ### The `crates.io` environment (Settings, Environments)
 

@@ -156,10 +156,8 @@ jobs:
                 git pull --no-rebase --no-edit origin "$HEAD_REF"
               }
             done
-            for workflow in ci.yml deny.yml; do
-              gh workflow run "$workflow" --ref "$HEAD_REF" \
-                || echo "::warning::$workflow was not started on $HEAD_REF; start it by hand"
-            done
+            gh workflow run ci.yml --ref "$HEAD_REF" \
+              || echo "::warning::ci.yml was not started on $HEAD_REF; start it by hand"
             exit 0
           fi
 
@@ -192,7 +190,6 @@ jobs:
             --title "chore: types for @salesforce/types@$SFDC_VERSION" \
             --body-file "$RUNNER_TEMP/body.md"
           gh workflow run ci.yml --ref "$branch"
-          gh workflow run deny.yml --ref "$branch"
 
   registry:
     name: Check the vendored metadata registry
