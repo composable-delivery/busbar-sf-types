@@ -159,6 +159,7 @@ impl crate::descriptor::Described for ServiceAISetupDefStatus {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-serviceaisetupdefinition.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ServiceAISetupDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -359,6 +360,7 @@ impl crate::component::MetadataType for ServiceAISetupDefinition {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-serviceaisetupfield.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ServiceAISetupField {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -681,6 +683,7 @@ impl crate::descriptor::Described for ServiceAISetupFieldType {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-servicechannel.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ServiceChannel {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -1324,6 +1327,7 @@ impl crate::component::MetadataType for ServiceChannel {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ServiceChannelFieldPriority {
     #[serde(rename = "priority", default)]
     pub priority: i32,
@@ -1419,6 +1423,7 @@ impl crate::descriptor::Described for ServiceChannelFieldPriority {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ServiceChannelStatus {
     #[serde(rename = "channel", default)]
     pub channel: Vec<String>,
@@ -1487,6 +1492,7 @@ impl crate::descriptor::Described for ServiceChannelStatus {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ServiceChannelStatusFieldMapping {
     #[serde(rename = "type")]
     pub r#type: StatusFieldMappingType,
@@ -1586,6 +1592,7 @@ impl crate::descriptor::Described for ServiceChannelStatusFieldMapping {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-servicepresencestatus.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ServicePresenceStatus {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,

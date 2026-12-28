@@ -5,6 +5,7 @@
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-accountingfieldmapping.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AccountingFieldMapping {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -359,6 +360,7 @@ impl crate::component::MetadataType for AccountingFieldMapping {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-accountingmodelconfig.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AccountingModelConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -895,6 +897,7 @@ impl crate::component::MetadataType for AccountingModelConfig {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-accountingsettings.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AccountingSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -1228,6 +1231,7 @@ impl crate::descriptor::Described for AccountingType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BatchCalcJobAbstractMetadataValue {}
 impl<'de> serde::Deserialize<'de> for BatchCalcJobAbstractMetadataValue {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
@@ -1275,6 +1279,7 @@ impl crate::descriptor::Described for BatchCalcJobAbstractMetadataValue {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BatchCalcJobActivity {
     #[serde(rename = "activityName", default)]
     pub activity_name: String,
@@ -1510,6 +1515,7 @@ impl crate::descriptor::Described for BatchCalcJobActivityType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BatchCalcJobAggregate {
     #[serde(
         rename = "description",
@@ -1721,6 +1727,7 @@ impl crate::descriptor::Described for BatchCalcJobAggregate {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BatchCalcJobAggregateField {
     #[serde(rename = "aggregateFunction")]
     pub aggregate_function: BatchCalcJobAggregateFunction,
@@ -1940,6 +1947,7 @@ impl crate::descriptor::Described for BatchCalcJobAggregateFunction {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BatchCalcJobAtomicWriteback {
     #[serde(
         rename = "description",
@@ -2137,6 +2145,7 @@ impl crate::descriptor::Described for BatchCalcJobAtomicWriteback {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BatchCalcJobAtomicWritebackRelationship {
     #[serde(
         rename = "childWritebackObjectField",
@@ -2440,6 +2449,7 @@ impl crate::descriptor::Described for BatchCalcJobCSVDelimiter {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BatchCalcJobCustomNode {
     #[serde(
         rename = "description",
@@ -2686,6 +2696,7 @@ impl crate::descriptor::Described for BatchCalcJobCustomNode {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BatchCalcJobCustomNodeParameter {
     #[serde(rename = "name", default)]
     pub name: String,
@@ -2860,6 +2871,7 @@ impl crate::descriptor::Described for BatchCalcJobDataType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BatchCalcJobDatasource {
     #[serde(
         rename = "CSVDelimiter",
@@ -3245,6 +3257,7 @@ impl crate::descriptor::Described for BatchCalcJobDatasource {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BatchCalcJobDatasourceField {
     #[serde(rename = "alias", default, skip_serializing_if = "Option::is_none")]
     pub alias: Option<String>,
@@ -3617,6 +3630,7 @@ impl crate::descriptor::Described for BatchCalcJobDefType {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-batchcalcjobdefinition.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BatchCalcJobDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -4619,6 +4633,7 @@ impl crate::descriptor::Described for BatchCalcJobFileSource {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BatchCalcJobFilter {
     #[serde(rename = "criteria", default, skip_serializing_if = "Option::is_none")]
     pub criteria: Option<Vec<BatchCalcJobFilterCriteria>>,
@@ -4898,6 +4913,7 @@ impl crate::descriptor::Described for BatchCalcJobFilter {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BatchCalcJobFilterCriteria {
     #[serde(
         rename = "inputVariable",
@@ -5191,6 +5207,7 @@ impl crate::descriptor::Described for BatchCalcJobFilterOperator {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BatchCalcJobForecast {
     #[serde(
         rename = "accuracyPercent",
@@ -5732,6 +5749,7 @@ impl crate::descriptor::Described for BatchCalcJobFrcstAccuracy {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BatchCalcJobFrcstGrpFld {
     #[serde(rename = "fieldName", default)]
     pub field_name: String,
@@ -6209,6 +6227,7 @@ impl crate::descriptor::Described for BatchCalcJobHierPathAggrFunc {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BatchCalcJobHierarchyPath {
     #[serde(
         rename = "aggregateFields",
@@ -6580,6 +6599,7 @@ impl crate::descriptor::Described for BatchCalcJobHierarchyPath {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BatchCalcJobHierarchyPathAggregateField {
     #[serde(
         rename = "aggregateFieldAliasName",
@@ -6759,6 +6779,7 @@ impl crate::descriptor::Described for BatchCalcJobHierarchyPathAggregateField {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BatchCalcJobJoinKey {
     #[serde(rename = "primarySourceFieldName", default)]
     pub primary_source_field_name: String,
@@ -6873,6 +6894,7 @@ impl crate::descriptor::Described for BatchCalcJobJoinKey {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BatchCalcJobJoinResultField {
     #[serde(rename = "alias", default)]
     pub alias: String,
@@ -6997,6 +7019,7 @@ impl crate::descriptor::Described for BatchCalcJobJoinResultField {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BatchCalcJobOrderByField {
     #[serde(rename = "name", default)]
     pub name: String,
@@ -7157,6 +7180,7 @@ impl crate::descriptor::Described for BatchCalcJobOrderType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BatchCalcJobParameter {
     #[serde(rename = "dataType")]
     pub data_type: BatchCalcJobParameterDataType,
@@ -7458,6 +7482,7 @@ impl crate::descriptor::Described for BatchCalcJobParameterDataType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BatchCalcJobSourceJoin {
     #[serde(
         rename = "description",
@@ -7836,6 +7861,7 @@ impl crate::descriptor::Described for BatchCalcJobSourceJoinType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BatchCalcJobStep {
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
@@ -7986,6 +8012,7 @@ impl crate::descriptor::Described for BatchCalcJobStep {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BatchCalcJobStepProcNode {
     #[serde(rename = "processNodeReferenceRecord", default)]
     pub process_node_reference_record: String,
@@ -8155,6 +8182,7 @@ impl crate::descriptor::Described for BatchCalcJobSubtype {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BatchCalcJobTransform {
     #[serde(
         rename = "description",
@@ -8475,6 +8503,7 @@ impl crate::descriptor::Described for BatchCalcJobTransform {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BatchCalcJobTransformAddedField {
     #[serde(rename = "alias", default)]
     pub alias: String,
@@ -8688,6 +8717,7 @@ impl crate::descriptor::Described for BatchCalcJobTransformAddedField {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BatchCalcJobTransformDroppedField {
     #[serde(rename = "sourceFieldName", default)]
     pub source_field_name: String,
@@ -8824,6 +8854,7 @@ impl crate::descriptor::Described for BatchCalcJobTransformType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BatchCalcJobUnion {
     #[serde(
         rename = "description",
@@ -9223,6 +9254,7 @@ impl crate::descriptor::Described for BatchCalcJobWritebackKeyType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BatchCalcJobWritebackMapping {
     #[serde(rename = "fieldType", default, skip_serializing_if = "Option::is_none")]
     pub field_type: Option<BatchCalcJobWritebackKeyType>,
@@ -9475,6 +9507,7 @@ impl crate::descriptor::Described for BatchCalcJobWritebackMapping {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BatchCalcJobWritebackObject {
     #[serde(
         rename = "canWrtbckToNonEditableFields",
@@ -10749,6 +10782,7 @@ impl crate::descriptor::Described for BatchJobDefinitionStatus {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct BtchCalcJobFrcstAggrFld {
     #[serde(rename = "aggregateFunction")]
     pub aggregate_function: BatchCalcJobAggregateFunction,
@@ -10951,6 +10985,7 @@ impl crate::descriptor::Described for CurrencyConversion {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DpeToRecipeTranslateAbstractMetadataValue {}
 impl<'de> serde::Deserialize<'de> for DpeToRecipeTranslateAbstractMetadataValue {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {

@@ -2,6 +2,7 @@
 //! Components that need the CONSENTBANNERSETTINGS scratch org feature.
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ActionableListDatasetColumn {
     #[serde(
         rename = "dataDomain",
@@ -351,6 +352,7 @@ impl crate::descriptor::Described for ActionableListDatasetColumn {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-actionablelistdefinition.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ActionableListDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -974,6 +976,7 @@ impl crate::descriptor::Described for ActionableListKPIStType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ActionableListMemberStatus {
     #[serde(rename = "iconName", default, skip_serializing_if = "Option::is_none")]
     pub icon_name: Option<String>,
@@ -1210,6 +1213,7 @@ impl crate::descriptor::Described for ActionableListType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ActnblListKeyPrfmIndDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,

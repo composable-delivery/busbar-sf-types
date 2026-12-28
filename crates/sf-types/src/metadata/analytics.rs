@@ -5,6 +5,7 @@
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-analyticsnapshot.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AnalyticSnapshot {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -275,6 +276,7 @@ impl crate::component::MetadataType for AnalyticSnapshot {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AnalyticSnapshotMapping {
     #[serde(
         rename = "aggregateType",
@@ -571,6 +573,7 @@ impl crate::descriptor::Described for AnalyticsActionType {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-analyticsagentdefinition.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AnalyticsAgentDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -942,6 +945,7 @@ impl crate::descriptor::Described for AnalyticsAgentDefinitionType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AnalyticsAssetAction {
     #[serde(rename = "actionType")]
     pub action_type: AnalyticsActionType,
@@ -1144,6 +1148,7 @@ impl crate::descriptor::Described for AnalyticsAssetAction {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AnalyticsButtonWidgetDef {
     #[serde(
         rename = "parameters",
@@ -1216,6 +1221,7 @@ impl crate::descriptor::Described for AnalyticsButtonWidgetDef {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AnalyticsContainerWidgetDef {
     #[serde(
         rename = "backgroundSource",
@@ -1318,6 +1324,7 @@ impl crate::descriptor::Described for AnalyticsContainerWidgetDef {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AnalyticsDashPageWidget {
     #[serde(rename = "analyticsDashboardWidget", default)]
     pub analytics_dashboard_widget: String,
@@ -1500,6 +1507,7 @@ impl crate::descriptor::Described for AnalyticsDashPageWidget {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-analyticsdashboard.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AnalyticsDashboard {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -2021,6 +2029,7 @@ impl crate::component::MetadataType for AnalyticsDashboard {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AnalyticsDashboardLayout {
     #[serde(rename = "analyticsDashboard", default)]
     pub analytics_dashboard: String,
@@ -2373,6 +2382,7 @@ impl crate::descriptor::Described for AnalyticsDashboardLayout {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AnalyticsDashboardPage {
     #[serde(rename = "index", default, skip_serializing_if = "Option::is_none")]
     pub index: Option<i32>,
@@ -2580,6 +2590,7 @@ impl crate::descriptor::Described for AnalyticsDashboardType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AnalyticsDashboardWidget {
     #[serde(rename = "analyticsDashboard", default)]
     pub analytics_dashboard: String,
@@ -3140,6 +3151,7 @@ impl crate::descriptor::Described for AnalyticsDynamicTokenType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AnalyticsFilterWidgetDef {
     #[serde(
         rename = "initialValues",
@@ -3264,6 +3276,7 @@ impl crate::descriptor::Described for AnalyticsFilterWidgetDef {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AnalyticsImageWidgetDef {
     #[serde(
         rename = "parameters",
@@ -3362,6 +3375,7 @@ impl crate::descriptor::Described for AnalyticsImageWidgetDef {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AnalyticsLlmOverride {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -3494,6 +3508,7 @@ impl crate::component::MetadataType for AnalyticsLlmOverride {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AnalyticsMetricWidgetDef {
     #[serde(
         rename = "parameters",
@@ -3683,6 +3698,7 @@ impl crate::descriptor::Described for AnalyticsMetricWidgetDef {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AnalyticsNavWidgetDef {
     #[serde(
         rename = "parameters",
@@ -3755,6 +3771,7 @@ impl crate::descriptor::Described for AnalyticsNavWidgetDef {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AnalyticsParamWidgetDef {
     #[serde(
         rename = "initialValues",
@@ -3879,6 +3896,7 @@ impl crate::descriptor::Described for AnalyticsParamWidgetDef {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AnalyticsTextWidgetDef {
     #[serde(
         rename = "parameters",
@@ -3954,6 +3972,7 @@ impl crate::descriptor::Described for AnalyticsTextWidgetDef {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-analyticsvisualization.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AnalyticsVisualization {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -4471,6 +4490,7 @@ impl crate::component::MetadataType for AnalyticsVisualization {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AnalyticsVizField {
     #[serde(rename = "adHocCalc", default, skip_serializing_if = "Option::is_none")]
     pub ad_hoc_calc: Option<String>,
@@ -4995,6 +5015,7 @@ impl crate::descriptor::Described for AnalyticsVizField {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AnalyticsVizViewDef {
     #[serde(
         rename = "analyticsVizVersion",
@@ -5216,6 +5237,7 @@ impl crate::descriptor::Described for AnalyticsVizViewDef {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AnalyticsVizWidgetDef {
     #[serde(
         rename = "analyticsVisualization",
@@ -5463,6 +5485,7 @@ impl crate::descriptor::Described for AnalyticsWidgetType {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-analyticsworkspace.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AnalyticsWorkspace {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -5626,6 +5649,7 @@ impl crate::component::MetadataType for AnalyticsWorkspace {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AnalyticsWorkspaceAsset {
     #[serde(rename = "asset", default)]
     pub asset: String,
@@ -6044,6 +6068,7 @@ impl crate::descriptor::Described for AnalyticsWorkspaceAssetUsageType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AnlytDshbrdWdgtDynamicTkn {
     #[serde(
         rename = "description",
@@ -6244,6 +6269,7 @@ impl crate::descriptor::Described for AnlytDshbrdWdgtDynamicTkn {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-referenceddashboard.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ReferencedDashboard {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -6972,6 +6998,7 @@ impl crate::descriptor::Described for VisualizationFieldType {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-waveanalyticassetcollection.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct WaveAnalyticAssetCollection {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -7263,6 +7290,7 @@ impl crate::component::MetadataType for WaveAnalyticAssetCollection {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct WaveAnalyticAssetCollectionItem {
     #[serde(rename = "asset", default, skip_serializing_if = "Option::is_none")]
     pub asset: Option<String>,
@@ -7380,6 +7408,7 @@ impl crate::descriptor::Described for WaveAnalyticAssetCollectionItem {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-waveapplication.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct WaveApplication {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -7649,6 +7678,7 @@ impl crate::component::MetadataType for WaveApplication {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-wavecomponent.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct WaveComponent {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -7903,6 +7933,7 @@ impl crate::component::WithContent for WaveComponent {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-wavedashboard.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct WaveDashboard {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -8159,6 +8190,7 @@ impl crate::component::WithContent for WaveDashboard {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-wavedataflow.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct WaveDataflow {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -8382,6 +8414,7 @@ impl crate::component::WithContent for WaveDataflow {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-wavedataset.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct WaveDataset {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -8603,6 +8636,7 @@ impl crate::component::MetadataType for WaveDataset {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-wavelens.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct WaveLens {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -8915,6 +8949,7 @@ impl crate::component::WithContent for WaveLens {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-waverecipe.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct WaveRecipe {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -9227,6 +9262,7 @@ impl crate::component::WithContent for WaveRecipe {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-wavetemplatebundle.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct WaveTemplateBundle {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -9452,6 +9488,7 @@ impl crate::component::MetadataType for WaveTemplateBundle {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-wavexmd.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct WaveXmd {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -9830,6 +9867,7 @@ impl crate::component::MetadataType for WaveXmd {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct WaveXmdDate {
     #[serde(rename = "alias", default)]
     pub alias: String,
@@ -10612,6 +10650,7 @@ impl crate::descriptor::Described for WaveXmdDate {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct WaveXmdDimension {
     #[serde(rename = "conditionalFormatting", default)]
     pub conditional_formatting: Vec<WaveXmdFormattingProperty>,
@@ -11375,6 +11414,7 @@ impl crate::descriptor::Described for WaveXmdDimension {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct WaveXmdDimensionCustomAction {
     #[serde(rename = "customActionName", default)]
     pub custom_action_name: String,
@@ -11617,6 +11657,7 @@ impl crate::descriptor::Described for WaveXmdDimensionCustomAction {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct WaveXmdDimensionMember {
     #[serde(rename = "color", default, skip_serializing_if = "Option::is_none")]
     pub color: Option<String>,
@@ -11758,6 +11799,7 @@ impl crate::descriptor::Described for WaveXmdDimensionMember {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct WaveXmdDimensionSalesforceAction {
     #[serde(rename = "enabled", default)]
     pub enabled: bool,
@@ -11879,6 +11921,7 @@ impl crate::descriptor::Described for WaveXmdDimensionSalesforceAction {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct WaveXmdFormattingBin {
     #[serde(rename = "bin", default)]
     pub bin: String,
@@ -12025,6 +12068,7 @@ impl crate::descriptor::Described for WaveXmdFormattingBin {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct WaveXmdFormattingPredicate {
     #[serde(rename = "formatValue", default)]
     pub format_value: String,
@@ -12171,6 +12215,7 @@ impl crate::descriptor::Described for WaveXmdFormattingPredicate {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct WaveXmdFormattingProperty {
     #[serde(rename = "formattingBins", default)]
     pub formatting_bins: Vec<WaveXmdFormattingBin>,
@@ -12376,6 +12421,7 @@ impl crate::descriptor::Described for WaveXmdFormattingProperty {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct WaveXmdMeasure {
     #[serde(rename = "conditionalFormatting", default)]
     pub conditional_formatting: Vec<WaveXmdFormattingProperty>,
@@ -13099,6 +13145,7 @@ impl crate::descriptor::Described for WaveXmdMeasure {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct WaveXmdOrganization {
     #[serde(rename = "instanceUrl", default)]
     pub instance_url: String,
@@ -13257,6 +13304,7 @@ impl crate::descriptor::Described for WaveXmdOrganization {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct WaveXmdRecordDisplayLookup {
     #[serde(rename = "recordDisplayField", default)]
     pub record_display_field: String,

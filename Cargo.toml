@@ -7,7 +7,7 @@ version = "0.0.2"
 edition = "2021"
 rust-version = "1.94"
 authors = ["Jason Lantz <jason@kantext.dev>", "Muselab LLC"]
-license = "BSD-3-Clause"
+license = "MIT OR Apache-2.0"
 repository = "https://github.com/composable-delivery/busbar-sf-types"
 
 [workspace.dependencies]

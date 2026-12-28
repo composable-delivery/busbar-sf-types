@@ -429,6 +429,7 @@ impl crate::descriptor::Described for RRAFOperator {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct RelatedRecordAccessDef {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -1131,6 +1132,7 @@ impl crate::descriptor::Described for RelatedRecordAccessDefStatus {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct RelatedRecordAccessFltr {
     #[serde(rename = "field", default)]
     pub field: String,
@@ -1304,6 +1306,7 @@ impl crate::descriptor::Described for RelatedRecordAccessFltr {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct RelatedRecordAccessMap {
     #[serde(rename = "sourceObjAccessLevel")]
     pub source_obj_access_level: ObjectAccessLevel,

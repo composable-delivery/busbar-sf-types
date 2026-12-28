@@ -1,98 +1,297 @@
 name: Release
 
 # Publishes busbar-sf-types to crates.io, then tags the commit and creates the GitHub release.
-# Nothing is tagged or released unless the publish succeeds.
+# It is started by hand and never by a pushed tag, so a failed publish leaves no tag.
+# A run with `dry_run` (the default) rehearses the release and publishes nothing.
+# crates.io is given no stored token: the publish job exchanges the run's OIDC identity for a
+# short-lived one (Trusted Publishing), in a rehearsal too.
+# RELEASING.md holds the whole procedure, including what to do when a job fails.
 
 on:
-  push:
-    tags:
-      - "v*.*.*"
   workflow_dispatch:
     inputs:
       version:
-        description: "Release version (e.g. 0.0.2)"
+        description: "Release version, as in Cargo.toml (e.g. 0.0.2)"
         required: true
         type: string
+      dry_run:
+        description: "Rehearse only: publish, tag and release nothing"
+        required: true
+        type: boolean
+        default: true
 
 permissions:
   contents: read
 
+# Two releases never run at once, and a publish is never cancelled half way.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 env:
   RUST_BACKTRACE: 1
-  RELEASE_VERSION: ${{ github.event_name == 'workflow_dispatch' && inputs.version || '' }}
+  CARGO_TERM_COLOR: always
+  CRATE: busbar-sf-types
+  VERSION: ${{ inputs.version }}
 
 jobs:
-  publish:
-    name: Publish to crates.io
+  preflight:
+    name: Check that this commit can be released
     runs-on: ubuntu-latest
-    environment: crates.io
-    outputs:
-      version: ${{ steps.version.outputs.version }}
+    permissions:
+      contents: read
+      actions: read
+      checks: read
+      pull-requests: read
     steps:
-      # The fixtures are a submodule: the generator's tests open the files the omissions cite.
+      # The whole history: the commit is compared with origin/main.
       - uses: actions/checkout@v7
         with:
-          submodules: true
+          fetch-depth: 0
 
-      - name: Take the version from the input or the tag
-        id: version
-        run: |
-          version="${RELEASE_VERSION:-${GITHUB_REF#refs/tags/v}}"
-          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
 
-      - name: Check that the version is the workspace version and is not tagged
-        env:
-          VERSION: ${{ steps.version.outputs.version }}
+      - run: rustup toolchain install
+
+      - name: Check the version and the release notes
         run: |
-          workspace_version=$(cargo metadata --no-deps --format-version 1 \
-            | jq -r '.packages[] | select(.name == "busbar-sf-types") | .version')
-          if [ "$VERSION" != "$workspace_version" ]; then
-            echo "::error::Release version $VERSION is not the version of busbar-sf-types, $workspace_version"
+          if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]]; then
+            echo "::error::'$VERSION' is not a version such as 0.0.2"
             exit 1
           fi
-          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] \
-            && git ls-remote --exit-code --tags origin "refs/tags/v$VERSION" > /dev/null; then
+          workspace_version=$(cargo metadata --no-deps --format-version 1 \
+            | jq -r --arg crate "$CRATE" '.packages[] | select(.name == $crate) | .version')
+          if [ "$VERSION" != "$workspace_version" ]; then
+            echo "::error::The input is $VERSION and $CRATE is at $workspace_version"
+            exit 1
+          fi
+          if [ ! -f "CHANGES-$VERSION.md" ]; then
+            echo "::error::CHANGES-$VERSION.md does not exist"
+            exit 1
+          fi
+
+      - name: Check that the commit is on main
+        run: |
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error::$GITHUB_SHA is not on origin/main"
+            exit 1
+          fi
+
+      - name: Check that the version is not tagged or published
+        run: |
+          # ls-remote --exit-code: 0 the tag exists, 2 it does not, anything else is a failure.
+          status=0
+          git ls-remote --exit-code --tags origin "refs/tags/v$VERSION" > /dev/null || status=$?
+          if [ "$status" -eq 0 ]; then
             echo "::error::Tag v$VERSION already exists"
             exit 1
+          elif [ "$status" -ne 2 ]; then
+            echo "::error::Could not list the tags of origin"
+            exit 1
           fi
+          index="$RUNNER_TEMP/index"
+          curl --fail --silent --show-error --retry 3 --output "$index" \
+            "https://index.crates.io/bu/sb/$CRATE"
+          published=$(jq -r --arg v "$VERSION" 'select(.vers == $v) | .vers' "$index")
+          if [ -n "$published" ]; then
+            echo "::error::$CRATE $VERSION is already on crates.io"
+            exit 1
+          fi
+
+      # The newest run of ci.yml for this commit on main, and each check run of that run.
+      - name: Check that CI passed on this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$GITHUB_SHA&branch=main&per_page=100" \
+            --jq '[.workflow_runs[] | select(.event == "push" or .event == "workflow_dispatch")]
+                  | sort_by(.run_number) | last // empty')
+          if [ -z "$run" ]; then
+            echo "::error::CI has not run on main for $GITHUB_SHA"
+            exit 1
+          fi
+          if [ "$(jq -r '"\(.status) \(.conclusion)"' <<< "$run")" != "completed success" ]; then
+            echo "::error::CI did not pass: $(jq -r '"\(.status) \(.conclusion) \(.html_url)"' <<< "$run")"
+            exit 1
+          fi
+          suite=$(jq -r .check_suite_id <<< "$run")
+          checks=$(gh api --paginate "repos/$GITHUB_REPOSITORY/check-suites/$suite/check-runs?per_page=100" \
+            --jq '.check_runs[] | "\(.conclusion)\t\(.name)"')
+          echo "$checks"
+          if [ -z "$checks" ] || grep -qv $'^success\t' <<< "$checks"; then
+            echo "::error::Not every CI check of $GITHUB_SHA succeeded"
+            exit 1
+          fi
+
+      # On a push to main, ci.yml succeeds when regenerating changes the types: it opens a pull
+      # request with the difference. That request being open means the committed types are stale.
+      - name: Check that no regenerated types wait for this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branches=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" \
+            --jq '.[].head.ref')
+          if grep "^auto-regen/types-${GITHUB_SHA::7}-" <<< "$branches"; then
+            echo "::error::Regenerating $GITHUB_SHA changes the types: merge that pull request first"
+            exit 1
+          fi
+
+      - name: Check the feature registry
+        run: ruby scripts/check-feature-registry.rb
+
+      # The published numbers are of this code, measured by a run of bench.yml.
+      - name: Check the benchmark results of the version
+        run: node benchmarks/scripts/check-results.mjs --version "$VERSION"
+
+  rehearse:
+    name: Package and dry run
+    runs-on: ubuntu-latest
+    needs: [preflight]
+    steps:
+      - uses: actions/checkout@v7
 
       - run: rustup toolchain install
 
       - uses: Swatinem/rust-cache@v2
 
-      # The generator's tests read the declarations under node_modules.
-      - uses: actions/setup-node@v6
+      # An advisory can be published after CI last ran on the commit.
+      - uses: EmbarkStudios/cargo-deny-action@v2
         with:
-          node-version: "20"
-      - run: npm ci
+          command: check
 
-      # One test runs `cargo tree --offline` over every feature, so every locked crate is fetched.
-      - run: cargo fetch --locked
-
-      - run: cargo fmt --all --check
-
-      - run: cargo clippy --workspace --all-targets -- -D warnings
-
-      - run: cargo test --workspace
-
-      - name: Publish busbar-sf-types
+      # CI builds `full` in several jobs; this checks it again on the commit being released,
+      # with the locked dependencies.
+      - name: Check the full feature
+        run: cargo check -p "$CRATE" --features full --locked
         env:
-          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
-        run: cargo publish --locked -p busbar-sf-types
+          CARGO_PROFILE_DEV_DEBUG: line-tables-only
+          CARGO_INCREMENTAL: 0
+
+      - name: List the files of the package
+        run: cargo package --list --locked -p "$CRATE" | tee "$RUNNER_TEMP/files.txt"
+
+      - name: Dry run of the publish
+        run: cargo publish --dry-run --locked -p "$CRATE"
+
+      # The dry run keeps its archive in a temporary place; this writes the one it verified
+      # to target/package/.
+      - name: Check the size of the package
+        run: |
+          cargo package --no-verify --locked -p "$CRATE"
+          size=$(stat -c %s "target/package/$CRATE-$VERSION.crate")
+          {
+            echo "### $CRATE $VERSION"
+            echo
+            echo "- Commit: $GITHUB_SHA"
+            echo "- Files: $(wc -l < "$RUNNER_TEMP/files.txt")"
+            echo "- Size: $size bytes (crates.io accepts 10485760)"
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$size" -ge 10485760 ]; then
+            echo "::error::The package is $size bytes, over the 10 MiB of crates.io"
+            exit 1
+          fi
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: package
+          path: target/package/*.crate
+
+  # Runs in a rehearsal too, up to the upload: the exchange for a token is what only this job,
+  # in this workflow file and environment, can do. crates.io matches all three.
+  publish:
+    name: Publish to crates.io
+    runs-on: ubuntu-latest
+    needs: [preflight, rehearse]
+    environment: crates.io
+    permissions:
+      contents: read
+      # To ask GitHub for the OIDC token that crates.io exchanges.
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+
+      # No build cache: nothing of an earlier run is built with while the token exists.
+      - run: rustup toolchain install
+
+      # The token lasts 30 minutes and is revoked when the job ends.
+      - name: Get a crates.io token by trusted publishing
+        id: auth
+        uses: rust-lang/crates-io-auth-action@v1
+
+      # Only the exact value `false` publishes. A rehearsal drops the token before cargo runs.
+      # The publish builds nothing (`--no-verify`): no build script or macro of a dependency
+      # runs while the token can be read. `rehearse` verified this commit's package.
+      - name: Publish busbar-sf-types, or rehearse it
+        shell: bash
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+        run: |
+          if [ "$DRY_RUN" = "false" ]; then
+            cargo publish --no-verify --locked -p "$CRATE"
+          else
+            unset CARGO_REGISTRY_TOKEN
+            cargo publish --dry-run --locked -p "$CRATE"
+            echo "Rehearsal: crates.io gave a token, and nothing was published." >> "$GITHUB_STEP_SUMMARY"
+          fi
 
   release:
-    name: Create the GitHub release
+    name: Tag and create the GitHub release
     runs-on: ubuntu-latest
     needs: [publish]
+    if: ${{ !inputs.dry_run }}
     permissions:
       contents: write
     steps:
-      # Creates the tag at the published commit when the run was started by hand.
+      - uses: actions/checkout@v7
+
+      # GitHub refuses a release body over 125,000 characters. Notes longer than that are cut
+      # before their first "## Breaking" list and end with a link to the whole file.
+      - name: Write the release notes
+        run: |
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/v$VERSION/CHANGES-$VERSION.md"
+          notes="$RUNNER_TEMP/notes.md"
+          if [ "$(wc -c < "CHANGES-$VERSION.md")" -lt 120000 ]; then
+            cp "CHANGES-$VERSION.md" "$notes"
+          else
+            awk '/^## Breaking/ { exit } { print }' "CHANGES-$VERSION.md" > "$notes"
+            if [ "$(wc -c < "$notes")" -ge 120000 ]; then
+              : > "$notes"
+            fi
+          fi
+          # Links to a heading of the file point at the file.
+          sed -i "s|](#|]($url#|g" "$notes"
+          printf '\nThe whole notes: %s\n' "$url" >> "$notes"
+
+      # Creates the tag at the published commit.
       - name: Create the release
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ needs.publish.outputs.version }}
         run: |
           gh release create "v$VERSION" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title "v$VERSION" \
-            --notes "Changes: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/v$VERSION/CHANGES-$VERSION.md"
+            --title "v$VERSION" --notes-file "$RUNNER_TEMP/notes.md"
+
+  verify:
+    name: Verify the crate from crates.io
+    runs-on: ubuntu-latest
+    needs: [publish, release]
+    if: ${{ !inputs.dry_run }}
+    steps:
+      # No checkout: inside the workspace cargo would answer with the local crate.
+      - name: Read the index and ask cargo
+        run: |
+          cd "$RUNNER_TEMP"
+          for attempt in 1 2 3 4 5 6 7 8 9 10; do
+            if curl --fail --silent --show-error --output index \
+                "https://index.crates.io/bu/sb/$CRATE" \
+              && [ -n "$(jq -r --arg v "$VERSION" 'select(.vers == $v and .yanked == false) | .vers' index)" ] \
+              && cargo info --registry crates-io "$CRATE@$VERSION"; then
+              exit 0
+            fi
+            echo "Attempt $attempt: $CRATE $VERSION is not visible yet"
+            sleep 30
+          done
+          echo "::error::$CRATE $VERSION was not found on crates.io"
+          exit 1

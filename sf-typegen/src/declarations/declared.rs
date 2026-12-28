@@ -167,6 +167,7 @@ mod tests {
             body: Body::Struct(fields),
             default: true,
             with_content: false,
+            origin: crate::declarations::model::Origin::Generator,
         }
     }
 

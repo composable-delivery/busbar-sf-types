@@ -26,7 +26,7 @@
 //! component, such as the fields of a custom object.
 //!
 //! The registry names strategies for finding and converting a type's files: [`Adapter`],
-//! [`Transformer`], [`Decomposition`] and [`Recomposition`]. They are names. This module does
+//! [`Transformer`], [`Decomposition`], [`Recomposition`] and [`Transport`]. They are names. This module does
 //! not resolve files or convert between formats.
 //!
 //! [`RegisteredType::descriptor`] links a type to the generated type of the same name. It
@@ -67,8 +67,8 @@ use crate::descriptor::TypeDescriptor;
 pub use children::{
     child_components, ChildComponent, CHILDREN_MAX, CHILDREN_MAX_DEPTH, CHILDREN_MAX_NAME_LEN,
 };
-pub use registered_type::RegisteredType;
-pub use strategy::{Adapter, Decomposition, Recomposition, Transformer};
+pub use registered_type::{Enrichment, RegisteredType};
+pub use strategy::{Adapter, Decomposition, Recomposition, Transformer, Transport};
 
 /// The commit of the source-deploy-retrieve repository that the registry was copied at.
 pub const SOURCE_COMMIT: &str = table::SOURCE_COMMIT;

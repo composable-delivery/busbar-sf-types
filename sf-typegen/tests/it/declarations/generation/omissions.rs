@@ -22,7 +22,7 @@ const EVERY_KIND: &str = r#"
 [[type]]
 name = "ZzOmitted"
 base = "Metadata"
-evidence = "a fixture"
+evidence = "retrieve"
 
 [[type.element]]
 name = "size"
@@ -44,7 +44,7 @@ list = false
 
 [[type]]
 name = "ZzOmittedPart"
-evidence = "a fixture"
+evidence = "retrieve"
 
 [[type.element]]
 name = "note"
@@ -58,7 +58,7 @@ name = "flags"
 type = "boolean"
 optional = true
 list = true
-evidence = "a fixture"
+evidence = "retrieve"
 
 [[element]]
 on = "ZzWidget"
@@ -66,17 +66,17 @@ name = "partner"
 type = "ZzOmitted"
 optional = false
 list = false
-evidence = "a fixture"
+evidence = "retrieve"
 
 [[enum]]
 name = "ZzOmittedMode"
 values = ["Fast", "Slow"]
-evidence = "a fixture"
+evidence = "retrieve"
 
 [[enum_value]]
 enum = "ZzStatus"
 value = "Archived"
-evidence = "a fixture"
+evidence = "retrieve"
 "#;
 
 fn omissions(toml: &str) -> Omissions {
@@ -117,7 +117,7 @@ fn refused_by(sources: DeclarationSources, toml: &str) -> OmissionsError {
 /// An element entry on `on`.
 fn element(on: &str, name: &str, type_name: &str) -> String {
     format!(
-        "[[element]]\non = \"{on}\"\nname = \"{name}\"\ntype = \"{type_name}\"\noptional = true\nlist = false\nevidence = \"a fixture\"\n"
+        "[[element]]\non = \"{on}\"\nname = \"{name}\"\ntype = \"{type_name}\"\noptional = true\nlist = false\nevidence = \"retrieve\"\n"
     )
 }
 
@@ -233,7 +233,7 @@ fn omissions_are_merged_after_the_additions_and_see_what_they_declare() {
         r#"[[enum_value]]
 enum = "ZzMode"
 value = "Medium"
-evidence = "a fixture"
+evidence = "retrieve"
 "#
     );
     let generated = generate_from(
@@ -304,7 +304,7 @@ fn with_empty_omissions_the_output_is_byte_identical_to_none() {
 
 #[test]
 fn a_type_the_declarations_have_is_no_longer_an_omission() {
-    let error = refused("[[type]]\nname = \"ZzWidget\"\nevidence = \"a fixture\"\n");
+    let error = refused("[[type]]\nname = \"ZzWidget\"\nevidence = \"retrieve\"\n");
     assert_eq!(
         error,
         OmissionsError::NoLongerAnOmission {
@@ -320,7 +320,7 @@ fn a_type_the_declarations_have_is_no_longer_an_omission() {
 #[test]
 fn a_type_the_additions_have_is_no_longer_an_omission() {
     assert_eq!(
-        refused_after_additions("[[type]]\nname = \"ZzGadget\"\nevidence = \"a fixture\"\n"),
+        refused_after_additions("[[type]]\nname = \"ZzGadget\"\nevidence = \"retrieve\"\n"),
         OmissionsError::NoLongerAnOmission {
             entry: "type `ZzGadget`".to_owned()
         }
@@ -359,7 +359,7 @@ fn an_element_named_like_an_element_of_another_type_is_not_a_duplicate() {
 #[test]
 fn an_enumeration_the_declarations_have_is_no_longer_an_omission() {
     assert_eq!(
-        refused("[[enum]]\nname = \"ZzStatus\"\nvalues = [\"A\"]\nevidence = \"a fixture\"\n"),
+        refused("[[enum]]\nname = \"ZzStatus\"\nvalues = [\"A\"]\nevidence = \"retrieve\"\n"),
         OmissionsError::NoLongerAnOmission {
             entry: "enumeration `ZzStatus`".to_owned()
         }
@@ -370,7 +370,7 @@ fn an_enumeration_the_declarations_have_is_no_longer_an_omission() {
 fn an_enumeration_the_additions_have_is_no_longer_an_omission() {
     assert_eq!(
         refused_after_additions(
-            "[[enum]]\nname = \"ZzMode\"\nvalues = [\"A\"]\nevidence = \"a fixture\"\n"
+            "[[enum]]\nname = \"ZzMode\"\nvalues = [\"A\"]\nevidence = \"retrieve\"\n"
         ),
         OmissionsError::NoLongerAnOmission {
             entry: "enumeration `ZzMode`".to_owned()
@@ -380,9 +380,8 @@ fn an_enumeration_the_additions_have_is_no_longer_an_omission() {
 
 #[test]
 fn a_value_the_declarations_have_is_no_longer_an_omission() {
-    let error = refused(
-        "[[enum_value]]\nenum = \"ZzStatus\"\nvalue = \"Open\"\nevidence = \"a fixture\"\n",
-    );
+    let error =
+        refused("[[enum_value]]\nenum = \"ZzStatus\"\nvalue = \"Open\"\nevidence = \"retrieve\"\n");
     assert_eq!(
         error,
         OmissionsError::NoLongerAnOmission {
@@ -396,7 +395,7 @@ fn a_value_the_declarations_have_is_no_longer_an_omission() {
 fn a_value_the_additions_have_is_no_longer_an_omission() {
     assert_eq!(
         refused_after_additions(
-            "[[enum_value]]\nenum = \"ZzStatus\"\nvalue = \"Pending\"\nevidence = \"a fixture\"\n"
+            "[[enum_value]]\nenum = \"ZzStatus\"\nvalue = \"Pending\"\nevidence = \"retrieve\"\n"
         ),
         OmissionsError::NoLongerAnOmission {
             entry: "value `ZzStatus.Pending`".to_owned()
@@ -420,7 +419,7 @@ fn an_element_on_a_type_nothing_declares_is_an_error() {
 #[test]
 fn a_value_on_an_enumeration_nothing_declares_is_an_error() {
     let error =
-        refused("[[enum_value]]\nenum = \"ZzNowhere\"\nvalue = \"a\"\nevidence = \"a fixture\"\n");
+        refused("[[enum_value]]\nenum = \"ZzNowhere\"\nvalue = \"a\"\nevidence = \"retrieve\"\n");
     assert_eq!(
         error,
         OmissionsError::NotDeclared {
@@ -433,7 +432,7 @@ fn a_value_on_an_enumeration_nothing_declares_is_an_error() {
 #[test]
 fn a_base_nothing_declares_is_an_error() {
     let error =
-        refused("[[type]]\nname = \"ZzNew\"\nbase = \"ZzNoBase\"\nevidence = \"a fixture\"\n");
+        refused("[[type]]\nname = \"ZzNew\"\nbase = \"ZzNoBase\"\nevidence = \"retrieve\"\n");
     assert_eq!(
         error,
         OmissionsError::NotDeclared {
@@ -459,7 +458,7 @@ fn an_element_of_a_type_nothing_declares_is_an_error_that_names_the_entry() {
 
 #[test]
 fn an_element_of_an_omitted_type_of_a_type_nothing_declares_is_an_error_that_names_the_entry() {
-    let text = "[[type]]\nname = \"ZzNew\"\nevidence = \"a fixture\"\n\n[[type.element]]\nname = \"part\"\ntype = \"ZzNoType\"\noptional = true\nlist = false\n";
+    let text = "[[type]]\nname = \"ZzNew\"\nevidence = \"retrieve\"\n\n[[type.element]]\nname = \"part\"\ntype = \"ZzNoType\"\noptional = true\nlist = false\n";
     assert_eq!(
         refused(text),
         OmissionsError::UnknownTypeName {
@@ -497,7 +496,7 @@ fn an_element_on_an_enumeration_is_an_error_that_names_the_entry() {
 #[test]
 fn a_value_on_a_struct_is_an_error_that_names_the_entry() {
     assert_eq!(
-        refused("[[enum_value]]\nenum = \"ZzWidget\"\nvalue = \"a\"\nevidence = \"a fixture\"\n"),
+        refused("[[enum_value]]\nenum = \"ZzWidget\"\nvalue = \"a\"\nevidence = \"retrieve\"\n"),
         OmissionsError::WrongKind {
             entry: "value `ZzWidget.a`".to_owned(),
             name: "ZzWidget".to_owned(),
@@ -509,7 +508,7 @@ fn a_value_on_a_struct_is_an_error_that_names_the_entry() {
 #[test]
 fn an_enumeration_with_no_values_is_an_error_that_names_the_entry() {
     assert_eq!(
-        refused("[[enum]]\nname = \"ZzNew\"\nvalues = []\nevidence = \"a fixture\"\n"),
+        refused("[[enum]]\nname = \"ZzNew\"\nvalues = []\nevidence = \"retrieve\"\n"),
         OmissionsError::NoValues {
             entry: "enumeration `ZzNew`".to_owned()
         }
@@ -574,7 +573,7 @@ fn an_entry_without_evidence_is_refused_when_the_omissions_are_merged() {
 #[test]
 fn an_unknown_key_is_refused_when_the_file_is_read() {
     let texts = [
-        "[[element]]\non = \"ZzWidget\"\nname = \"extra\"\ntype = \"string\"\noptional = true\nlist = false\nevidence = \"a fixture\"\nnote = \"x\"\n",
+        "[[element]]\non = \"ZzWidget\"\nname = \"extra\"\ntype = \"string\"\noptional = true\nlist = false\nevidence = \"retrieve\"\nnote = \"x\"\n",
         "[[element]]\nstray = \"x\"\n",
         "stray = 1\n",
     ];
@@ -586,7 +585,7 @@ fn an_unknown_key_is_refused_when_the_file_is_read() {
 
 #[test]
 fn an_element_with_a_missing_fact_is_refused_when_the_file_is_read() {
-    let text = "[[element]]\non = \"ZzWidget\"\nname = \"extra\"\ntype = \"string\"\nlist = false\nevidence = \"a fixture\"\n";
+    let text = "[[element]]\non = \"ZzWidget\"\nname = \"extra\"\ntype = \"string\"\nlist = false\nevidence = \"retrieve\"\n";
     let error = Omissions::from_toml(text).expect_err("no optional");
     assert!(chain(&error).contains("optional"), "{}", chain(&error));
 }
@@ -595,7 +594,7 @@ fn an_element_with_a_missing_fact_is_refused_when_the_file_is_read() {
 const WITH_ATTRIBUTES: &str = r#"
 [[type]]
 name = "ZzTagged"
-evidence = "a fixture"
+evidence = "retrieve"
 
 [[type.attribute]]
 name = "id"
@@ -619,13 +618,13 @@ name = "tagged"
 type = "ZzTagged"
 optional = true
 list = true
-evidence = "a fixture"
+evidence = "retrieve"
 "#;
 
 /// The type text of `type_name`, which is held as an attribute of `ZzTagged`.
 fn attribute_of_type(type_name: &str) -> String {
     format!(
-        "[[type]]\nname = \"ZzTagged\"\nevidence = \"a fixture\"\n\n[[type.attribute]]\nname = \"id\"\ntype = \"{type_name}\"\noptional = true\n"
+        "[[type]]\nname = \"ZzTagged\"\nevidence = \"retrieve\"\n\n[[type.attribute]]\nname = \"id\"\ntype = \"{type_name}\"\noptional = true\n"
     )
 }
 
@@ -684,7 +683,7 @@ fn a_type_with_attributes_says_so_in_its_documentation() {
 const ATTRIBUTE_AND_ELEMENT_OF_ONE_NAME: &str = r#"
 [[type]]
 name = "ZzTagged"
-evidence = "a fixture"
+evidence = "retrieve"
 
 [[type.attribute]]
 name = "id"
@@ -703,7 +702,7 @@ name = "tagged"
 type = "ZzTagged"
 optional = true
 list = false
-evidence = "a fixture"
+evidence = "retrieve"
 "#;
 
 #[test]
@@ -739,7 +738,7 @@ fn an_attribute_and_an_element_of_one_name_compile_in_the_generated_crate() {
             r#"
 [[type]]
 name = "ZzTagged"
-evidence = "a fixture"
+evidence = "retrieve"
 
 [[type.attribute]]
 name = "id"
@@ -758,16 +757,16 @@ name = "tagged"
 type = "ZzTagged"
 optional = true
 list = false
-evidence = "a fixture"
+evidence = "retrieve"
 "#,
         ),
     );
-    super::generated_crate::cargo_check(&krate, "full");
+    super::generated_crate::cargo_check(&krate, "all-types,api-versions,scratch-org-requirements");
 }
 
 #[test]
 fn two_names_that_make_one_rust_field_name_are_two_distinct_fields() {
-    let text = "[[type]]\nname = \"ZzTagged\"\nevidence = \"a fixture\"\n\n[[type.attribute]]\nname = \"fooBar\"\ntype = \"string\"\noptional = false\n\n[[type.element]]\nname = \"foo_bar\"\ntype = \"string\"\noptional = true\nlist = false\n";
+    let text = "[[type]]\nname = \"ZzTagged\"\nevidence = \"retrieve\"\n\n[[type.attribute]]\nname = \"fooBar\"\ntype = \"string\"\noptional = false\n\n[[type.element]]\nname = \"foo_bar\"\ntype = \"string\"\noptional = true\nlist = false\n";
     let generated = generate_from(declared().with_omissions(omissions(text)));
     assert_eq!(generated.field_names("ZzTagged"), ["foo_bar", "foo_bar_2"]);
 }
@@ -775,7 +774,7 @@ fn two_names_that_make_one_rust_field_name_are_two_distinct_fields() {
 /// A type with an attribute named `attribute` and an element named `element`.
 fn names(attribute: &str, element: &str) -> String {
     format!(
-        "[[type]]\nname = \"ZzTagged\"\nevidence = \"a fixture\"\n\n[[type.attribute]]\nname = {attribute:?}\ntype = \"string\"\noptional = false\n\n[[type.element]]\nname = {element:?}\ntype = \"string\"\noptional = true\nlist = false\n"
+        "[[type]]\nname = \"ZzTagged\"\nevidence = \"retrieve\"\n\n[[type.attribute]]\nname = {attribute:?}\ntype = \"string\"\noptional = false\n\n[[type.element]]\nname = {element:?}\ntype = \"string\"\noptional = true\nlist = false\n"
     )
 }
 
@@ -866,7 +865,7 @@ fn a_reserved_name_is_refused_wherever_it_names_an_element_or_an_attribute() {
 #[test]
 fn a_type_name_that_is_not_an_xml_name_is_refused_because_it_is_a_root_element() {
     for name in NOT_XML_NAMES.into_iter().chain(RESERVED_XML_NAMES) {
-        let text = format!("[[type]]\nname = {name:?}\nevidence = \"a fixture\"\n");
+        let text = format!("[[type]]\nname = {name:?}\nevidence = \"retrieve\"\n");
         assert_eq!(
             refused(&text),
             OmissionsError::InvalidXmlName {
@@ -937,7 +936,7 @@ fn an_attribute_of_each_string_scalar_is_accepted() {
 
 #[test]
 fn a_type_with_attributes_and_a_base_is_an_error_that_names_the_entry() {
-    let text = "[[type]]\nname = \"ZzTagged\"\nbase = \"Metadata\"\nevidence = \"a fixture\"\n\n[[type.attribute]]\nname = \"id\"\ntype = \"string\"\noptional = true\n";
+    let text = "[[type]]\nname = \"ZzTagged\"\nbase = \"Metadata\"\nevidence = \"retrieve\"\n\n[[type.attribute]]\nname = \"id\"\ntype = \"string\"\noptional = true\n";
     assert_eq!(
         refused(text),
         OmissionsError::AttributesWithBase {
@@ -948,10 +947,10 @@ fn a_type_with_attributes_and_a_base_is_an_error_that_names_the_entry() {
 
 #[test]
 fn an_attribute_with_a_missing_fact_or_an_unknown_key_is_refused_when_the_file_is_read() {
-    let missing = "[[type]]\nname = \"ZzTagged\"\nevidence = \"a fixture\"\n\n[[type.attribute]]\nname = \"id\"\ntype = \"string\"\n";
+    let missing = "[[type]]\nname = \"ZzTagged\"\nevidence = \"retrieve\"\n\n[[type.attribute]]\nname = \"id\"\ntype = \"string\"\n";
     let error = Omissions::from_toml(missing).expect_err("no optional");
     assert!(chain(&error).contains("optional"), "{}", chain(&error));
-    let unknown = "[[type]]\nname = \"ZzTagged\"\nevidence = \"a fixture\"\n\n[[type.attribute]]\nname = \"id\"\ntype = \"string\"\noptional = true\nlist = true\n";
+    let unknown = "[[type]]\nname = \"ZzTagged\"\nevidence = \"retrieve\"\n\n[[type.attribute]]\nname = \"id\"\ntype = \"string\"\noptional = true\nlist = true\n";
     assert!(matches!(
         Omissions::from_toml(unknown),
         Err(OmissionsReadError::Toml(_))
@@ -961,7 +960,7 @@ fn an_attribute_with_a_missing_fact_or_an_unknown_key_is_refused_when_the_file_i
 /// An attribute entry on `on`.
 fn declared_attribute(on: &str, name: &str, type_name: &str) -> String {
     format!(
-        "[[attribute]]\non = \"{on}\"\nname = \"{name}\"\ntype = \"{type_name}\"\noptional = true\nevidence = \"a fixture\"\n"
+        "[[attribute]]\non = \"{on}\"\nname = \"{name}\"\ntype = \"{type_name}\"\noptional = true\nevidence = \"retrieve\"\n"
     )
 }
 
@@ -1032,7 +1031,7 @@ fn an_attribute_of_a_declared_type_compiles_in_the_generated_crate() {
         "buildable_crate/declarations",
         omissions(&declared_attribute("ApexCycle", "fqn", "string")),
     );
-    super::generated_crate::cargo_check(&krate, "full");
+    super::generated_crate::cargo_check(&krate, "all-types,api-versions,scratch-org-requirements");
 }
 
 #[test]
@@ -1062,7 +1061,7 @@ fn an_attribute_of_a_declaration_that_is_not_a_struct_is_an_error() {
 fn an_attribute_of_an_omitted_type_belongs_to_the_type_entry() {
     let text = format!(
         "{}\n{}",
-        "[[type]]\nname = \"ZzTagged\"\nevidence = \"a fixture\"\n",
+        "[[type]]\nname = \"ZzTagged\"\nevidence = \"retrieve\"\n",
         declared_attribute("ZzTagged", "fqn", "string")
     );
     assert_eq!(
@@ -1116,7 +1115,7 @@ fn an_attribute_of_a_declared_type_with_a_name_that_is_not_an_xml_name_is_an_err
 
 #[test]
 fn an_attribute_of_a_declared_type_without_evidence_is_refused_when_the_file_is_read() {
-    let text = declared_attribute("ZzWidget", "fqn", "string").replace("a fixture", " ");
+    let text = declared_attribute("ZzWidget", "fqn", "string").replace("retrieve", " ");
     assert!(matches!(
         Omissions::from_toml(&text),
         Err(OmissionsReadError::NoEvidence { entry }) if entry == "attribute `ZzWidget.fqn`"
@@ -1125,7 +1124,7 @@ fn an_attribute_of_a_declared_type_without_evidence_is_refused_when_the_file_is_
 
 #[test]
 fn an_attribute_of_a_declared_type_with_a_missing_fact_or_an_unknown_key_is_refused() {
-    let missing = "[[attribute]]\non = \"ZzWidget\"\nname = \"fqn\"\ntype = \"string\"\nevidence = \"a fixture\"\n";
+    let missing = "[[attribute]]\non = \"ZzWidget\"\nname = \"fqn\"\ntype = \"string\"\nevidence = \"retrieve\"\n";
     let error = Omissions::from_toml(missing).expect_err("no optional");
     assert!(chain(&error).contains("optional"), "{}", chain(&error));
     let unknown = declared_attribute("ZzWidget", "fqn", "string") + "list = true\n";
@@ -1138,7 +1137,7 @@ fn an_attribute_of_a_declared_type_with_a_missing_fact_or_an_unknown_key_is_refu
 /// A correction of `ZzWidget.declaredOptional`, which the fixture declares as `string`.
 fn correction(declared: &str, type_name: &str) -> String {
     format!(
-        "[[correction]]\non = \"ZzWidget\"\nname = \"declaredOptional\"\ndeclared = \"{declared}\"\ntype = \"{type_name}\"\noptional = false\nlist = true\nevidence = \"a fixture\"\n"
+        "[[correction]]\non = \"ZzWidget\"\nname = \"declaredOptional\"\ndeclared = \"{declared}\"\ntype = \"{type_name}\"\noptional = false\nlist = true\nevidence = \"retrieve\"\n"
     )
 }
 
@@ -1147,7 +1146,7 @@ fn a_correction_gives_a_declared_element_the_type_optionality_and_list_shape_of_
     let text = format!(
         "{}\n{}",
         correction("string", "ZzOmittedPart"),
-        "[[type]]\nname = \"ZzOmittedPart\"\nevidence = \"a fixture\"\n"
+        "[[type]]\nname = \"ZzOmittedPart\"\nevidence = \"retrieve\"\n"
     );
     let generated = generate_from(declared().with_omissions(omissions(&text)));
     assert_eq!(
@@ -1197,7 +1196,7 @@ fn a_correction_that_is_optional_and_not_a_list_gives_an_optional_field() {
 /// A correction that keeps the declared type `string` of `on.name` and makes it optional.
 fn made_optional(on: &str, name: &str) -> String {
     format!(
-        "[[correction]]\non = \"{on}\"\nname = \"{name}\"\ndeclared = \"string\"\ntype = \"string\"\noptional = true\nlist = false\nevidence = \"a fixture\"\n"
+        "[[correction]]\non = \"{on}\"\nname = \"{name}\"\ndeclared = \"string\"\ntype = \"string\"\noptional = true\nlist = false\nevidence = \"retrieve\"\n"
     )
 }
 
@@ -1238,7 +1237,7 @@ fn options() -> DeclarationSources {
 /// A correction of `ZzOptions.name` from `declared` to `type_name`, optional and not a list.
 fn optional_correction(name: &str, declared: &str, type_name: &str) -> String {
     format!(
-        "[[correction]]\non = \"ZzOptions\"\nname = \"{name}\"\ndeclared = \"{declared}\"\ntype = \"{type_name}\"\noptional = true\nlist = false\nevidence = \"a fixture\"\n"
+        "[[correction]]\non = \"ZzOptions\"\nname = \"{name}\"\ndeclared = \"{declared}\"\ntype = \"{type_name}\"\noptional = true\nlist = false\nevidence = \"retrieve\"\n"
     )
 }
 
@@ -1447,7 +1446,7 @@ fn generate_files(files: &[(&str, &str)], toml: &str) -> Generated {
 }
 
 /// A correction of `Base.m`, declared `string`, to a required list of `int`.
-const CORRECTION_OF_BASE: &str = "[[correction]]\non = \"Base\"\nname = \"m\"\ndeclared = \"string\"\ntype = \"int\"\noptional = false\nlist = true\nevidence = \"a fixture\"\n";
+const CORRECTION_OF_BASE: &str = "[[correction]]\non = \"Base\"\nname = \"m\"\ndeclared = \"string\"\ntype = \"int\"\noptional = false\nlist = true\nevidence = \"retrieve\"\n";
 
 #[test]
 fn a_correction_changes_the_element_in_every_type_that_extends_or_intersects_the_corrected_type() {
@@ -1471,7 +1470,7 @@ fn a_correction_changes_the_element_in_every_type_that_extends_or_intersects_the
 
 #[test]
 fn a_correction_replaces_optionality_and_list_shape_with_the_type_and_compares_only_the_type() {
-    let text = "[[correction]]\non = \"ZzWidget\"\nname = \"declaredList\"\ndeclared = \"string[]\"\ntype = \"int\"\noptional = false\nlist = false\nevidence = \"a fixture\"\n";
+    let text = "[[correction]]\non = \"ZzWidget\"\nname = \"declaredList\"\ndeclared = \"string[]\"\ntype = \"int\"\noptional = false\nlist = false\nevidence = \"retrieve\"\n";
     let generated = generate_from(declared().with_omissions(omissions(text)));
     assert_eq!(
         generated.shape("ZzWidget", "declared_list"),
@@ -1522,7 +1521,7 @@ fn a_correction_does_not_change_what_a_namespace_of_the_file_resolves_a_name_to(
             ),
             ("g.d.ts", "type N = { global: string };\n"),
         ],
-        "[[correction]]\non = \"Holder\"\nname = \"n\"\ndeclared = \"string\"\ntype = \"N\"\noptional = true\nlist = false\nevidence = \"a fixture\"\n",
+        "[[correction]]\non = \"Holder\"\nname = \"n\"\ndeclared = \"string\"\ntype = \"N\"\noptional = true\nlist = false\nevidence = \"retrieve\"\n",
     );
     assert_eq!(held_fields(&generated, "Holder", "n"), ["global"]);
     assert_eq!(held_fields(&generated, "User", "n"), ["inner"]);
@@ -1538,7 +1537,7 @@ fn a_correction_to_a_type_the_file_imports_gives_the_imported_type() {
             ),
             ("m.d.ts", "export type M = { x: string };\n"),
         ],
-        "[[correction]]\non = \"Holder\"\nname = \"n\"\ndeclared = \"string\"\ntype = \"M\"\noptional = true\nlist = false\nevidence = \"a fixture\"\n",
+        "[[correction]]\non = \"Holder\"\nname = \"n\"\ndeclared = \"string\"\ntype = \"M\"\noptional = true\nlist = false\nevidence = \"retrieve\"\n",
     );
     assert_eq!(held_fields(&generated, "Holder", "n"), ["x"]);
     assert_eq!(held_fields(&generated, "Holder", "w"), ["x"]);
@@ -1546,7 +1545,7 @@ fn a_correction_to_a_type_the_file_imports_gives_the_imported_type() {
 
 #[test]
 fn a_correction_without_evidence_is_refused_when_the_file_is_read_and_when_it_is_merged() {
-    let text = correction("string", "boolean").replace("evidence = \"a fixture\"\n", "");
+    let text = correction("string", "boolean").replace("evidence = \"retrieve\"\n", "");
     let error = Omissions::from_toml(&text).expect_err("no evidence");
     assert!(
         matches!(&error, OmissionsReadError::NoEvidence { entry } if entry == "correction `ZzWidget.declaredOptional`"),
@@ -1568,7 +1567,7 @@ fn a_correction_without_evidence_is_refused_when_the_file_is_read_and_when_it_is
 #[test]
 fn a_correction_with_a_reference_and_no_evidence_is_read_and_merged() {
     let text = made_optional("ZzNumbers", "listed").replace(
-        "evidence = \"a fixture\"",
+        "evidence = \"retrieve\"",
         "reference = \"https://example.com/options.ts#L1\"",
     );
     let omissions = omissions(&text);
@@ -1587,7 +1586,7 @@ fn a_correction_with_a_reference_and_no_evidence_is_read_and_merged() {
 #[test]
 fn a_correction_with_a_blank_reference_and_no_evidence_is_refused() {
     let text = made_optional("ZzNumbers", "listed")
-        .replace("evidence = \"a fixture\"", "reference = \" \"");
+        .replace("evidence = \"retrieve\"", "reference = \" \"");
     let error = Omissions::from_toml(&text).expect_err("no evidence and no reference");
     assert!(
         matches!(&error, OmissionsReadError::NoEvidence { entry } if entry == "correction `ZzNumbers.listed`"),
@@ -1650,7 +1649,7 @@ fn an_omitted_type_element_declared_xsi_value_is_written_as_an_xsi_value() {
     let toml = r#"
 [[type]]
 name = "ZzOmittedPart"
-evidence = "a fixture"
+evidence = "retrieve"
 
 [[type.element]]
 name = "payload"
@@ -1685,7 +1684,7 @@ fn a_type_that_holds_an_omitted_xsi_value_declares_the_namespaces_when_used() {
 [[type]]
 name = "ZzXsiRecord"
 base = "Metadata"
-evidence = "a fixture"
+evidence = "retrieve"
 
 [[type.element]]
 name = "payload"
@@ -1696,7 +1695,7 @@ list = false
 [[type]]
 name = "ZzPlainRecord"
 base = "Metadata"
-evidence = "a fixture"
+evidence = "retrieve"
 
 [[type.element]]
 name = "size"

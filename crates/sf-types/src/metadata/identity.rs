@@ -2,6 +2,7 @@
 //! Identity, SAML, OAuth, Authentication, SSO.
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AuthProvParamFwdAllowlist {
     #[serde(
         rename = "description",
@@ -104,8 +105,11 @@ impl crate::descriptor::Described for AuthProvParamFwdAllowlist {
 /// The Metadata API type `AuthProvider`.
 ///
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-authprovider.html).
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+///
+/// `Debug` writes `[REDACTED]` for the values that grant access. Serialization writes them.
+#[derive(Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AuthProvider {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -263,6 +267,61 @@ pub struct AuthProvider {
         skip_serializing_if = "Option::is_none"
     )]
     pub user_info_url: Option<String>,
+}
+impl std::fmt::Debug for AuthProvider {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("AuthProvider")
+            .field("full_name", &self.full_name)
+            .field("apple_team", &self.apple_team)
+            .field("authorize_url", &self.authorize_url)
+            .field("consumer_key", &self.consumer_key)
+            .field(
+                "consumer_secret",
+                &self.consumer_secret.as_ref().map(|_| "[REDACTED]"),
+            )
+            .field("control_plane", &self.control_plane)
+            .field(
+                "custom_metadata_type_record",
+                &self.custom_metadata_type_record,
+            )
+            .field("default_scopes", &self.default_scopes)
+            .field("ec_key", &self.ec_key.as_ref().map(|_| "[REDACTED]"))
+            .field("error_url", &self.error_url)
+            .field("execution_user", &self.execution_user)
+            .field("flow", &self.flow)
+            .field("flow_default_account", &self.flow_default_account)
+            .field("flow_default_profile", &self.flow_default_profile)
+            .field("friendly_name", &self.friendly_name)
+            .field("icon_url", &self.icon_url)
+            .field("id_token_issuer", &self.id_token_issuer)
+            .field(
+                "include_org_id_in_identifier",
+                &self.include_org_id_in_identifier,
+            )
+            .field("is_pkce_enabled", &self.is_pkce_enabled)
+            .field("link_kickoff_url", &self.link_kickoff_url)
+            .field("logout_url", &self.logout_url)
+            .field("oauth_kickoff_url", &self.oauth_kickoff_url)
+            .field("param_forward_allowlist", &self.param_forward_allowlist)
+            .field("plugin", &self.plugin)
+            .field("portal", &self.portal)
+            .field("provider_type", &self.provider_type)
+            .field("registration_handler", &self.registration_handler)
+            .field("require_mfa", &self.require_mfa)
+            .field(
+                "send_access_token_in_header",
+                &self.send_access_token_in_header,
+            )
+            .field(
+                "send_client_credentials_in_header",
+                &self.send_client_credentials_in_header,
+            )
+            .field("send_secret_in_apis", &self.send_secret_in_apis)
+            .field("sso_kickoff_url", &self.sso_kickoff_url)
+            .field("token_url", &self.token_url)
+            .field("user_info_url", &self.user_info_url)
+            .finish()
+    }
 }
 impl<'de> serde::Deserialize<'de> for AuthProvider {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
@@ -1267,6 +1326,7 @@ impl crate::descriptor::Described for AuthProviderType {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-certificate.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct Certificate {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -1555,6 +1615,7 @@ impl crate::component::WithContent for Certificate {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-identityresolution.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct IdentityResolution {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -1616,7 +1677,7 @@ pub(crate) static IDENTITY_RESOLUTION_DESCRIPTOR: crate::descriptor::TypeDescrip
             text_kind: None,
         }],
         declared_values: &[],
-        registry_type_name: None,
+        registry_type_name: Some("IdentityResolution"),
         settings_member: None,
     };
 impl crate::descriptor::Described for IdentityResolution {
@@ -1696,6 +1757,7 @@ impl crate::descriptor::Described for IdentityVerificationDataSourceType {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-identityverificationprocdtl.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct IdentityVerificationProcDtl {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -2287,6 +2349,7 @@ impl crate::component::MetadataType for IdentityVerificationProcDtl {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-identityverificationprocfld.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct IdentityVerificationProcFld {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -3078,6 +3141,7 @@ impl crate::descriptor::Described for MuleSoftControlPlane {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-mydomaindiscoverablelogin.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct MyDomainDiscoverableLogin {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -3252,6 +3316,7 @@ impl crate::component::MetadataType for MyDomainDiscoverableLogin {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-oauthcustomscope.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct OauthCustomScope {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -3500,6 +3565,7 @@ impl crate::component::MetadataType for OauthCustomScope {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct OauthCustomScopeApp {
     #[serde(rename = "connectedApp", default)]
     pub connected_app: String,
@@ -3570,6 +3636,7 @@ impl crate::descriptor::Described for OauthCustomScopeApp {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct OauthTokenExchHandlerApp {
     #[serde(rename = "apexExecutionUser", default)]
     pub apex_execution_user: String,
@@ -3733,6 +3800,7 @@ impl crate::descriptor::Described for OauthTokenExchHandlerApp {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-oauthtokenexchangehandler.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct OauthTokenExchangeHandler {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -4385,6 +4453,7 @@ impl crate::descriptor::Described for SamlSpSLOBinding {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-samlssoconfig.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct SamlSsoConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,

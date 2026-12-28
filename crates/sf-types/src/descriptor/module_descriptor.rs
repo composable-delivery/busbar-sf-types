@@ -17,7 +17,7 @@ use serde::Serialize;
 ///   categories use and that hold no component; nothing in `common` refers to a type outside
 ///   it;
 /// - a cross-category module: an index ([`TypeKind::Index`](super::TypeKind::Index)), such
-///   as `cross_category::api_schema_types`, alone, enabled only by `full`; or a nested type
+///   as `cross_category::api_schema_types`, alone, enabled only by `all-types`; or a nested type
 ///   that holds components of several categories none of which uses it, with what only it
 ///   uses, enabled by the categories that use it. Its feature enables the features its
 ///   types need.

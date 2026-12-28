@@ -5,7 +5,7 @@ description: Which generated types are the root of a metadata file and implement
 
 # Documents, components and nested types
 
-The crate has 3214 generated types, and 1001 of them implement `MetadataType`. This page says what separates the two groups. The difference decides what a type can do: only a `MetadataType` reads and writes a document.
+The crate has 3235 generated types, and 1001 of them implement `MetadataType`. This page says what separates the two groups. The difference decides what a type can do: only a `MetadataType` reads and writes a document.
 
 ## A component
 

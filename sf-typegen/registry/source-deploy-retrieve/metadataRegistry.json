@@ -51,7 +51,24 @@
     "botBlocks": "botblock",
     "botTemplates": "bottemplate",
     "bots": "bot",
+    "calculatedInsights": "calculatedinsight",
     "contentTypes": "contenttypebundle",
+    "dataModelObjects": "datamodelobject",
+    "dataModelObjectMappings": "datamodelobjectmapping",
+    "dataLakeObjects": "datalakeobject",
+    "dataspaceMembers": "dataspacemember",
+    "secondaryIndexes": "secondaryindex",
+    "dataModelObjectRelationships": "datamodelobjectrelationship",
+    "dataStreams": "datastream",
+    "dataConnections": "dataconnection",
+    "dataTransforms": "datatransform",
+    "activationTargets": "activationtarget",
+    "dataActions": "dataaction",
+    "dataActionTargets": "dataactiontarget",
+    "dataGraphs": "datagraph",
+    "identityResolutions": "identityresolution",
+    "marketSegments": "marketsegment",
+    "marketSegmentActivations": "marketsegmentactivation",
     "documents": "document",
     "emailservices": "emailservicesfunction",
     "experiencePropertyTypeBundles": "experiencepropertytypebundle",
@@ -65,6 +82,7 @@
     "mktDataSources": "datasource",
     "objectTranslations": "customobjecttranslation",
     "objects": "customobject",
+    "computeApps": "computeapp",
     "restrictionRules": "restrictionrule",
     "siteDotComSites": "sitedotcom",
     "sites": "customsite",
@@ -128,6 +146,7 @@
     "aiapplicationconfig": "aiapplicationconfig",
     "animationRule": "animationrule",
     "app": "customapplication",
+    "appContainer": "appcontainer",
     "appMenu": "appmenu",
     "applicationRecordTypeConfig": "applicationrecordtypeconfig",
     "applicationSubtypeDefinition": "applicationsubtypedefinition",
@@ -228,6 +247,7 @@
     "dataStreamTemplate": "datastreamtemplate",
     "datacategorygroup": "datacategorygroup",
     "datatype": "customdatatype",
+    "dcfxmd": "wavedatacloudfieldxmd",
     "decisionMatrixDefinition": "decisionmatrixdefinition",
     "decisionMatrixVersion": "decisionmatrixdefinitionversion",
     "decisionTable": "decisiontable",
@@ -344,6 +364,7 @@
     "integrationProviderDefinition": "integrationproviderdef",
     "internalDataConnector": "internaldataconnector",
     "internalOrganization": "internalorganization",
+    "json": "calculatedinsight",
     "keywords": "keywordlist",
     "labels": "customlabels",
     "layout": "layout",
@@ -394,7 +415,6 @@
     "navigationMenu": "navigationmenu",
     "network": "network",
     "networkBranding": "networkbranding",
-    "notificationDefinition": "ntfcndefinition",
     "notifications": "apexemailnotifications",
     "notiftype": "customnotificationtype",
     "oauthcustomscope": "oauthcustomscope",
@@ -470,6 +490,7 @@
     "samlssoconfig": "samlssoconfig",
     "scf": "scontrol",
     "SchedulingObjective": "schedulingobjective",
+    "schedulingPolicy": "schedulingpolicy",
     "schedulingRule": "schedulingrule",
     "scoreCategory": "scorecategory",
     "searchCustomization": "searchcustomization",
@@ -609,12 +630,17 @@
     "cnfgMgmtRelationTypeDef": "cnfgmgmtrelationtypedef",
     "meetingPlaybookDefinition": "meetingplaybookdefinition",
     "idpConfiguration": "idpconfiguration",
+    "computeApp": "computeapp",
+    "notificationDefinition": "ntfcndefinition",
     "ecaAttest": "extlclntappattestsettings",
     "ecaAttestPlcy": "extlclntappattestconfigurablepolicies",
     "genOpPlanEligibilityConfig": "genopplaneligibilityconfig",
     "debugLevel": "debuglevel",
     "experienceContainer": "experiencecontainer",
-    "docProcDefinition": "docprocdefinition"
+    "docProcDefinition": "docprocdefinition",
+    "engagementChannelType": "engagementchanneltype",
+    "communicationSubscription": "communicationsubscription",
+    "commSubscriptionChannelType": "commsubscriptionchanneltype"
   },
   "types": {
     "accesscontrolpolicy": {
@@ -961,6 +987,14 @@
       },
       "strictDirectoryName": false,
       "suffix": "trigger"
+    },
+    "appcontainer": {
+      "directoryName": "appContainers",
+      "id": "appcontainer",
+      "inFolder": false,
+      "name": "AppContainer",
+      "strictDirectoryName": false,
+      "suffix": "appContainer"
     },
     "applicationrecordtypeconfig": {
       "directoryName": "ApplicationRecordTypeConfig",
@@ -1758,6 +1792,22 @@
       "strictDirectoryName": true,
       "suffix": "object",
       "supportsWildcardAndName": true
+    },
+    "customobject.pilotaigenerateddescriptionenrichment": {
+      "directoryName": "objects/enrichments/aiGeneratedDescriptions",
+      "enrichment": {
+        "directory": "aiGeneratedDescriptions",
+        "targetDirectory": "objects",
+        "targetType": "CustomObject"
+      },
+      "id": "customobject.pilotaigenerateddescriptionenrichment",
+      "inFolder": false,
+      "name": "CustomObject.PilotAIGeneratedDescriptionEnrichment",
+      "strategies": {
+        "adapter": "enrichment",
+        "transformer": "enrichment"
+      },
+      "suffix": "aigenerateddescription"
     },
     "customobjecttranslation": {
       "children": {
@@ -3573,14 +3623,6 @@
       "strictDirectoryName": false,
       "suffix": "config"
     },
-    "ntfcndefinition": {
-      "directoryName": "notificationDefinitions",
-      "id": "ntfcndefinition",
-      "inFolder": false,
-      "name": "NtfcnDefinition",
-      "strictDirectoryName": false,
-      "suffix": "notificationDefinition"
-    },
     "oauthcustomscope": {
       "directoryName": "oauthcustomscopes",
       "id": "oauthcustomscope",
@@ -3929,12 +3971,12 @@
       "id": "profile",
       "inFolder": false,
       "name": "Profile",
+      "strictDirectoryName": false,
+      "suffix": "profile",
       "strategies": {
         "adapter": "default",
         "transformer": "profile"
-      },
-      "strictDirectoryName": false,
-      "suffix": "profile"
+      }
     },
     "profilepasswordpolicy": {
       "directoryName": "profilePasswordPolicies",
@@ -4169,6 +4211,14 @@
       "name": "SchedulingObjective",
       "strictDirectoryName": false,
       "suffix": "SchedulingObjective"
+    },
+    "schedulingpolicy": {
+      "directoryName": "schedulingPolicies",
+      "id": "schedulingpolicy",
+      "inFolder": false,
+      "name": "SchedulingPolicy",
+      "strictDirectoryName": false,
+      "suffix": "schedulingPolicy"
     },
     "schedulingrule": {
       "directoryName": "SchedulingRules",
@@ -4786,6 +4836,14 @@
       "inFolder": false,
       "name": "WaveXmd",
       "suffix": "xmd"
+    },
+    "wavedatacloudfieldxmd": {
+      "directoryName": "wave",
+      "id": "wavedatacloudfieldxmd",
+      "inFolder": false,
+      "name": "WaveDataCloudFieldXmd",
+      "strictDirectoryName": false,
+      "suffix": "dcfxmd"
     },
     "uibundle": {
       "directoryName": "uiBundles",
@@ -5444,6 +5502,235 @@
       },
       "supportsPartialDelete": true
     },
+    "calculatedinsight": {
+      "id": "calculatedinsight",
+      "name": "CalculatedInsight",
+      "suffix": "json",
+      "directoryName": "calculatedInsights",
+      "inFolder": false,
+      "strictDirectoryName": true,
+      "strategies": {
+        "adapter": "d360",
+        "transformer": "d360"
+      }
+    },
+    "datamodelobject": {
+      "id": "datamodelobject",
+      "name": "DataModelObject",
+      "suffix": "json",
+      "directoryName": "dataModelObjects",
+      "inFolder": false,
+      "strictDirectoryName": true,
+      "strategies": {
+        "adapter": "d360",
+        "transformer": "d360"
+      }
+    },
+    "datalakeobject": {
+      "id": "datalakeobject",
+      "name": "DataLakeObject",
+      "suffix": "json",
+      "directoryName": "dataLakeObjects",
+      "inFolder": false,
+      "strictDirectoryName": true,
+      "strategies": {
+        "adapter": "d360",
+        "transformer": "d360"
+      }
+    },
+    "dataspacemember": {
+      "id": "dataspacemember",
+      "name": "DataspaceMember",
+      "suffix": "json",
+      "directoryName": "dataspaceMembers",
+      "inFolder": false,
+      "excludeFromManifest": true,
+      "strictDirectoryName": true,
+      "strategies": {
+        "adapter": "d360",
+        "transformer": "d360"
+      }
+    },
+    "datamodelobjectmapping": {
+      "id": "datamodelobjectmapping",
+      "name": "DataModelObjectMapping",
+      "suffix": "json",
+      "directoryName": "dataModelObjectMappings",
+      "inFolder": false,
+      "excludeFromManifest": true,
+      "strictDirectoryName": true,
+      "strategies": {
+        "adapter": "d360",
+        "transformer": "d360"
+      }
+    },
+    "secondaryindex": {
+      "id": "secondaryindex",
+      "name": "SecondaryIndex",
+      "suffix": "json",
+      "directoryName": "secondaryIndexes",
+      "inFolder": false,
+      "excludeFromManifest": true,
+      "strictDirectoryName": true,
+      "strategies": {
+        "adapter": "d360",
+        "transformer": "d360"
+      }
+    },
+    "datamodelobjectrelationship": {
+      "id": "datamodelobjectrelationship",
+      "name": "DataModelObjectRelationship",
+      "suffix": "json",
+      "directoryName": "dataModelObjectRelationships",
+      "inFolder": false,
+      "excludeFromManifest": true,
+      "strictDirectoryName": true,
+      "strategies": {
+        "adapter": "d360",
+        "transformer": "d360"
+      }
+    },
+    "datastream": {
+      "id": "datastream",
+      "name": "DataStream",
+      "suffix": "json",
+      "directoryName": "dataStreams",
+      "inFolder": false,
+      "strictDirectoryName": true,
+      "strategies": {
+        "adapter": "d360",
+        "transformer": "d360"
+      }
+    },
+    "dataconnection": {
+      "id": "dataconnection",
+      "name": "DataConnection",
+      "suffix": "json",
+      "directoryName": "dataConnections",
+      "inFolder": false,
+      "strictDirectoryName": true,
+      "strategies": {
+        "adapter": "d360",
+        "transformer": "d360"
+      }
+    },
+    "datatransform": {
+      "id": "datatransform",
+      "name": "DataTransform",
+      "suffix": "json",
+      "directoryName": "dataTransforms",
+      "inFolder": false,
+      "strictDirectoryName": true,
+      "strategies": {
+        "adapter": "d360",
+        "transformer": "d360"
+      }
+    },
+    "activationtarget": {
+      "id": "activationtarget",
+      "name": "ActivationTarget",
+      "suffix": "json",
+      "directoryName": "activationTargets",
+      "inFolder": false,
+      "strictDirectoryName": true,
+      "strategies": {
+        "adapter": "d360",
+        "transformer": "d360"
+      }
+    },
+    "dataaction": {
+      "id": "dataaction",
+      "name": "DataAction",
+      "suffix": "json",
+      "directoryName": "dataActions",
+      "inFolder": false,
+      "strictDirectoryName": true,
+      "strategies": {
+        "adapter": "d360",
+        "transformer": "d360"
+      }
+    },
+    "dataactiontarget": {
+      "id": "dataactiontarget",
+      "name": "DataActionTarget",
+      "suffix": "json",
+      "directoryName": "dataActionTargets",
+      "inFolder": false,
+      "strictDirectoryName": true,
+      "strategies": {
+        "adapter": "d360",
+        "transformer": "d360"
+      }
+    },
+    "datagraph": {
+      "id": "datagraph",
+      "name": "DataGraph",
+      "suffix": "json",
+      "directoryName": "dataGraphs",
+      "inFolder": false,
+      "strictDirectoryName": true,
+      "strategies": {
+        "adapter": "d360",
+        "transformer": "d360"
+      }
+    },
+    "identityresolution": {
+      "id": "identityresolution",
+      "name": "IdentityResolution",
+      "suffix": "json",
+      "directoryName": "identityResolutions",
+      "inFolder": false,
+      "strictDirectoryName": true,
+      "strategies": {
+        "adapter": "d360",
+        "transformer": "d360"
+      }
+    },
+    "marketsegment": {
+      "id": "marketsegment",
+      "name": "MarketSegment",
+      "suffix": "json",
+      "directoryName": "marketSegments",
+      "inFolder": false,
+      "strictDirectoryName": true,
+      "strategies": {
+        "adapter": "d360",
+        "transformer": "d360"
+      }
+    },
+    "marketsegmentactivation": {
+      "id": "marketsegmentactivation",
+      "name": "MarketSegmentActivation",
+      "suffix": "json",
+      "directoryName": "marketSegmentActivations",
+      "inFolder": false,
+      "strictDirectoryName": true,
+      "strategies": {
+        "adapter": "d360",
+        "transformer": "d360"
+      }
+    },
+    "ntfcndefinition": {
+      "directoryName": "notificationDefinitions",
+      "id": "ntfcndefinition",
+      "inFolder": false,
+      "name": "NtfcnDefinition",
+      "strictDirectoryName": false,
+      "suffix": "notificationDefinition"
+    },
+    "computeapp": {
+      "directoryName": "computeApps",
+      "id": "computeapp",
+      "inFolder": false,
+      "name": "ComputeApp",
+      "strategies": {
+        "adapter": "computeApp",
+        "transformer": "computeApp",
+        "transport": "computeApp"
+      },
+      "strictDirectoryName": true,
+      "suffix": "computeApp"
+    },
     "extlclntappattestsettings": {
       "id": "extlclntappattestsettings",
       "name": "ExtlClntAppAttestSettings",
@@ -5490,6 +5777,30 @@
       "suffix": "docProcDefinition",
       "directoryName": "docProcDefinitions",
       "inFolder": false,
+      "strictDirectoryName": false
+    },
+    "engagementchanneltype": {
+      "directoryName": "engagementChannelTypes",
+      "id": "engagementchanneltype",
+      "inFolder": false,
+      "name": "EngagementChannelType",
+      "suffix": "engagementChannelType",
+      "strictDirectoryName": false
+    },
+    "communicationsubscription": {
+      "directoryName": "communicationSubscriptions",
+      "id": "communicationsubscription",
+      "inFolder": false,
+      "name": "CommunicationSubscription",
+      "suffix": "communicationSubscription",
+      "strictDirectoryName": false
+    },
+    "commsubscriptionchanneltype": {
+      "directoryName": "commSubscriptionChannelTypes",
+      "id": "commsubscriptionchanneltype",
+      "inFolder": false,
+      "name": "CommSubscriptionChannelType",
+      "suffix": "commSubscriptionChannelType",
       "strictDirectoryName": false
     }
   }

@@ -5,7 +5,7 @@
 //! members and alternatives of the declarations they extend. Nothing after the merge tells an
 //! addition from a declaration.
 
-use super::resolution::{DeclarationId, InputFile, Program};
+use super::resolution::{DeclarationId, InputFile, MergedInput, Program};
 use super::typescript::{Declared, Definition, Member, ParsedFile, Scope, TsKind, TsType};
 use super::GenerationError;
 use crate::schema_additions::{AddedType, Element, NumericKind, SchemaAdditions};
@@ -110,7 +110,7 @@ pub enum AdditionsError {
     },
 }
 
-/// Merges `additions` into `program`.
+/// Merges `additions` into `program`, as the declarations of the input `input`.
 ///
 /// An enumeration whose name a declaration gives to an alias of `string` replaces that alias,
 /// so every field the alias typed is typed by the enumeration.
@@ -120,12 +120,17 @@ pub enum AdditionsError {
 pub(super) fn merge(
     mut program: Program,
     additions: &SchemaAdditions,
+    input: MergedInput,
 ) -> Result<Program, GenerationError> {
-    merge_into(&mut program, additions)?;
+    merge_into(&mut program, additions, input)?;
     Ok(program)
 }
 
-fn merge_into(program: &mut Program, additions: &SchemaAdditions) -> Result<(), GenerationError> {
+fn merge_into(
+    program: &mut Program,
+    additions: &SchemaAdditions,
+    input: MergedInput,
+) -> Result<(), GenerationError> {
     let replaced = replace_string_aliases(program, additions)?;
     let added: BTreeSet<&str> = additions
         .types
@@ -243,6 +248,7 @@ fn merge_into(program: &mut Program, additions: &SchemaAdditions) -> Result<(), 
             scope,
         },
         bound: declared,
+        merged_from: Some(input),
     });
     Ok(())
 }

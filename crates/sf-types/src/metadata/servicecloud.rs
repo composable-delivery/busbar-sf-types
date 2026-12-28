@@ -5,6 +5,7 @@
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-casesubjectparticle.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct CaseSubjectParticle {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -259,6 +260,7 @@ impl crate::descriptor::Described for CaseSubjectParticleType {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-choicelist.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ChoiceList {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -417,6 +419,7 @@ impl crate::component::MetadataType for ChoiceList {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ChoiceListValue {
     #[serde(rename = "embeddedServiceCustomLabels", default)]
     pub embedded_service_custom_labels: Vec<crate::common::EmbeddedServiceCustomLabel>,
@@ -568,6 +571,7 @@ impl crate::descriptor::Described for ChoiceListValue {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct EmbdMsgChannelInvitationCondition {
     #[serde(rename = "conditionType")]
     pub condition_type: EswInvitationConditionResource,
@@ -749,6 +753,7 @@ impl crate::descriptor::Described for EmbdMsgChannelInvitationCondition {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct EmbeddedServiceAppointmentSettings {
     #[serde(
         rename = "appointmentConfirmImg",
@@ -1023,6 +1028,7 @@ impl crate::descriptor::Described for EmbeddedServiceAuthMethod {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-embeddedservicebranding.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct EmbeddedServiceBranding {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -1653,6 +1659,7 @@ impl crate::descriptor::Described for EmbeddedServiceComponentBundleType {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-embeddedserviceconfig.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct EmbeddedServiceConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -2375,6 +2382,7 @@ impl crate::component::MetadataType for EmbeddedServiceConfig {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct EmbeddedServiceCustomComponent {
     #[serde(
         rename = "componentBundleType",
@@ -2754,6 +2762,7 @@ impl crate::descriptor::Described for EmbeddedServiceDeploymentType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct EmbeddedServiceFlow {
     #[serde(rename = "flow", default)]
     pub flow: String,
@@ -2882,6 +2891,7 @@ impl crate::descriptor::Described for EmbeddedServiceFlow {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-embeddedserviceflowconfig.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct EmbeddedServiceFlowConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -3061,6 +3071,7 @@ impl crate::descriptor::Described for EmbeddedServiceFlowType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct EmbeddedServiceForm {
     #[serde(
         rename = "displayContext",
@@ -3293,6 +3304,7 @@ impl crate::descriptor::Described for EmbeddedServiceFormDisplayContext {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct EmbeddedServiceFormField {
     #[serde(
         rename = "choiceList",
@@ -3715,6 +3727,7 @@ impl crate::descriptor::Described for EmbeddedServiceFormType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct EmbeddedServiceLayout {
     #[serde(rename = "embeddedServiceLayoutRules", default)]
     pub embedded_service_layout_rules: Vec<EmbeddedServiceLayoutRule>,
@@ -3849,6 +3862,7 @@ impl crate::descriptor::Described for EmbeddedServiceLayout {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct EmbeddedServiceLayoutRule {
     #[serde(rename = "appointmentStatus", default)]
     pub appointment_status: String,
@@ -3981,6 +3995,7 @@ impl crate::descriptor::Described for EmbeddedServiceLayoutType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct EmbeddedServiceMessagingChannel {
     #[serde(
         rename = "businessHours",
@@ -4589,6 +4604,7 @@ impl crate::descriptor::Described for EmbeddedServiceMessagingChannel {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-entitlementprocess.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct EntitlementProcess {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -5153,6 +5169,7 @@ impl crate::component::MetadataType for EntitlementProcess {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct EntitlementProcessMilestoneItem {
     #[serde(
         rename = "agreementType",
@@ -5654,6 +5671,7 @@ impl crate::descriptor::Described for EntitlementProcessMilestoneItem {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct EntitlementProcessMilestoneTimeTrigger {
     #[serde(rename = "actions", default)]
     pub actions: Vec<crate::common::WorkflowActionReference>,
@@ -5797,6 +5815,7 @@ impl crate::descriptor::Described for EntitlementProcessMilestoneTimeTrigger {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct EntitlementRule {
     #[serde(
         rename = "criteriaBooleanFilter",
@@ -5964,6 +5983,7 @@ impl crate::descriptor::Described for EntitlementRule {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-entitlementtemplate.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct EntitlementTemplate {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -6386,6 +6406,7 @@ impl crate::descriptor::Described for EswInvitationConditionResource {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-livechatsensitivedatarule.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct LiveChatSensitiveDataRule {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -6763,6 +6784,7 @@ impl crate::descriptor::Described for MessagingChannelParameterType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct MilestoneCompletionCriteria {
     #[serde(
         rename = "criteriaBooleanFilter",
@@ -6971,6 +6993,7 @@ impl crate::descriptor::Described for MilestoneCompletionCriteria {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct MilestonePauseCriteria {
     #[serde(
         rename = "criteriaBooleanFilter",
@@ -7184,6 +7207,7 @@ impl crate::descriptor::Described for MilestoneTimeUnits {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-milestonetype.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct MilestoneType {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,

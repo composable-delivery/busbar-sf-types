@@ -73,6 +73,8 @@ struct Parser {
 
 /// The parser of the type `T` with the descriptor of `T`; the generated table holds one for
 /// each enabled type.
+// With no type's feature enabled the table is empty and nothing calls this.
+#[allow(dead_code)]
 fn entry<T: MetadataType + fmt::Debug>() -> (Parser, &'static TypeDescriptor) {
     fn parse<T: MetadataType + fmt::Debug>(
         xml: &str,
@@ -324,7 +326,9 @@ pub fn parse_component(
 ///
 /// This is [`Document::read`] for the type that a string names, as [`parse_component`] is
 /// [`XmlSerializable::from_metadata_xml`]: the text of the document is scanned once for the
-/// check [`parse_component`] makes, under the [`Limits`] the document was parsed under.
+/// check [`parse_component`] makes, under the [`Limits`] the document was parsed under. One
+/// result differs: a root element of another name is [`ParseComponentError::Xml`] here and
+/// [`ParseComponentError::Undeclared`] from [`parse_component`].
 ///
 /// # Errors
 ///

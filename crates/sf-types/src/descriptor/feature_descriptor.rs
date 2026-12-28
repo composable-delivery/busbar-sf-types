@@ -5,7 +5,7 @@ use serde::Serialize;
 /// The description of one entry of the crate's Cargo `[features]` table: its name, the
 /// features it enables, and whether this build enabled it.
 ///
-/// The table is written by the generator. Each module (see [`ModuleDescriptor`]) has a
+/// A [`Catalog`](super::Catalog) lists the entries the generator writes. Each module (see [`ModuleDescriptor`]) has a
 /// feature, which enables `common` and the features of the modules its types refer to.
 /// Because nested types and enums are placed beside the components that use them, a category
 /// feature enables another only where one of its components, or one of its types that no

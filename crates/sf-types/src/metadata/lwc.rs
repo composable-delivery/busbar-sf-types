@@ -73,6 +73,7 @@ impl crate::descriptor::Described for AuraBundleType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AuraDefinition {
     #[serde(rename = "defType", default)]
     pub def_type: String,
@@ -172,6 +173,7 @@ impl crate::descriptor::Described for AuraDefinition {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-auradefinitionbundle.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AuraDefinitionBundle {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -673,6 +675,7 @@ impl crate::component::MetadataType for AuraDefinitionBundle {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AuraDefinitions {
     #[serde(rename = "auraDefinition", default)]
     pub aura_definition: Vec<AuraDefinition>,
@@ -745,6 +748,7 @@ impl crate::descriptor::Described for AuraDefinitions {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct Capabilities {
     #[serde(rename = "capability", default)]
     pub capability: Vec<String>,
@@ -820,6 +824,7 @@ impl crate::descriptor::Described for Capabilities {
 /// The XML attributes of the element are the fields named `@fqn`. One serde name serves XML and JSON, so a JSON key for an attribute begins with `@`.
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct LightningComponentBundle {
     #[serde(rename = "@fqn", default, skip_serializing_if = "Option::is_none")]
     pub fqn: Option<String>,
@@ -1232,6 +1237,7 @@ impl crate::component::MetadataType for LightningComponentBundle {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-lightningexperiencetheme.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct LightningExperienceTheme {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -1498,6 +1504,7 @@ impl crate::component::MetadataType for LightningExperienceTheme {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-lightningmessagechannel.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct LightningMessageChannel {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -1692,6 +1699,7 @@ impl crate::component::MetadataType for LightningMessageChannel {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct LightningMessageField {
     #[serde(
         rename = "description",
@@ -1796,6 +1804,7 @@ impl crate::descriptor::Described for LightningMessageField {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-lightningonboardingconfig.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct LightningOnboardingConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -2076,6 +2085,7 @@ impl crate::component::MetadataType for LightningOnboardingConfig {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct LwcResource {
     #[serde(rename = "filePath", default)]
     pub file_path: String,
@@ -2172,6 +2182,7 @@ impl crate::descriptor::Described for LwcResource {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct LwcResources {
     #[serde(rename = "lwcResource", default)]
     pub lwc_resource: Vec<LwcResource>,
@@ -2245,6 +2256,7 @@ impl crate::descriptor::Described for LwcResources {
 /// The XML attributes of the element are the fields named `@targets`. One serde name serves XML and JSON, so a JSON key for an attribute begins with `@`.
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct TargetConfig {
     #[serde(rename = "@targets", default)]
     pub targets: String,
@@ -2394,6 +2406,7 @@ impl crate::descriptor::Described for TargetConfig {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct TargetConfigObjects {
     #[serde(rename = "object", default)]
     pub object: Vec<String>,
@@ -2463,6 +2476,7 @@ impl crate::descriptor::Described for TargetConfigObjects {
 /// The XML attributes of the element are the fields named `@datasource`, `@default`, `@description`, `@label`, `@min`, `@name`, `@type`. One serde name serves XML and JSON, so a JSON key for an attribute begins with `@`.
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct TargetConfigProperty {
     #[serde(
         rename = "@datasource",
@@ -2695,6 +2709,7 @@ impl crate::descriptor::Described for TargetConfigProperty {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct TargetConfigs {
     #[serde(rename = "targetConfig", default)]
     pub target_config: Vec<TargetConfig>,
@@ -2767,6 +2782,7 @@ impl crate::descriptor::Described for TargetConfigs {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct Targets {
     #[serde(rename = "target", default)]
     pub target: Vec<String>,

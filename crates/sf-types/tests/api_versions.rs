@@ -162,9 +162,13 @@ const FLOW: &str = r#"<?xml version="1.0" encoding="UTF-8"?>
 </Flow>"#;
 
 /// The account settings of the org retrieved at 68.0, a file of the checkout of
-/// sf-metadata-fixtures under `tests/fixtures`. When it is absent this file does not compile;
-/// `git submodule update --init` fetches the checkout.
-const ACCOUNT_SETTINGS: &str = include_str!("fixtures/retrieved/68.0/settings/Account.settings");
+/// sf-metadata-fixtures under `tests/fixtures`, which the published package leaves out. A test
+/// that reads it fails when it is absent; `git submodule update --init` fetches the checkout.
+static ACCOUNT_SETTINGS: std::sync::LazyLock<String> = std::sync::LazyLock::new(|| {
+    let file = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("tests/fixtures/retrieved/68.0/settings/Account.settings");
+    std::fs::read_to_string(&file).unwrap_or_else(|e| panic!("{}: {e}", file.display()))
+});
 
 #[test]
 fn a_version_is_its_major_number_written_with_point_zero() {
@@ -355,8 +359,8 @@ fn a_settings_document_of_a_type_with_no_evidence_is_accepted_at_the_earliest_ve
     assert_eq!(settings.kind(), TypeKind::Settings);
     assert_eq!(settings.versions(), None);
     for version in SUPPORTED {
-        assert_eq!(elements(settings, version, ACCOUNT_SETTINGS), []);
-        parse_component_at("AccountSettings", version, ACCOUNT_SETTINGS)
+        assert_eq!(elements(settings, version, ACCOUNT_SETTINGS.as_str()), []);
+        parse_component_at("AccountSettings", version, ACCOUNT_SETTINGS.as_str())
             .unwrap_or_else(|error| panic!("{version}: {error}"));
     }
 }
@@ -961,7 +965,7 @@ fn the_committed_version_table_names_only_generated_types_and_their_members() {
         };
         assert!(owners.iter().any(holds), "{entry:?}: not in the types");
     }
-    assert_eq!(counts.get("types"), Some(&80));
+    assert_eq!(counts.get("types"), Some(&79));
     // The history names 213 fields: 4 are former fields, and 7 are of a type whose generated
     // struct lacks them, which the generator lists in its summary.
     assert_eq!(counts.get("FIELDS"), Some(&202));

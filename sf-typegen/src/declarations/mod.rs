@@ -15,10 +15,12 @@
 
 mod additions;
 mod constructors;
+mod declaration_facts;
 mod declared;
 mod declared_records;
 mod descriptor;
 mod deserialize;
+mod documentation_table;
 mod documents;
 mod emit;
 mod features;
@@ -34,6 +36,8 @@ mod placement;
 mod report;
 mod requirement_table;
 mod resolution;
+mod secret_fields;
+mod settings_table;
 mod source;
 mod sources;
 mod tables;
@@ -42,6 +46,10 @@ mod typescript;
 mod versions;
 
 pub use additions::AdditionsError;
+pub use declaration_facts::{
+    Change, DeclarationFacts, DeclarationFactsError, Declarer, FieldRow, InputKind, InputRow,
+    OmissionBasis, PackageManifestError, RevisionRow, TypeRow, GENERATOR_INPUT,
+};
 pub use declared::{DeclaredField, DeclaredSchema, DeclaredStruct, DeclaredTarget};
 pub use descriptor::{
     FieldDescriptor, FieldTarget, ListSemantics, ModuleDescriptor, Multiplicity,
@@ -61,7 +69,11 @@ pub use report::{
     CycleExclusion, DocumentType, RequirementsReport, SharedRustName, UnparsedChild,
     UnparsedReason, UnresolvedField, UnresolvedReason,
 };
-pub use source::{DeclarationSource, PackageName, PackageNameError, SourceFiles};
+pub use settings_table::SettingsListingError;
+pub use source::{
+    DeclarationSource, PackageName, PackageNameError, RepositoryPath, RepositoryPathError,
+    RepositoryPathFault, SourceFiles,
+};
 pub use sources::{DeclarationSources, DuplicatePackageError};
 pub use text_kinds::{TextKindEntry, TextKindsError, TextKindsFile, TextKindsReadError};
 pub use versions::SupportedVersionsError;

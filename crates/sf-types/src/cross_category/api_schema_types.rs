@@ -2,6 +2,7 @@
 //! A type whose contents span categories, with the types only it uses.
 #[derive(Debug, Clone, PartialEq, serde::Serialize)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ApiSchemaTypes {
     #[serde(rename = "DeployExtensionStatus")]
     pub deploy_extension_status: crate::metadata::metadata_api::DeployExtensionStatus,

@@ -2,6 +2,7 @@
 //! Next Best Action, Recommendations, Strategy Builder.
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct IfExpression {
     #[serde(rename = "childName", default)]
     pub child_name: String,
@@ -98,6 +99,7 @@ impl crate::descriptor::Described for IfExpression {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct MapExpression {
     #[serde(rename = "expression", default)]
     pub expression: String,
@@ -315,6 +317,7 @@ impl crate::descriptor::Described for RecommendationConditionOperator {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct RecommendationConditionValue {
     #[serde(rename = "type")]
     pub r#type: RecommendationConditionValueType,
@@ -489,6 +492,7 @@ impl crate::descriptor::Described for RecommendationConditionValueType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct RecommendationLoadCondition {
     #[serde(rename = "field", default)]
     pub field: String,
@@ -617,6 +621,7 @@ impl crate::descriptor::Described for RecommendationLoadCondition {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-recommendationstrategy.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct RecommendationStrategy {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -1107,6 +1112,7 @@ impl crate::component::MetadataType for RecommendationStrategy {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct StrategyAction {
     #[serde(rename = "action", default)]
     pub action: String,
@@ -1307,6 +1313,7 @@ impl crate::descriptor::Described for StrategyAction {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct StrategyActionArg {
     #[serde(rename = "name", default)]
     pub name: String,
@@ -1403,6 +1410,7 @@ impl crate::descriptor::Described for StrategyActionArg {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct StrategyNodeAiLoad {
     #[serde(rename = "childNode", default)]
     pub child_node: Vec<String>,
@@ -1752,6 +1760,7 @@ impl crate::descriptor::Described for StrategyNodeAiLoad {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct StrategyNodeAiSort {
     #[serde(rename = "childNode", default)]
     pub child_node: Vec<String>,
@@ -1932,6 +1941,7 @@ impl crate::descriptor::Described for StrategyNodeAiSort {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct StrategyNodeBase {
     #[serde(rename = "childNode", default)]
     pub child_node: Vec<String>,
@@ -2082,6 +2092,7 @@ impl crate::descriptor::Described for StrategyNodeBase {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct StrategyNodeExclusive {
     #[serde(rename = "childNode", default)]
     pub child_node: Vec<String>,
@@ -2262,6 +2273,7 @@ impl crate::descriptor::Described for StrategyNodeExclusive {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct StrategyNodeFilter {
     #[serde(rename = "childNode", default)]
     pub child_node: Vec<String>,
@@ -2471,6 +2483,7 @@ impl crate::descriptor::Described for StrategyNodeFilter {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct StrategyNodeIf {
     #[serde(rename = "childNode", default)]
     pub child_node: Vec<String>,
@@ -2715,6 +2728,7 @@ impl crate::descriptor::Described for StrategyNodeIf {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct StrategyNodeInvocableAction {
     #[serde(rename = "childNode", default)]
     pub child_node: Vec<String>,
@@ -3005,6 +3019,7 @@ impl crate::descriptor::Described for StrategyNodeInvocableAction {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct StrategyNodeInvocableActionArg {
     #[serde(rename = "name", default)]
     pub name: String,
@@ -3102,6 +3117,7 @@ impl crate::descriptor::Described for StrategyNodeInvocableActionArg {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct StrategyNodeMap {
     #[serde(rename = "childNode", default)]
     pub child_node: Vec<String>,
@@ -3314,6 +3330,7 @@ impl crate::descriptor::Described for StrategyNodeMap {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct StrategyNodeRecommendationLimit {
     #[serde(rename = "childNode", default)]
     pub child_node: Vec<String>,
@@ -3589,6 +3606,7 @@ impl crate::descriptor::Described for StrategyNodeRecommendationLimit {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct StrategyNodeRecommendationLoad {
     #[serde(rename = "childNode", default)]
     pub child_node: Vec<String>,
@@ -3881,6 +3899,7 @@ impl crate::descriptor::Described for StrategyNodeRecommendationLoad {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct StrategyNodeSort {
     #[serde(rename = "childNode", default)]
     pub child_node: Vec<String>,
@@ -4090,6 +4109,7 @@ impl crate::descriptor::Described for StrategyNodeSort {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct StrategyNodeSortField {
     #[serde(rename = "name", default)]
     pub name: String,
@@ -4222,6 +4242,7 @@ impl crate::descriptor::Described for StrategyNodeSortField {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct StrategyNodeUnion {
     #[serde(rename = "childNode", default)]
     pub child_node: Vec<String>,
@@ -4401,6 +4422,7 @@ impl crate::descriptor::Described for StrategyNodeUnion {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct StrategyNodeUnionBase {
     #[serde(rename = "childNode", default)]
     pub child_node: Vec<String>,

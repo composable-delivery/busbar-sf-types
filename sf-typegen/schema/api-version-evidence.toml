@@ -1,0 +1,17 @@
+# What a retrieve of an org holds at an API version although the describe replies behind
+# api-versions.json show it absent there. A retrieve is the stronger evidence: the generator
+# widens the range of each entry to include its version, and every version between.
+#
+# Maintained by hand. An entry names a `type`, the `version` of the retrieve and, for a field
+# of the type, a `field`. Every entry is backed by a document of the retrieve at that version
+# under crates/sf-types/tests/fixtures/retrieved, which a test of the generator checks. It
+# names no document, so this file names no component of any org. The generator refuses an
+# entry that the history does not show absent at its version.
+
+[[declared]]
+type = "PrivacySettings"
+version = "66.0"
+
+[[declared]]
+type = "PrivacySettings"
+version = "67.0"

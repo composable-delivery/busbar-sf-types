@@ -291,6 +291,7 @@ impl crate::descriptor::Described for DMItemFilterOperator {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-datamapperdefinition.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DataMapperDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -1708,6 +1709,7 @@ impl crate::component::MetadataType for DataMapperDefinition {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DataMapperDefinitionItem {
     #[serde(rename = "dataMapperDefItemName", default)]
     pub data_mapper_def_item_name: String,
@@ -2856,6 +2858,7 @@ impl crate::descriptor::Described for DataMapperType {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-flexcarddefinition.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlexcardDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -3430,6 +3433,7 @@ impl crate::component::MetadataType for FlexcardDefinition {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlexcardPropertySetConfig {
     #[serde(
         rename = "accessibilityToggle",
@@ -3815,6 +3819,7 @@ impl crate::descriptor::Described for FlexcardPropertySetConfig {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct FlexcardStatePropertySetConfig {
     #[serde(rename = "actions", default, skip_serializing_if = "Option::is_none")]
     pub actions: Option<String>,
@@ -4299,6 +4304,7 @@ impl crate::descriptor::Described for FlexcardType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct IntegrationProcdDefElmnt {
     #[serde(
         rename = "description",
@@ -4667,6 +4673,7 @@ impl crate::descriptor::Described for IntegrationProcdDefElmnt {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-integrationprocddefinition.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct IntegrationProcdDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -5365,6 +5372,7 @@ impl crate::component::MetadataType for IntegrationProcdDefinition {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct IntegrationProcedureElementPropertySetConfig {
     #[serde(
         rename = "actionMessage",
@@ -7288,6 +7296,7 @@ impl crate::descriptor::Described for IntegrationProcedureElementPropertySetConf
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct IntegrationProcedurePropertySetConfig {
     #[serde(
         rename = "additionalChainableResponse",

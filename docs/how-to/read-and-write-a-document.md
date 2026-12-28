@@ -20,26 +20,20 @@ The page of a type on [docs.rs](https://docs.rs/busbar-sf-types) states its feat
 
 ## Read, change and write
 
+<!-- example: crates/sf-types/examples/typed_xml_documents.rs#read-change-write -->
 ```rust
-use busbar_sf_types::metadata::apex::{ApexClass, ApexCodeUnitStatus};
-use busbar_sf_types::traits::XmlSerializable;
-
-fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let xml = r#"<?xml version="1.0" encoding="UTF-8"?>
-<ApexClass xmlns="http://soap.sforce.com/2006/04/metadata">
-    <apiVersion>66.0</apiVersion>
-    <status>Active</status>
-</ApexClass>"#;
+/// Reads an `ApexClass` document, marks the class inactive and writes a new document.
+fn deactivate(xml: &str) -> Result<String, busbar_sf_types::traits::XmlError> {
+    use busbar_sf_types::metadata::apex::{ApexClass, ApexCodeUnitStatus};
+    use busbar_sf_types::traits::XmlSerializable;
 
     let mut class = ApexClass::from_metadata_xml(xml)?;
-    assert_eq!(class.status, Some(ApexCodeUnitStatus::Active));
-
     class.status = Some(ApexCodeUnitStatus::Inactive);
-    let written = class.to_metadata_xml()?;
-    assert!(written.contains("<status>Inactive</status>"));
-    Ok(())
+    class.to_metadata_xml()
 }
 ```
+
+`deactivate` returns a new document. Every other field of the class reads back from it as it was read. The whole program, which reads a retrieved class of the repository's fixtures, is [`typed_xml_documents.rs`](https://github.com/composable-delivery/busbar-sf-types/blob/main/crates/sf-types/examples/typed_xml_documents.rs).
 
 `from_metadata_xml` and `to_metadata_xml` are functions of `traits::XmlSerializable`. Import the trait, or import `busbar_sf_types::prelude::*`, which exports the traits and every enabled type.
 
@@ -47,28 +41,33 @@ A type whose name no other generated type has is also exported at the crate root
 
 ## What a read refuses
 
-`from_metadata_xml` scans the text once and reads it only when the scan finds nothing. A document that holds what the type does not declare is refused with the variant of `XmlError` that holds the findings:
+`from_metadata_xml` scans the text once and reads it only when the scan finds nothing. A document that holds what the type does not declare is refused with the variant of `XmlError` that holds the findings. Strict reads are deliberate, and there is no lenient mode. Retrieve at an API version the types support, 66.0 to 68.0; orgs on newer releases still serve those versions.
 
 | Variant of `XmlError` | The document holds |
 |---|---|
-| `Undeclared` | an element that is not a field of its parent's type, or a root element whose local name is not the type's `XML_ROOT_ELEMENT` |
+| `Undeclared` | an element or attribute that is not a field of its parent's type, or a root element whose local name is not the type's `XML_ROOT_ELEMENT` |
 | `UndeclaredValues` | no such element, and an element whose text is not a value of the enum its field holds |
 | `NilRequired` | neither, and an element that states `xsi:nil="true"` in a field that cannot be without a value |
 
+<!-- example: crates/sf-types/examples/typed_xml_documents.rs#refused-read -->
 ```rust
-use busbar_sf_types::metadata::apex::ApexClass;
-use busbar_sf_types::traits::{XmlError, XmlSerializable};
+/// Returns the path of every element or attribute that `ApexClass` does not declare. Every
+/// other refusal is returned as the error it is.
+fn undeclared_paths(xml: &str) -> Result<Vec<String>, busbar_sf_types::traits::XmlError> {
+    use busbar_sf_types::metadata::apex::ApexClass;
+    use busbar_sf_types::traits::{XmlError, XmlSerializable};
 
-let xml = r#"<ApexClass xmlns="http://soap.sforce.com/2006/04/metadata">
-    <apiVersion>66.0</apiVersion>
-    <notAField>1</notAField>
-</ApexClass>"#;
-
-let Err(XmlError::Undeclared(elements)) = ApexClass::from_metadata_xml(xml) else {
-    panic!("ApexClass declares no notAField");
-};
-assert_eq!(elements[0].path(), "ApexClass/notAField");
+    match ApexClass::from_metadata_xml(xml) {
+        Ok(_) => Ok(Vec::new()),
+        Err(XmlError::Undeclared(found)) => {
+            Ok(found.iter().map(|one| one.path().to_owned()).collect())
+        }
+        Err(other) => Err(other),
+    }
+}
 ```
+
+For a document with `<packageName>` in its `<ApexClass>` root, `undeclared_paths` returns `ApexClass/packageName`. An empty list means the document was read. A document refused for another reason, such as an undeclared enum value or malformed XML, is an error, not an empty list.
 
 An element the types do not declare in a document an org returned is a defect of the generated types. The functions of `descriptor` list every finding of a document without reading it: see [Report what a document holds that its type does not declare](./parse-by-type-name.md#report-what-a-document-holds-that-its-type-does-not-declare).
 
@@ -83,7 +82,7 @@ An element the types do not declare in a document an org returned is a defect of
 
 The items of a list may have other elements between them. A read takes them as one list, in the order they have in the document, and reads the elements between them in the same pass, so what lies between two items is not limited.
 
-To read a text under other limits, parse it with `Document::parse_within` and read the type with `Document::read`, which makes the same checks. See [Change a document and keep the rest as written](./change-a-document.md).
+To read a text under other limits, parse it with `Document::parse_within` and read the type with `Document::read`. It makes the same checks, except that a root element of another name is `XmlError::Deserialize`, not `Undeclared`, and that it follows at most 128 open elements (`descriptor::UNDECLARED_MAX_DEPTH`) whatever the limits allow. See [Change a document and keep the rest as written](./change-a-document.md).
 
 ## What a write produces
 

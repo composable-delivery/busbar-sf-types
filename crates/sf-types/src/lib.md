@@ -39,6 +39,8 @@ not declare, or `xsi:nil` on an element whose field needs a value: the
 [`XmlError`](traits::XmlError) lists the path of each. The functions of [`descriptor`] list
 the same findings without reading the document.
 
+Strict reads are deliberate, and there is no lenient mode. Retrieve at an API version the types support, 66.0 to 68.0; orgs on newer releases still serve those versions.
+
 A typed write is a new document: it does not keep the order of the elements, the comments
 or the empty elements of the text that was read. To change a document and keep the rest of
 it as written, hold it as a [`Document`](document::Document), which accepts any well-formed
@@ -77,10 +79,10 @@ each is formatted; `canonical` is the module.
 | [`packaging`] | Tooling API records and requests of packaging | `packaging` |
 | [`cross_category`] | One module for each type whose contents span categories | the features of the categories it spans |
 | `common` | The types that two or more categories use | `common`, a default feature that every category feature enables |
-| [`traits`], [`component`] | The traits the generated types implement: reading and writing XML and JSON, and the name, directory and suffix of a component | always |
+| [`traits`], [`component`] | The traits the generated types implement: reading and writing XML and JSON, and a component's name, root element and `api_name()`; its directory and suffix are in `registry` | always |
 | [`document`] | [`Document`](document::Document), a metadata document held as a lossless tree, and the limits a text is read under | always |
 | `dyn_component` | Parsing, checking and updating a document as the type a string names | `dyn-component` |
-| [`descriptor`] | The name, kind, module, feature and fields of each generated type as static data, the [`catalog`](descriptor::catalog) of all of them, and the checks of a document against a type | always; the API versions of a type, field or enum value with `api-versions`; the scratch org requirements of a component with `scratch-org-requirements`; `OrgSupport`, the types an org's `describeMetadata` result and list of settings components declare, with `metadata_api` and `registry` |
+| [`descriptor`] | The name, kind, module, feature and fields of each generated type as static data, the [`catalog`](descriptor::catalog) of all of them, the checks of a document against a type, and [`settings_types`](descriptor::settings_types), every generated settings type as a [`SettingsListing`](descriptor::SettingsListing) whatever features are enabled, with [`settings_type`](descriptor::settings_type) to find one by name | always; the API versions of a type, field or enum value with `api-versions`; the scratch org requirements of a component with `scratch-org-requirements`; the input that declared a type, field or enum value with `declaration-sources`; the page that documents a type with `documentation-links`; `OrgSupport`, the types an org's `describeMetadata` result and list of settings components declare, with `metadata_api` and `registry` |
 | `registry` | The metadata types of Salesforce's source-deploy-retrieve registry: names, directories, suffixes, child types | `registry` |
 | `canonical` | The canonical form of a document read against its type, its BLAKE3 digests, and the comparison of two documents by them | `canonical` |
 | [`sobjects`] | Typed records of standard objects, and the facts of each field | the vocabulary always; each object with its `sobject-…` feature |
@@ -108,24 +110,33 @@ busbar-sf-types = { version = "0.0.2", features = ["apex", "objects", "dyn-compo
 
 | Feature | Enables |
 |---|---|
-| one for each category, such as `apex`, `objects`, `flows`, `permissions` | The module of that category under [`metadata`], and the features of the categories its types refer to. [`catalog().features()`](descriptor::Catalog::features) lists them all, and each [`TypeDescriptor`](descriptor::TypeDescriptor) names its own |
+| one for each category, such as `apex`, `objects`, `flows`, `permissions` | The module of that category under [`metadata`], and the features of the categories its types refer to. [`catalog().features()`](descriptor::Catalog::features) lists them, and each [`TypeDescriptor`](descriptor::TypeDescriptor) names its own |
 | `settings`, `scratch-org-settings` | The org settings types an org with no added feature supports; every settings type and the typed `settings` object of a scratch org definition |
 | `packaging` | The Tooling API records and requests of packaging |
-| `full` | Every category, `settings`, `scratch-org-settings`, `packaging`, `api-versions` and `scratch-org-requirements`. It does not enable `dyn-component`, `registry`, `canonical`, `builders`, `schemars`, `text-pattern`, `origin` or any `sobject-…` feature |
-| `dyn-component` | `dyn_component`. It instantiates a deserializer for every enabled document type, which is why `full` leaves it out |
+| `all-types` | Every generated metadata, settings and packaging type category; no capability feature |
+| `all-sobjects` | The ten `sobject-…` record features |
+| `full` | Every feature of the crate |
+| `dyn-component` | `dyn_component`. It instantiates a deserializer for every enabled document type |
 | `registry` | `registry` |
 | `canonical` | `canonical`, and the `blake3` crate it hashes with |
 | `builders` | A `with_<field>` setter for each field of every generated struct except the records of `sobjects`. `new` takes the required fields other than `bool`, in declaration order, and exists for a struct with at most seven of them; a required `bool` starts `false`. A setter of a list or map adds to it |
 | `api-versions` | The API versions in which an org is known to declare a type, a field or an enum value, the constant `SUPPORTED_API_VERSIONS`, and the checks of a document as the API version its package states |
 | `scratch-org-requirements` | The scratch org features and settings that Salesforce's Metadata Coverage Report names for a Metadata API component, and the types an org with no added feature supports: `TypeDescriptor::scratch_org_requirement` and `ScratchOrgRequirements` in [`descriptor`]; a folder type states the requirement of the type it holds |
+| `declaration-sources` | The input of the generator that declared a type, a field or an enum value, and each input that revised a field: `TypeDescriptor::declared_by`, `TypeDescriptor::field_declaration`, `TypeDescriptor::value_declared_by` and `declaration_inputs` in [`descriptor`] |
+| `documentation-links` | The URL of the page of the Metadata API Developer Guide that documents a metadata type: `TypeDescriptor::documentation_url`, `documentation_page_url` and `documentation_guide_title` in [`descriptor`]; with `registry`, also `RegisteredType::documentation_url` |
 | `metadata_api` | The Metadata API's own result types; with `registry`, also `OrgSupport` and `Support` in [`descriptor`] |
-| `schemars` | [`schemars::JsonSchema`](https://docs.rs/schemars) on every generated type, and `schema_registry`, whose `schema_for_type` returns the schema of the enabled type a string names. The documentation on docs.rs is built without this feature, because deriving a schema for every type takes the build past the memory docs.rs allows |
+| `schemars` | [`schemars::JsonSchema`](https://docs.rs/schemars) on the generated types, but not on the two records that hold a secret, `PackageInstallRequest` and `ScratchOrgInfo`, and `schema_registry`, whose `schema_for_type` returns the schema of an enabled metadata, settings or packaging type that a string names. It has none for a record that only `sobjects` declares, whose schema `schemars::schema_for!` derives, and a name such as `ApexClass` gives the metadata type's schema, not the record's. Nor has it one for a `…WithoutSecrets` type. The documentation on docs.rs is built without this feature, because deriving a schema for every type takes the build past the memory docs.rs allows |
 | `text-pattern`, `origin` | The checked values of [`values`] that need the `regex`, `url` and `http` crates |
 | `sobject-…`, such as `sobject-user` | The typed record of one standard object in [`sobjects`] |
-| `deployments`, `package-dev`, `org-shape` and the other bundles | A set of category features for one kind of work; `Cargo.toml` lists what each enables |
+| `deployments`, `package-dev`, `org-shape`, `metadata-etl` and the other bundles | A set of features for one kind of work; `Cargo.toml` lists what each enables |
 
-Compiling every category takes several minutes and several gigabytes of memory. Enable the
-categories a program uses.
+Three features name groups:
+
+- `all-types`: every generated metadata, settings and packaging type category. It enables no capability feature.
+- `all-sobjects`: the ten `sobject-…` record features.
+- `full`: every feature of the crate: `all-types`, `all-sobjects`, every capability feature (`api-versions`, `builders`, `canonical`, `declaration-sources`, `documentation-links`, `dyn-component`, `origin`, `registry`, `schemars`, `scratch-org-requirements`, `text-pattern`) and every use-case bundle.
+
+Enable the categories a program uses. Most programs that need every type want `all-types` plus the capabilities they use. `full` is the most expensive build, mostly because of `schemars`. In one measurement of `cargo check` of the library (dev profile, dependencies partly built, a 12-core Mac with 64 GB of memory), `full` took 93 s and 7.9 GB of peak memory, and `all-types` took 45 s and 3.9 GB.
 
 # Descriptions of the types
 

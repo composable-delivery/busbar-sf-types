@@ -1,0 +1,794 @@
+{
+ "api_version": "68.0",
+ "documents": 6068,
+ "bytes": 100186136,
+ "commit": "5bd436bbd1f5a05fafb80558f8fa650d279201ea",
+ "toolchain": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+ "runner": "local Darwin arm64; Apple M2 Max",
+ "overall": {
+  "document_tree": {
+   "peak_per_byte": 8.915924694410812,
+   "allocs_per_doc": 1943.033289386948
+  },
+  "parse": {
+   "peak_per_byte": 1.074490137038522,
+   "allocs_per_doc": 507.10563612392883
+  },
+  "write": {
+   "peak_per_byte": 2.7431081781614974,
+   "allocs_per_doc": 174.39337508239947
+  }
+ },
+ "by_feature": {
+  "permissions": {
+   "parse": {
+    "peak_per_byte": 0.5471348077029357,
+    "allocs_per_doc": 2959.480503144654
+   },
+   "write": {
+    "peak_per_byte": 2.7838060286701825,
+    "allocs_per_doc": 1098.925786163522
+   }
+  },
+  "objects": {
+   "parse": {
+    "peak_per_byte": 4.356719267606261,
+    "allocs_per_doc": 214.07900101936798
+   },
+   "write": {
+    "peak_per_byte": 2.6068040535279264,
+    "allocs_per_doc": 52.06320081549439
+   }
+  },
+  "layouts": {
+   "parse": {
+    "peak_per_byte": 3.1864919311507873,
+    "allocs_per_doc": 151.65
+   },
+   "write": {
+    "peak_per_byte": 2.2325448360941125,
+    "allocs_per_doc": 45.88461538461539
+   }
+  },
+  "custommetadata": {
+   "parse": {
+    "peak_per_byte": 1.5865986891423611,
+    "allocs_per_doc": 211.45116279069768
+   },
+   "write": {
+    "peak_per_byte": 2.830874152085276,
+    "allocs_per_doc": 72.23255813953489
+   }
+  },
+  "settings": {
+   "parse": {
+    "peak_per_byte": 0.5283567323150884,
+    "allocs_per_doc": 138.94416243654823
+   },
+   "write": {
+    "peak_per_byte": 2.7369940843179794,
+    "allocs_per_doc": 29.82741116751269
+   }
+  },
+  "packaging": {
+   "parse": {
+    "peak_per_byte": 0.9611322088088892,
+    "allocs_per_doc": 3039.5714285714284
+   },
+   "write": {
+    "peak_per_byte": 2.867815204750584,
+    "allocs_per_doc": 53.57142857142857
+   }
+  },
+  "reports": {
+   "parse": {
+    "peak_per_byte": 1.112035769467861,
+    "allocs_per_doc": 221.47619047619048
+   },
+   "write": {
+    "peak_per_byte": 2.5154950324631136,
+    "allocs_per_doc": 52.773809523809526
+   }
+  },
+  "apex": {
+   "parse": {
+    "peak_per_byte": 1.9961301920943253,
+    "allocs_per_doc": 30.757401315789473
+   },
+   "write": {
+    "peak_per_byte": 2.094815192180049,
+    "allocs_per_doc": 8.051809210526315
+   }
+  },
+  "automation": {
+   "parse": {
+    "peak_per_byte": 1.0056210950345281,
+    "allocs_per_doc": 128.23076923076923
+   },
+   "write": {
+    "peak_per_byte": 2.416546777375863,
+    "allocs_per_doc": 38.76923076923077
+   }
+  },
+  "quickactions": {
+   "parse": {
+    "peak_per_byte": 0.7240949924397403,
+    "allocs_per_doc": 67.34920634920636
+   },
+   "write": {
+    "peak_per_byte": 2.4496909187939164,
+    "allocs_per_doc": 21.714285714285715
+   }
+  },
+  "advanceddecisiontable": {
+   "parse": {
+    "peak_per_byte": 0.8085996554512533,
+    "allocs_per_doc": 84.45238095238095
+   },
+   "write": {
+    "peak_per_byte": 2.6758311945528486,
+    "allocs_per_doc": 19.285714285714285
+   }
+  },
+  "applications": {
+   "parse": {
+    "peak_per_byte": 1.2840902850238893,
+    "allocs_per_doc": 79.92727272727272
+   },
+   "write": {
+    "peak_per_byte": 2.5197704431874346,
+    "allocs_per_doc": 17.327272727272728
+   }
+  },
+  "omnistudio": {
+   "parse": {
+    "peak_per_byte": 2.2281743787004564,
+    "allocs_per_doc": 80.34375
+   },
+   "write": {
+    "peak_per_byte": 2.199249538032206,
+    "allocs_per_doc": 27.8125
+   }
+  },
+  "managedcontent": {
+   "parse": {
+    "peak_per_byte": 1.8975860536131888,
+    "allocs_per_doc": 23.708333333333332
+   },
+   "write": {
+    "peak_per_byte": 2.5518640923059084,
+    "allocs_per_doc": 8.180555555555555
+   }
+  },
+  "lwc": {
+   "parse": {
+    "peak_per_byte": 2.071956112974199,
+    "allocs_per_doc": 28.772727272727273
+   },
+   "write": {
+    "peak_per_byte": 2.3932192218969894,
+    "allocs_per_doc": 8.840909090909092
+   }
+  },
+  "platformevents": {
+   "parse": {
+    "peak_per_byte": 0.49339127285895346,
+    "allocs_per_doc": 707
+   },
+   "write": {
+    "peak_per_byte": 2.552296457239423,
+    "allocs_per_doc": 355
+   }
+  },
+  "email": {
+   "parse": {
+    "peak_per_byte": 1.2815925209542232,
+    "allocs_per_doc": 35.74285714285714
+   },
+   "write": {
+    "peak_per_byte": 2.488716956802063,
+    "allocs_per_doc": 9.142857142857142
+   }
+  },
+  "integration": {
+   "parse": {
+    "peak_per_byte": 1.2802593020158068,
+    "allocs_per_doc": 46.333333333333336
+   },
+   "write": {
+    "peak_per_byte": 2.846106029659888,
+    "allocs_per_doc": 11.777777777777779
+   }
+  },
+  "b2cloyaltymanagementplus": {
+   "parse": {
+    "peak_per_byte": 1.2243350069437027,
+    "allocs_per_doc": 29.761904761904763
+   },
+   "write": {
+    "peak_per_byte": 2.348894348894349,
+    "allocs_per_doc": 9.523809523809524
+   }
+  },
+  "territorymanagement": {
+   "parse": {
+    "peak_per_byte": 1.0731340073134008,
+    "allocs_per_doc": 44.611111111111114
+   },
+   "write": {
+    "peak_per_byte": 2.4467627446762745,
+    "allocs_per_doc": 9
+   }
+  },
+  "features": {
+   "parse": {
+    "peak_per_byte": 1.8266063120834906,
+    "allocs_per_doc": 28.037037037037038
+   },
+   "write": {
+    "peak_per_byte": 2.3130894002263296,
+    "allocs_per_doc": 8.88888888888889
+   }
+  },
+  "businessrulesengine": {
+   "parse": {
+    "peak_per_byte": 1.3923828980008754,
+    "allocs_per_doc": 101.33333333333333
+   },
+   "write": {
+    "peak_per_byte": 2.7374872318692542,
+    "allocs_per_doc": 26.333333333333332
+   }
+  },
+  "actionableeventorchestration": {
+   "parse": {
+    "peak_per_byte": 1.6213499281953088,
+    "allocs_per_doc": 24.428571428571427
+   },
+   "write": {
+    "peak_per_byte": 2.235519387266635,
+    "allocs_per_doc": 8.142857142857142
+   }
+  },
+  "salesforcepricing": {
+   "parse": {
+    "peak_per_byte": 1.3958049577771725,
+    "allocs_per_doc": 122
+   },
+   "write": {
+    "peak_per_byte": 2.791609915554345,
+    "allocs_per_doc": 32
+   }
+  },
+  "flows": {
+   "parse": {
+    "peak_per_byte": 4.813480055020633,
+    "allocs_per_doc": 77.5
+   },
+   "write": {
+    "peak_per_byte": 2.4148555708390647,
+    "allocs_per_doc": 25
+   }
+  },
+  "scheduling": {
+   "parse": {
+    "peak_per_byte": 0.26680455015511895,
+    "allocs_per_doc": 106
+   },
+   "write": {
+    "peak_per_byte": 3.1699413995174077,
+    "allocs_per_doc": 13
+   }
+  },
+  "b2bloyaltymanagement": {
+   "parse": {
+    "peak_per_byte": 0.6286379511059371,
+    "allocs_per_doc": 38.333333333333336
+   },
+   "write": {
+    "peak_per_byte": 2.6728754365541327,
+    "allocs_per_doc": 9
+   }
+  },
+  "servicecloud": {
+   "parse": {
+    "peak_per_byte": 2.6338028169014085,
+    "allocs_per_doc": 40.5
+   },
+   "write": {
+    "peak_per_byte": 2.661143330571665,
+    "allocs_per_doc": 11.5
+   }
+  },
+  "documents": {
+   "parse": {
+    "peak_per_byte": 2.0341240116521013,
+    "allocs_per_doc": 29.625
+   },
+   "write": {
+    "peak_per_byte": 2.4369538077403248,
+    "allocs_per_doc": 7.625
+   }
+  },
+  "digitalexperience": {
+   "parse": {
+    "peak_per_byte": 1.3636363636363635,
+    "allocs_per_doc": 50.5
+   },
+   "write": {
+    "peak_per_byte": 2.4240609689711485,
+    "allocs_per_doc": 18.5
+   }
+  },
+  "agentforceforhealthcloudaddon": {
+   "parse": {
+    "peak_per_byte": 0.6241963763880771,
+    "allocs_per_doc": 42
+   },
+   "write": {
+    "peak_per_byte": 2.5908825248392753,
+    "allocs_per_doc": 10.5
+   }
+  },
+  "fieldmappings": {
+   "parse": {
+    "peak_per_byte": 1.1230972865651887,
+    "allocs_per_doc": 46.5
+   },
+   "write": {
+    "peak_per_byte": 2.5744540039708803,
+    "allocs_per_doc": 10.5
+   }
+  },
+  "brokerage": {
+   "parse": {
+    "peak_per_byte": 0.4872021182700794,
+    "allocs_per_doc": 54
+   },
+   "write": {
+    "peak_per_byte": 2.5798764342453664,
+    "allocs_per_doc": 11
+   }
+  },
+  "commercerlmsubscription": {
+   "parse": {
+    "peak_per_byte": 2.258416742493176,
+    "allocs_per_doc": 21.6
+   },
+   "write": {
+    "peak_per_byte": 2.40582347588717,
+    "allocs_per_doc": 7.2
+   }
+  },
+  "assetscheduling": {
+   "parse": {
+    "peak_per_byte": 0.5246511627906977,
+    "allocs_per_doc": 41
+   },
+   "write": {
+    "peak_per_byte": 2.6009302325581394,
+    "allocs_per_doc": 11
+   }
+  },
+  "crmuser": {
+   "parse": {
+    "peak_per_byte": 0.5774058577405857,
+    "allocs_per_doc": 46
+   },
+   "write": {
+    "peak_per_byte": 2.700836820083682,
+    "allocs_per_doc": 11
+   }
+  },
+  "fleetmanagement": {
+   "parse": {
+    "peak_per_byte": 0.7128712871287128,
+    "allocs_per_doc": 42
+   },
+   "write": {
+    "peak_per_byte": 2.839108910891089,
+    "allocs_per_doc": 11
+   }
+  },
+  "consentbannersettings": {
+   "parse": {
+    "peak_per_byte": 1.5688622754491017,
+    "allocs_per_doc": 31
+   },
+   "write": {
+    "peak_per_byte": 2.2095808383233533,
+    "allocs_per_doc": 9
+   }
+  },
+  "globalpromotionsmgmtbasic": {
+   "parse": {
+    "peak_per_byte": 0.891566265060241,
+    "allocs_per_doc": 34
+   },
+   "write": {
+    "peak_per_byte": 2.4789156626506026,
+    "allocs_per_doc": 10
+   }
+  },
+  "billingadvanced": {
+   "parse": {
+    "peak_per_byte": 2.6059602649006623,
+    "allocs_per_doc": 22.333333333333332
+   },
+   "write": {
+    "peak_per_byte": 2.6456953642384105,
+    "allocs_per_doc": 8
+   }
+  },
+  "multichannelnotificationsfeature": {
+   "parse": {
+    "peak_per_byte": 0.9782608695652174,
+    "allocs_per_doc": 32
+   },
+   "write": {
+    "peak_per_byte": 2.3405797101449277,
+    "allocs_per_doc": 10
+   }
+  },
+  "homepage": {
+   "parse": {
+    "peak_per_byte": 1.5655430711610487,
+    "allocs_per_doc": 38
+   },
+   "write": {
+    "peak_per_byte": 2.4307116104868913,
+    "allocs_per_doc": 9
+   }
+  },
+  "caseclassification": {
+   "parse": {
+    "peak_per_byte": 0.9653179190751445,
+    "allocs_per_doc": 34
+   },
+   "write": {
+    "peak_per_byte": 2.4161849710982657,
+    "allocs_per_doc": 10
+   }
+  },
+  "automotivedealeressentials": {
+   "parse": {
+    "peak_per_byte": 1.1774530271398747,
+    "allocs_per_doc": 32
+   },
+   "write": {
+    "peak_per_byte": 2.463465553235908,
+    "allocs_per_doc": 10
+   }
+  },
+  "accountingsubledgergrowthedition": {
+   "parse": {
+    "peak_per_byte": 1.0399159663865547,
+    "allocs_per_doc": 32
+   },
+   "write": {
+    "peak_per_byte": 2.4873949579831933,
+    "allocs_per_doc": 10
+   }
+  },
+  "genreplyrecommendations": {
+   "parse": {
+    "peak_per_byte": 1.2489082969432315,
+    "allocs_per_doc": 30
+   },
+   "write": {
+    "peak_per_byte": 2.497816593886463,
+    "allocs_per_doc": 10
+   }
+  },
+  "eanducoretimesheetservice": {
+   "parse": {
+    "peak_per_byte": 2.2653508771929824,
+    "allocs_per_doc": 22
+   },
+   "write": {
+    "peak_per_byte": 2.3464912280701755,
+    "allocs_per_doc": 7.5
+   }
+  },
+  "revsubscriptionmanagement": {
+   "parse": {
+    "peak_per_byte": 2.3410138248847927,
+    "allocs_per_doc": 22
+   },
+   "write": {
+    "peak_per_byte": 2.6912442396313363,
+    "allocs_per_doc": 8
+   }
+  },
+  "claimmgmtfoundation": {
+   "parse": {
+    "peak_per_byte": 2.395348837209302,
+    "allocs_per_doc": 22
+   },
+   "write": {
+    "peak_per_byte": 2.2418604651162792,
+    "allocs_per_doc": 7
+   }
+  },
+  "einsteinassistant": {
+   "parse": {
+    "peak_per_byte": 1.2992518703241895,
+    "allocs_per_doc": 26
+   },
+   "write": {
+    "peak_per_byte": 2.2992518703241895,
+    "allocs_per_doc": 9
+   }
+  },
+  "industriesfieldservice": {
+   "parse": {
+    "peak_per_byte": 1.624223602484472,
+    "allocs_per_doc": 24
+   },
+   "write": {
+    "peak_per_byte": 2.2732919254658386,
+    "allocs_per_doc": 9
+   }
+  },
+  "assetconnectedservices": {
+   "parse": {
+    "peak_per_byte": 1.7218543046357615,
+    "allocs_per_doc": 24
+   },
+   "write": {
+    "peak_per_byte": 2.2649006622516556,
+    "allocs_per_doc": 9
+   }
+  },
+  "mediacloud": {
+   "parse": {
+    "peak_per_byte": 3.1050847457627118,
+    "allocs_per_doc": 18
+   },
+   "write": {
+    "peak_per_byte": 2.488135593220339,
+    "allocs_per_doc": 6
+   }
+  },
+  "commsb2cserviceconsole": {
+   "parse": {
+    "peak_per_byte": 1.8467153284671534,
+    "allocs_per_doc": 24
+   },
+   "write": {
+    "peak_per_byte": 2.343065693430657,
+    "allocs_per_doc": 8
+   }
+  },
+  "channelpartnerinventory": {
+   "parse": {
+    "peak_per_byte": 2.0150943396226415,
+    "allocs_per_doc": 22
+   },
+   "write": {
+    "peak_per_byte": 2.5962264150943395,
+    "allocs_per_doc": 8
+   }
+  },
+  "b2bcommerce": {
+   "parse": {
+    "peak_per_byte": 2.078125,
+    "allocs_per_doc": 26
+   },
+   "write": {
+    "peak_per_byte": 2.4453125,
+    "allocs_per_doc": 8
+   }
+  },
+  "brandkit": {
+   "parse": {
+    "peak_per_byte": 1.991902834008097,
+    "allocs_per_doc": 24
+   },
+   "write": {
+    "peak_per_byte": 2.4696356275303644,
+    "allocs_per_doc": 8
+   }
+  },
+  "insurancebrokerage": {
+   "parse": {
+    "peak_per_byte": 2.2572614107883817,
+    "allocs_per_doc": 26
+   },
+   "write": {
+    "peak_per_byte": 2.4232365145228214,
+    "allocs_per_doc": 8
+   }
+  },
+  "rebateandaccrualmgmtadvncd": {
+   "parse": {
+    "peak_per_byte": 2.1576763485477177,
+    "allocs_per_doc": 22
+   },
+   "write": {
+    "peak_per_byte": 2.6224066390041494,
+    "allocs_per_doc": 8
+   }
+  },
+  "easytrialheaderallowed": {
+   "parse": {
+    "peak_per_byte": 2.240343347639485,
+    "allocs_per_doc": 22
+   },
+   "write": {
+    "peak_per_byte": 2.128755364806867,
+    "allocs_per_doc": 7
+   }
+  },
+  "commscloud": {
+   "parse": {
+    "peak_per_byte": 2.2445414847161573,
+    "allocs_per_doc": 22
+   },
+   "write": {
+    "peak_per_byte": 2.6550218340611353,
+    "allocs_per_doc": 8
+   }
+  },
+  "genaiassessmentquestions": {
+   "parse": {
+    "peak_per_byte": 2.2755555555555556,
+    "allocs_per_doc": 22
+   },
+   "write": {
+    "peak_per_byte": 2.6666666666666665,
+    "allocs_per_doc": 8
+   }
+  },
+  "inventoryreplenishment": {
+   "parse": {
+    "peak_per_byte": 2.2755555555555556,
+    "allocs_per_doc": 22
+   },
+   "write": {
+    "peak_per_byte": 2.6666666666666665,
+    "allocs_per_doc": 8
+   }
+  },
+  "referralmarketing": {
+   "parse": {
+    "peak_per_byte": 2.2986425339366514,
+    "allocs_per_doc": 22
+   },
+   "write": {
+    "peak_per_byte": 2.5339366515837103,
+    "allocs_per_doc": 8
+   }
+  },
+  "dealintelligence": {
+   "parse": {
+    "peak_per_byte": 2.377880184331797,
+    "allocs_per_doc": 22
+   },
+   "write": {
+    "peak_per_byte": 2.230414746543779,
+    "allocs_per_doc": 7
+   }
+  },
+  "inventoryallocation": {
+   "parse": {
+    "peak_per_byte": 2.375586854460094,
+    "allocs_per_doc": 22
+   },
+   "write": {
+    "peak_per_byte": 2.704225352112676,
+    "allocs_per_doc": 8
+   }
+  },
+  "serviceworkforcemanagement": {
+   "parse": {
+    "peak_per_byte": 2.375586854460094,
+    "allocs_per_doc": 22
+   },
+   "write": {
+    "peak_per_byte": 2.704225352112676,
+    "allocs_per_doc": 8
+   }
+  },
+  "mediaanalytics": {
+   "parse": {
+    "peak_per_byte": 2.4390243902439024,
+    "allocs_per_doc": 22
+   },
+   "write": {
+    "peak_per_byte": 2.6926829268292685,
+    "allocs_per_doc": 8
+   }
+  },
+  "mfgserviceconsole": {
+   "parse": {
+    "peak_per_byte": 2.448780487804878,
+    "allocs_per_doc": 22
+   },
+   "write": {
+    "peak_per_byte": 2.731707317073171,
+    "allocs_per_doc": 8
+   }
+  },
+  "industriesmanufacturing": {
+   "parse": {
+    "peak_per_byte": 2.5435897435897434,
+    "allocs_per_doc": 22
+   },
+   "write": {
+    "peak_per_byte": 2.7487179487179487,
+    "allocs_per_doc": 8
+   }
+  },
+  "stockrotation": {
+   "parse": {
+    "peak_per_byte": 2.613756613756614,
+    "allocs_per_doc": 22
+   },
+   "write": {
+    "peak_per_byte": 2.7936507936507935,
+    "allocs_per_doc": 8
+   }
+  },
+  "accountplans": {
+   "parse": {
+    "peak_per_byte": 2.707182320441989,
+    "allocs_per_doc": 22
+   },
+   "write": {
+    "peak_per_byte": 1.856353591160221,
+    "allocs_per_doc": 7
+   }
+  },
+  "agentforceforpartnersonwhatsapp": {
+   "parse": {
+    "peak_per_byte": 2.707182320441989,
+    "allocs_per_doc": 22
+   },
+   "write": {
+    "peak_per_byte": 1.856353591160221,
+    "allocs_per_doc": 7
+   }
+  },
+  "nftcloudentities": {
+   "parse": {
+    "peak_per_byte": 2.968944099378882,
+    "allocs_per_doc": 22
+   },
+   "write": {
+    "peak_per_byte": 1.7391304347826086,
+    "allocs_per_doc": 6
+   }
+  },
+  "experience": {
+   "parse": {
+    "peak_per_byte": 3.4057971014492754,
+    "allocs_per_doc": 22
+   },
+   "write": {
+    "peak_per_byte": 1.7391304347826086,
+    "allocs_per_doc": 6
+   }
+  },
+  "emergencymanagement": {
+   "parse": {
+    "peak_per_byte": 3.606299212598425,
+    "allocs_per_doc": 14
+   },
+   "write": {
+    "peak_per_byte": 1.952755905511811,
+    "allocs_per_doc": 4
+   }
+  },
+  "eanduagentforce": {
+   "parse": {
+    "peak_per_byte": 3.6859504132231407,
+    "allocs_per_doc": 14
+   },
+   "write": {
+    "peak_per_byte": 1.9504132231404958,
+    "allocs_per_doc": 4
+   }
+  }
+ }
+}

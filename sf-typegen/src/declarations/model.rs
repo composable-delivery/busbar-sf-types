@@ -1,6 +1,7 @@
 //! The generated types, built from the parsed declarations: each struct with its merged
 //! fields, each enum with its variants, and where each one goes.
 
+use super::declaration_facts::DeclarationFactsError;
 use super::documents::Document;
 use super::naming::{field_ident_name, pascal_case, snake_case, type_ident_name};
 use super::resolution::{Binding, DeclarationId, Program, ResolveError};
@@ -88,6 +89,22 @@ pub(super) struct GenType {
     pub default: bool,
     /// Whether the type's bases reach `MetadataWithContent`.
     pub with_content: bool,
+    /// The input that declares the type.
+    pub origin: Origin,
+}
+
+/// The input that declares a generated type. A struct written for an inline object type has
+/// the origin of the type that holds it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(super) enum Origin {
+    /// A file of the source at this place among the sources, in the order they were given.
+    Source(usize),
+    /// The schema additions.
+    Additions,
+    /// The omissions.
+    Omissions,
+    /// The generator, which writes the scratch-org settings container.
+    Generator,
 }
 
 /// A struct's fields or an enum's variants.
@@ -295,8 +312,9 @@ impl<'p> Builder<'p> {
             inline_owner: BTreeMap::new(),
         };
         builder.structs_for_object_aliases();
+        builder.enums_for_extract_aliases();
         builder.drop_structs_with_unwritable_bases()?;
-        builder.assign_ids();
+        builder.assign_ids()?;
         Ok(builder)
     }
 
@@ -333,6 +351,65 @@ impl<'p> Builder<'p> {
                 },
             );
         }
+    }
+
+    /// Turns each alias `type A = Extract<B, 'x' | 'y'>`, where `B` is a declared enum of
+    /// string literals, into an enum of the values of `B` that are named, in `B`'s order. Any
+    /// other use of `Extract` stays an alias, which is reported as generic where it is used.
+    fn enums_for_extract_aliases(&mut self) {
+        let enums: Vec<(DeclarationId, Vec<String>)> = self
+            .shapes
+            .iter()
+            .filter_map(|(id, shape)| Some((id.clone(), self.extracted(id, shape)?)))
+            .collect();
+        for (id, values) in enums {
+            self.shapes.insert(id, Shape::Enum(values));
+        }
+    }
+
+    /// The values of the enum that the alias `id` extracts, `None` when it is not one that
+    /// [`Self::enums_for_extract_aliases`] rewrites.
+    fn extracted(&self, id: &DeclarationId, shape: &Shape<'p>) -> Option<Vec<String>> {
+        let Shape::Alias(ty) = shape else {
+            return None;
+        };
+        let TsKind::Reference { path, args } = &ty.kind else {
+            return None;
+        };
+        let ([name], [source, filter]) = (path.as_slice(), args.as_slice()) else {
+            return None;
+        };
+        let resolve = |path: &[String]| self.program.resolve(id.file, id.namespace(), path).ok();
+        if name != "Extract" || !matches!(resolve(path), Some(Binding::NotFound)) {
+            return None;
+        }
+        let TsKind::Reference { path, args } = &source.kind else {
+            return None;
+        };
+        let Some(Binding::Declaration(target)) = resolve(path) else {
+            return None;
+        };
+        let target = self.alias_target(target, 0)?;
+        let Some(Shape::Enum(values)) = self.shapes.get(&target) else {
+            return None;
+        };
+        let alternatives = match &filter.kind {
+            TsKind::Union(alternatives) => alternatives.as_slice(),
+            _ => std::slice::from_ref(filter),
+        };
+        let named: BTreeSet<&String> = alternatives
+            .iter()
+            .map(|a| match &a.kind {
+                TsKind::StringLiteral(value) => Some(value),
+                _ => None,
+            })
+            .collect::<Option<_>>()?;
+        let values: Vec<String> = values
+            .iter()
+            .filter(|value| named.contains(value))
+            .cloned()
+            .collect();
+        (args.is_empty() && !values.is_empty()).then_some(values)
     }
 
     /// Turns each struct whose bases cannot all be written (a base outside the sources, an
@@ -411,7 +488,13 @@ impl<'p> Builder<'p> {
         }
     }
 
-    fn assign_ids(&mut self) {
+    /// Gives each declaration that is written as a struct or an enum its type.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`DeclarationFactsError::UnattributedType`] for a declaration in a file that
+    /// no source's root holds and no merge wrote, so no input is known to declare it.
+    fn assign_ids(&mut self) -> Result<(), GenerationError> {
         for (id, shape) in &self.shapes {
             let body = match shape {
                 Shape::Struct { .. } => Body::Struct(Vec::new()),
@@ -419,6 +502,16 @@ impl<'p> Builder<'p> {
                 _ => continue,
             };
             let name = id.name().to_owned();
+            let origin = self.program.origin_of(id.file).ok_or_else(|| {
+                DeclarationFactsError::UnattributedType {
+                    name: name.clone(),
+                    file: self
+                        .program
+                        .files
+                        .get(id.file)
+                        .map(|file| file.path.clone()),
+                }
+            })?;
             let category = self.categorizer.find(&name);
             let type_id = self.types.len();
             self.ids.insert(id.clone(), type_id);
@@ -438,9 +531,11 @@ impl<'p> Builder<'p> {
                 body,
                 default: true,
                 with_content: false,
+                origin,
             });
             self.own_fields.push(Vec::new());
         }
+        Ok(())
     }
 
     fn finish(mut self) -> Result<Model, GenerationError> {
@@ -856,6 +951,7 @@ impl<'p> Builder<'p> {
             body,
             default: true,
             with_content: false,
+            origin: owner_type.origin.clone(),
         };
         self.types.push(placed);
         self.own_fields.push(Vec::new());
@@ -1066,6 +1162,7 @@ impl<'p> Builder<'p> {
             body: Body::Struct(fields),
             default: true,
             with_content: false,
+            origin: Origin::Generator,
         });
     }
 

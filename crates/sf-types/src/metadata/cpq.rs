@@ -563,6 +563,7 @@ impl crate::descriptor::Described for InputValueType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PriceRule {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -921,6 +922,7 @@ impl crate::component::MetadataType for PriceRule {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PriceRuleAction {
     #[serde(
         rename = "conditionVariable",
@@ -1106,6 +1108,7 @@ impl crate::descriptor::Described for PriceRuleAction {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PriceRuleActionItem {
     #[serde(rename = "field", default)]
     pub field: String,
@@ -1253,6 +1256,7 @@ impl crate::descriptor::Described for PriceRuleActionItem {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PriceRuleCondition {
     #[serde(
         rename = "accumulateResultCondInput",
@@ -1638,6 +1642,7 @@ impl crate::descriptor::Described for PriceRuleCondition {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PriceRuleConditionFilter {
     #[serde(rename = "field", default)]
     pub field: String,
@@ -1850,6 +1855,7 @@ impl crate::descriptor::Described for PriceRuleConditionFilter {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PriceRuleExecutionStage {
     #[serde(rename = "stage", default)]
     pub stage: String,

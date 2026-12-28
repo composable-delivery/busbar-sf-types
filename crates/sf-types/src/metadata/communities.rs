@@ -5,6 +5,7 @@
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-audience.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct Audience {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -304,6 +305,7 @@ impl crate::component::MetadataType for Audience {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AudienceCriteria {
     #[serde(rename = "criterion", default)]
     pub criterion: Vec<AudienceCriterion>,
@@ -438,6 +440,7 @@ impl crate::descriptor::Described for AudienceCriteriaType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AudienceCriteriaValue {
     #[serde(
         rename = "audienceDeveloperName",
@@ -800,6 +803,7 @@ impl crate::descriptor::Described for AudienceCriteriaValue {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct AudienceCriterion {
     #[serde(
         rename = "criteriaNumber",
@@ -1143,6 +1147,7 @@ impl crate::descriptor::Described for AudienceCriterionType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct CMSConnectAsset {
     #[serde(rename = "assetPath", default)]
     pub asset_path: String,
@@ -1264,6 +1269,7 @@ impl crate::descriptor::Described for CMSConnectAsset {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct CMSConnectLanguage {
     #[serde(rename = "cmsLanguage", default)]
     pub cms_language: String,
@@ -1360,6 +1366,7 @@ impl crate::descriptor::Described for CMSConnectLanguage {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct CMSConnectPersonalization {
     #[serde(rename = "connectorPage", default)]
     pub connector_page: String,
@@ -1461,6 +1468,7 @@ impl crate::descriptor::Described for CMSConnectPersonalization {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct CMSConnectResourceDefinition {
     #[serde(rename = "developerName", default)]
     pub developer_name: String,
@@ -1721,6 +1729,7 @@ impl crate::descriptor::Described for CMSConnectResourceDefinition {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct CMSConnectResourceType {
     #[serde(rename = "cmsConnectResourceDefinition", default)]
     pub cms_connect_resource_definition: Vec<CMSConnectResourceDefinition>,
@@ -1880,6 +1889,7 @@ impl crate::descriptor::Described for CMSConnectResourceType {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-cmsconnectsource.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct CMSConnectSource {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -2659,6 +2669,7 @@ impl crate::descriptor::Described for CommunityBaseTemplate {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct CommunityCustomThemeLayoutType {
     #[serde(
         rename = "description",
@@ -2760,6 +2771,7 @@ impl crate::descriptor::Described for CommunityCustomThemeLayoutType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct CommunityRoles {
     #[serde(
         rename = "customerUserRole",
@@ -2888,6 +2900,7 @@ impl crate::descriptor::Described for CommunityRoles {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct CommunityTemplateBundleInfo {
     #[serde(
         rename = "description",
@@ -3199,6 +3212,7 @@ impl crate::descriptor::Described for CommunityTemplateCategory {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-communitytemplatedefinition.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct CommunityTemplateDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -3602,6 +3616,7 @@ impl crate::component::MetadataType for CommunityTemplateDefinition {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct CommunityTemplatePageSetting {
     #[serde(rename = "page", default)]
     pub page: String,
@@ -3699,6 +3714,7 @@ impl crate::descriptor::Described for CommunityTemplatePageSetting {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct CommunityThemeBundleInfo {
     #[serde(
         rename = "description",
@@ -3877,6 +3893,7 @@ impl crate::descriptor::Described for CommunityThemeBundleInfo {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-communitythemedefinition.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct CommunityThemeDefinition {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -4284,6 +4301,7 @@ impl crate::descriptor::Described for CommunityThemeLayoutType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct CommunityThemeRouteOverride {
     #[serde(
         rename = "customThemeLayoutType",
@@ -4451,6 +4469,7 @@ impl crate::descriptor::Described for CommunityThemeRouteOverride {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct CommunityThemeSetting {
     #[serde(
         rename = "customThemeLayoutType",
@@ -4594,6 +4613,7 @@ impl crate::descriptor::Described for CommunityThemeSetting {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-digitalexperienceconfig.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct DigitalExperienceConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -4748,6 +4768,7 @@ impl crate::component::MetadataType for DigitalExperienceConfig {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-experiencebundle.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ExperienceBundle {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -4940,6 +4961,7 @@ impl crate::component::MetadataType for ExperienceBundle {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ExperienceResource {
     #[serde(rename = "fileName", default)]
     pub file_name: String,
@@ -5086,6 +5108,7 @@ impl crate::descriptor::Described for ExperienceResource {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ExperienceResources {
     #[serde(rename = "experienceResource", default)]
     pub experience_resource: Vec<ExperienceResource>,
@@ -5226,6 +5249,7 @@ impl crate::descriptor::Described for FormulaFilterType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct Keyword {
     #[serde(rename = "keyword", default)]
     pub keyword: String,
@@ -5298,6 +5322,7 @@ impl crate::descriptor::Described for Keyword {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-keywordlist.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct KeywordList {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -5455,6 +5480,7 @@ impl crate::component::MetadataType for KeywordList {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-managedtopics.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ManagedTopics {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -5559,6 +5585,7 @@ impl crate::component::MetadataType for ManagedTopics {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ModeratedEntityField {
     #[serde(rename = "entityName", default)]
     pub entity_name: String,
@@ -5686,6 +5713,7 @@ impl crate::descriptor::Described for ModeratedEntityField {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-moderationrule.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ModerationRule {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -6208,6 +6236,7 @@ impl crate::descriptor::Described for ModerationRuleType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct NavigationLinkSet {
     #[serde(rename = "navigationMenuItem", default)]
     pub navigation_menu_item: Vec<NavigationMenuItem>,
@@ -6283,6 +6312,7 @@ impl crate::descriptor::Described for NavigationLinkSet {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-navigationmenu.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct NavigationMenu {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -6469,6 +6499,7 @@ impl crate::component::MetadataType for NavigationMenu {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct NavigationMenuItem {
     #[serde(
         rename = "defaultListViewId",
@@ -6761,6 +6792,7 @@ impl crate::descriptor::Described for NavigationMenuItem {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct NavigationMenuItemBranding {
     #[serde(rename = "tileImage", default, skip_serializing_if = "Option::is_none")]
     pub tile_image: Option<String>,
@@ -6829,6 +6861,7 @@ impl crate::descriptor::Described for NavigationMenuItemBranding {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct NavigationSubMenu {
     #[serde(rename = "navigationMenuItem", default)]
     pub navigation_menu_item: Vec<NavigationMenuItem>,
@@ -6904,6 +6937,7 @@ impl crate::descriptor::Described for NavigationSubMenu {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-network.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct Network {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -9206,8 +9240,11 @@ impl crate::component::MetadataType for Network {
         self.full_name.as_deref()
     }
 }
-#[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
+///
+/// `Debug` writes `[REDACTED]` for the values that grant access. Serialization writes them.
+#[derive(Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct NetworkAuthApiSettings {
     #[serde(
         rename = "doesForgotPasswordRequireAuth",
@@ -9356,6 +9393,93 @@ pub struct NetworkAuthApiSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub registration_user_default_profile: Option<String>,
+}
+impl std::fmt::Debug for NetworkAuthApiSettings {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("NetworkAuthApiSettings")
+            .field(
+                "does_forgot_password_require_auth",
+                &self.does_forgot_password_require_auth,
+            )
+            .field(
+                "does_password_login_require_auth",
+                &self.does_password_login_require_auth,
+            )
+            .field(
+                "does_pwdless_login_require_auth",
+                &self.does_pwdless_login_require_auth,
+            )
+            .field(
+                "does_registration_require_auth",
+                &self.does_registration_require_auth,
+            )
+            .field("email_tmpls_allowlist", &self.email_tmpls_allowlist)
+            .field(
+                "headless_discovery_execution_user",
+                &self.headless_discovery_execution_user,
+            )
+            .field(
+                "headless_discovery_handler",
+                &self.headless_discovery_handler,
+            )
+            .field(
+                "is_first_party_apps_allowed",
+                &self.is_first_party_apps_allowed,
+            )
+            .field("is_forgot_pwd_allowed", &self.is_forgot_pwd_allowed)
+            .field(
+                "is_forgot_pwd_email_template_allowlisting_enabled",
+                &self.is_forgot_pwd_email_template_allowlisting_enabled,
+            )
+            .field(
+                "is_headless_user_registration_allowed",
+                &self.is_headless_user_registration_allowed,
+            )
+            .field("is_pwdless_login_allowed", &self.is_pwdless_login_allowed)
+            .field(
+                "is_recaptcha_required_forgot_pwd",
+                &self.is_recaptcha_required_forgot_pwd,
+            )
+            .field(
+                "is_recaptcha_required_pwdless_login",
+                &self.is_recaptcha_required_pwdless_login,
+            )
+            .field(
+                "is_recaptcha_required_rgstr",
+                &self.is_recaptcha_required_rgstr,
+            )
+            .field(
+                "is_universal_client_rgstr_allowed",
+                &self.is_universal_client_rgstr_allowed,
+            )
+            .field(
+                "is_user_disambiguation_allowed_forgot_pwd",
+                &self.is_user_disambiguation_allowed_forgot_pwd,
+            )
+            .field(
+                "is_user_disambiguation_allowed_username_pwd",
+                &self.is_user_disambiguation_allowed_username_pwd,
+            )
+            .field(
+                "max_password_reset_attempts",
+                &self.max_password_reset_attempts,
+            )
+            .field("recaptcha_score_threshold", &self.recaptcha_score_threshold)
+            .field(
+                "recaptcha_secret_key",
+                &self.recaptcha_secret_key.as_ref().map(|_| "[REDACTED]"),
+            )
+            .field(
+                "registration_execution_user",
+                &self.registration_execution_user,
+            )
+            .field("registration_handler", &self.registration_handler)
+            .field(
+                "registration_user_default_profile",
+                &self.registration_user_default_profile,
+            )
+            .finish()
+    }
 }
 impl<'de> serde::Deserialize<'de> for NetworkAuthApiSettings {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
@@ -10068,6 +10192,7 @@ impl crate::descriptor::Described for NetworkAuthApiSettings {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct NetworkEmailTmplAllowlist {
     #[serde(rename = "emailTemplate", default)]
     pub email_template: String,
@@ -10138,6 +10263,7 @@ impl crate::descriptor::Described for NetworkEmailTmplAllowlist {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct NetworkMemberGroup {
     #[serde(rename = "permissionSet", default)]
     pub permission_set: Vec<String>,
@@ -10235,6 +10361,7 @@ impl crate::descriptor::Described for NetworkMemberGroup {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct NetworkPageOverride {
     #[serde(
         rename = "changePasswordPageOverrideSetting",
@@ -10593,6 +10720,7 @@ impl crate::descriptor::Described for NetworkStatus {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct NetworkTabSet {
     #[serde(rename = "customTab", default)]
     pub custom_tab: Vec<String>,
@@ -10784,6 +10912,7 @@ impl crate::descriptor::Described for NetworkUserType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PersonalizationTargetInfo {
     #[serde(rename = "groupName", default)]
     pub group_name: String,
@@ -10933,6 +11062,7 @@ impl crate::descriptor::Described for PersonalizationTargetInfo {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct PersonalizationTargetInfos {
     #[serde(rename = "target", default, skip_serializing_if = "Option::is_none")]
     pub target: Option<Vec<PersonalizationTargetInfo>>,
@@ -11068,6 +11198,7 @@ impl crate::descriptor::Described for RateLimitTimePeriod {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct RecommendationAudience {
     #[serde(rename = "recommendationAudienceDetails", default)]
     pub recommendation_audience_details: Vec<RecommendationAudienceDetail>,
@@ -11142,6 +11273,7 @@ impl crate::descriptor::Described for RecommendationAudience {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct RecommendationAudienceDetail {
     #[serde(
         rename = "audienceCriteriaType",
@@ -11362,6 +11494,7 @@ impl crate::descriptor::Described for RecommendationChannel {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct RecommendationDefinition {
     #[serde(rename = "recommendationDefinitionDetails", default)]
     pub recommendation_definition_details: Vec<RecommendationDefinitionDetail>,
@@ -11436,6 +11569,7 @@ impl crate::descriptor::Described for RecommendationDefinition {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct RecommendationDefinitionDetail {
     #[serde(rename = "actionUrl", default, skip_serializing_if = "Option::is_none")]
     pub action_url: Option<String>,
@@ -11640,6 +11774,7 @@ impl crate::descriptor::Described for RecommendationDefinitionDetail {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ReputationBranding {
     #[serde(
         rename = "smallImage",
@@ -11711,6 +11846,7 @@ impl crate::descriptor::Described for ReputationBranding {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ReputationLevel {
     #[serde(rename = "branding", default, skip_serializing_if = "Option::is_none")]
     pub branding: Option<ReputationBranding>,
@@ -11837,6 +11973,7 @@ impl crate::descriptor::Described for ReputationLevel {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ReputationLevelDefinitions {
     #[serde(rename = "level", default)]
     pub level: Vec<ReputationLevel>,
@@ -11905,6 +12042,7 @@ impl crate::descriptor::Described for ReputationLevelDefinitions {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ReputationPointsRule {
     #[serde(rename = "eventType", default)]
     pub event_type: String,
@@ -12000,6 +12138,7 @@ impl crate::descriptor::Described for ReputationPointsRule {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ReputationPointsRules {
     #[serde(rename = "pointsRule", default)]
     pub points_rule: Vec<ReputationPointsRule>,
@@ -12073,6 +12212,7 @@ impl crate::descriptor::Described for ReputationPointsRules {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ScheduledRecommendation {
     #[serde(rename = "scheduledRecommendationDetails", default)]
     pub scheduled_recommendation_details: Vec<ScheduledRecommendationDetail>,
@@ -12147,6 +12287,7 @@ impl crate::descriptor::Described for ScheduledRecommendation {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct ScheduledRecommendationDetail {
     #[serde(rename = "channel", default, skip_serializing_if = "Option::is_none")]
     pub channel: Option<RecommendationChannel>,
@@ -12307,6 +12448,7 @@ impl crate::descriptor::Described for ScheduledRecommendationDetail {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct Site {
     #[serde(
         rename = "urlPathPrefix",
@@ -12442,6 +12584,7 @@ impl crate::descriptor::Described for SitesArchiveStatus {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-usercriteria.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct UserCriteria {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,

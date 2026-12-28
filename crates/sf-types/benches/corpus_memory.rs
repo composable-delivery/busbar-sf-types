@@ -1,7 +1,7 @@
 //! Heap memory of reading, parsing and writing the metadata documents of the latest default API
 //! version ([`busbar_sf_types::API_VERSION`]) that parse.
 //!
-//! Runs over all enabled metadata categories: pass `--features full,dyn-component` for the full
+//! Runs over all enabled metadata categories: pass `--features all-types,dyn-component` for the full
 //! corpus, or a subset such as `--no-default-features --features permissions,dyn-component` for
 //! fast single-feature measurement.
 //!

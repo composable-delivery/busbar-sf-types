@@ -2,10 +2,16 @@
 //! with `prettyplease`.
 
 use super::constructors;
+use super::declaration_facts::{
+    Change, DeclarationFacts, Declarer, FieldRow, InputKind, OmissionBasis, RevisionRow,
+};
 use super::deserialize::{self, FieldRead, Occurrence};
+use super::documentation_table::{self, DOCUMENTATION_TABLE};
 use super::documents::{string_field, Document};
 use super::features::Features;
-use super::features::{API_VERSIONS, COMMON, SCRATCH_ORG_REQUIREMENTS};
+use super::features::{
+    API_VERSIONS, COMMON, DECLARATION_SOURCES, DOCUMENTATION_LINKS, SCRATCH_ORG_REQUIREMENTS,
+};
 use super::list_semantics;
 use super::model::{
     scratch_def_key, Body, Field, GenType, Model, Target, TypeId, SCRATCH_DEF_MODULE,
@@ -15,6 +21,8 @@ use super::naming::screaming_snake_case;
 use super::overlays::Documentation;
 use super::placement::CROSS_CATEGORY;
 use super::requirement_table::RequirementTable;
+use super::secret_fields::is_secret;
+use super::settings_table::{SettingsTable, SETTINGS_TABLE};
 use super::versions::{Members, VersionTable};
 use super::{ListSemantics, Multiplicity, Presence, ScalarKind, TextKind, TypeKind};
 use crate::api_versions::VersionRange;
@@ -119,6 +127,10 @@ const VERSION_TABLE: &str = "version_table.rs";
 /// private module `requirement_table` and the hand-written `descriptor` module reads.
 const REQUIREMENT_TABLE: &str = "requirement_table.rs";
 
+/// The file of the declaration table, which the generated `lib.rs` declares as the private
+/// module `declaration_table` and the hand-written `descriptor` module reads.
+const DECLARATION_TABLE: &str = "declaration_table.rs";
+
 /// The widest line of the version table.
 const VERSION_TABLE_WIDTH: usize = 100;
 
@@ -147,13 +159,18 @@ pub(super) struct DeclaredItems {
     pub secret: bool,
 }
 
-/// The generated tables that files state: the API versions and the scratch org requirements.
+/// The generated tables that files state: the API versions, the scratch org requirements,
+/// the declaring inputs and the settings types.
 #[derive(Debug, Clone, Copy)]
 pub(super) struct Tables<'t> {
     /// The API versions the version table states.
     pub versions: &'t VersionTable,
     /// The scratch org requirements the requirement table states.
     pub requirements: &'t RequirementTable,
+    /// The declaring inputs the declaration table states.
+    pub declarations: &'t DeclarationFacts,
+    /// The settings types the settings table lists.
+    pub settings: &'t SettingsTable,
 }
 
 /// Every generated file, by path relative to the source directory, with its text.
@@ -185,6 +202,10 @@ struct Emitter<'m> {
     versions: &'m VersionTable,
     /// The scratch org requirements the requirement table states.
     requirements: &'m RequirementTable,
+    /// The declaring inputs the declaration table states.
+    declarations: &'m DeclarationFacts,
+    /// The settings types the settings table lists.
+    settings: &'m SettingsTable,
     model: &'m Model,
     features: &'m Features,
     documentation: Documentation<'m>,
@@ -396,6 +417,8 @@ impl<'m> Emitter<'m> {
             api_version,
             versions: tables.versions,
             requirements: tables.requirements,
+            declarations: tables.declarations,
+            settings: tables.settings,
             model,
             features,
             documentation,
@@ -500,6 +523,15 @@ impl<'m> Emitter<'m> {
             PathBuf::from(REQUIREMENT_TABLE),
             requirement_table(self.requirements),
         );
+        files.insert(
+            PathBuf::from(DECLARATION_TABLE),
+            declaration_table(self.declarations),
+        );
+        files.insert(
+            PathBuf::from(DOCUMENTATION_TABLE),
+            documentation_table::text(GENERATED, self.documentation.pages),
+        );
+        files.insert(PathBuf::from(SETTINGS_TABLE), self.settings.text(GENERATED));
         files.insert(
             PathBuf::from("descriptor_table.rs"),
             render(self.descriptor_table()),
@@ -858,12 +890,24 @@ impl<'m> Emitter<'m> {
                     );
                     quote! { #[doc = #text] }
                 });
+                let redacted = self.redacted_debug(&name, &t.rust_name, self.model.fields(id));
+                let debug = redacted.is_none().then(|| quote! { Debug, });
+                let secret_doc = redacted.is_some().then(|| {
+                    quote! {
+                        #[doc = ""]
+                        #[doc = " `Debug` writes `[REDACTED]` for the values that grant access. Serialization writes them."]
+                    }
+                });
                 quote! {
                     #doc
                     #attribute_doc
-                    #[derive(Debug, Clone, PartialEq, serde::Serialize #default)]
+                    #secret_doc
+                    #[derive(#debug Clone, PartialEq, serde::Serialize #default)]
+                    // The reader refuses a key that no field names, so the schema does too.
                     #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+                    #[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
                     pub struct #name { #(#fields,)* }
+                    #redacted
                 }
             }
         };
@@ -887,6 +931,40 @@ impl<'m> Emitter<'m> {
         let descriptor = self.descriptor(id);
         let impls = self.impls(id);
         quote! { #definition #deserialize #constructors #descriptor #impls }
+    }
+
+    /// The `Debug` of a struct that holds a secret, which writes each secret value as
+    /// `[REDACTED]` and every other field as the derived implementation does; `None` for a
+    /// struct without one, which derives `Debug`.
+    fn redacted_debug(
+        &self,
+        name: &Ident,
+        rust_name: &str,
+        fields: &[Field],
+    ) -> Option<TokenStream> {
+        if !fields.iter().any(|f| is_secret(rust_name, &f.wire_name)) {
+            return None;
+        }
+        let entries = fields.iter().map(|f| {
+            let field = ident(&f.rust_name);
+            let label = f.rust_name.trim_start_matches("r#");
+            let value = match (is_secret(rust_name, &f.wire_name), f.presence) {
+                (false, _) => quote! { &self.#field },
+                (true, Presence::Optional) => {
+                    quote! { &self.#field.as_ref().map(|_| "[REDACTED]") }
+                }
+                (true, Presence::Required) => quote! { &"[REDACTED]" },
+            };
+            quote! { .field(#label, #value) }
+        });
+        let type_name = rust_name;
+        Some(quote! {
+            impl std::fmt::Debug for #name {
+                fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                    f.debug_struct(#type_name) #(#entries)* .finish()
+                }
+            }
+        })
     }
 
     /// What [`deserialize::impls`] needs to know of each of `fields`.
@@ -1271,6 +1349,10 @@ impl<'m> Emitter<'m> {
         });
         quote! {
             #![doc = " JSON Schemas of the enabled types, by Rust name (`module::Name` for a name two modules share)."]
+            #![doc = ""]
+            #![doc = " The schema of a struct states `additionalProperties: false`, because its `Deserialize` refuses"]
+            #![doc = " a key that the type does not declare. A schema does not state every rule of a reader, so a"]
+            #![doc = " JSON value that validates is not certain to deserialize."]
             /// The JSON Schema of the enabled type named `type_name`, or `None` when no enabled
             /// type has that name.
             #[must_use]
@@ -1350,6 +1432,11 @@ fn lib_rs(
         mod version_table;
         #[cfg(feature = #SCRATCH_ORG_REQUIREMENTS)]
         mod requirement_table;
+        #[cfg(feature = #DECLARATION_SOURCES)]
+        mod declaration_table;
+        #[cfg(feature = #DOCUMENTATION_LINKS)]
+        mod documentation_table;
+        mod settings_table;
         pub mod prelude;
         #[cfg(feature = "schemars")]
         pub mod schema_registry;
@@ -1459,6 +1546,168 @@ fn requirement_table(table: &RequirementTable) -> String {
     text
 }
 
+/// The text of `declaration_table.rs`: one invocation of the generated crate's
+/// `declaration_statics` macro, which holds the inputs, the declarer of the types that have no
+/// row, and a row for each other type.
+///
+/// An input is written as its kind, its name and, when it has one, its version. A declarer is
+/// written as the index of its input, in parentheses with what it rests on for an entry of the
+/// omissions. A type has a row when its declarer is not the default one or when it has a field
+/// or a value of its own to state: the row is its module, its Rust name and its declarer, then,
+/// when it has either, its fields in braces and its values in braces, each in parentheses. A
+/// field whose one revision is the numeric kind that the input after `numeric_kind_by` gave it
+/// is written with `numeric_kind` in place of its revisions.
+fn declaration_table(facts: &DeclarationFacts) -> String {
+    let declarer = |by: &Declarer| match &by.basis {
+        None => by.input.to_string(),
+        Some(OmissionBasis::Retrieve) => format!("({} retrieve)", by.input),
+        Some(OmissionBasis::EvidenceUrl(url)) => format!("({} evidence {url:?})", by.input),
+        Some(OmissionBasis::ReferenceUrl(url)) => format!("({} reference {url:?})", by.input),
+    };
+    let numeric_kind_by = facts
+        .types
+        .iter()
+        .flat_map(|row| row.fields.values())
+        .find_map(|field| match field.revised_by.as_slice() {
+            [RevisionRow {
+                by,
+                change: Change::NumericKind,
+            }] if by.basis.is_none() => Some(by.clone()),
+            _ => None,
+        });
+    let revisions = |field: &FieldRow| {
+        let only_numeric_kind = match (field.revised_by.as_slice(), &numeric_kind_by) {
+            ([revision], Some(by)) => revision.change == Change::NumericKind && revision.by == *by,
+            _ => false,
+        };
+        if only_numeric_kind {
+            return " numeric_kind".to_owned();
+        }
+        if field.revised_by.is_empty() {
+            return String::new();
+        }
+        let listed: Vec<String> = field
+            .revised_by
+            .iter()
+            .map(|revision| {
+                let change = match revision.change {
+                    Change::NumericKind => "NumericKind",
+                    Change::List => "List",
+                    Change::Corrected => "Corrected",
+                    Change::XsiValue => "XsiValue",
+                    Change::TextKind => "TextKind",
+                };
+                format!("{} {change}", declarer(&revision.by))
+            })
+            .collect();
+        format!(" [{}]", listed.join(", "))
+    };
+    // Without a default, the table states none and has a row for every type.
+    let default = facts.default_declarer();
+    let rows = match default {
+        Some(_) => "A type that the default input declared has no row",
+        None => "Every type has a row",
+    };
+    let mut text = format!(
+        "//{GENERATED}\n//! The inputs of the generator, and the input that declared each \
+         generated type, field and enum value.\n//! {rows}, and a row states a field or a \
+         value only where\n//! its input is not the type's or an input revised \
+         it.\ncrate::descriptor::declaration_statics! {{\n"
+    );
+    section(
+        &mut text,
+        "inputs",
+        facts.inputs.iter().map(|input| {
+            let kind = match input.kind {
+                InputKind::Package => "package",
+                InputKind::DeclarationDirectory => "declaration_directory",
+                InputKind::WsdlAdditions => "wsdl_additions",
+                InputKind::Omissions => "omissions",
+                InputKind::TextKinds => "text_kinds",
+                InputKind::Generator => "generator",
+            };
+            match &input.version {
+                Some(version) => format!("{kind} {:?} {version:?},", input.name),
+                None => format!("{kind} {:?},", input.name),
+            }
+        }),
+    );
+    if let Some(default) = &default {
+        text.push_str(&format!("    default {}\n", declarer(default)));
+    }
+    if let Some(by) = &numeric_kind_by {
+        text.push_str(&format!("    numeric_kind_by {}\n", declarer(by)));
+    }
+    let rows = facts
+        .types
+        .iter()
+        .filter(|row| {
+            default.as_ref() != Some(&row.declared_by)
+                || !row.fields.is_empty()
+                || !row.values.is_empty()
+        })
+        .map(|row| {
+            let head = format!(
+                "{:?} {:?} {}",
+                row.module,
+                row.rust_name,
+                declarer(&row.declared_by)
+            );
+            if row.fields.is_empty() && row.values.is_empty() {
+                return vec![head + ","];
+            }
+            let mut entries = vec![head + " {"];
+            entries.extend(row.fields.iter().map(|(name, field)| {
+                format!(
+                    "({name:?} {}{})",
+                    declarer(&field.declared_by),
+                    revisions(field)
+                )
+            }));
+            entries.push("} {".to_owned());
+            entries.extend(
+                row.values
+                    .iter()
+                    .map(|(value, by)| format!("({value:?} {})", declarer(by))),
+            );
+            entries.push("},".to_owned());
+            entries
+        });
+    row_section(&mut text, "types", rows);
+    text.push_str("}\n");
+    text
+}
+
+/// Adds to `text` the section `name` of a table whose `rows` each begin a line: the entries of
+/// a row are packed into its line, and into further lines indented once more when the row is
+/// longer than [`VERSION_TABLE_WIDTH`].
+fn row_section(text: &mut String, name: &str, rows: impl Iterator<Item = Vec<String>>) {
+    const INDENT: &str = "        ";
+    const CONTINUED: &str = "            ";
+    let mut lines: Vec<String> = Vec::new();
+    for row in rows {
+        let mut line = String::new();
+        for entry in row {
+            if line.is_empty() {
+                line = format!("{INDENT}{entry}");
+            } else if line.len() + 1 + entry.len() <= VERSION_TABLE_WIDTH {
+                line.push(' ');
+                line.push_str(&entry);
+            } else {
+                lines.push(std::mem::replace(&mut line, format!("{CONTINUED}{entry}")));
+            }
+        }
+        if !line.is_empty() {
+            lines.push(line);
+        }
+    }
+    if lines.is_empty() {
+        text.push_str(&format!("    {name} {{}}\n"));
+    } else {
+        text.push_str(&format!("    {name} {{\n{}\n    }}\n", lines.join("\n")));
+    }
+}
+
 /// Adds to `text` the section `name` of a table: `entries`, packed into lines.
 fn section(text: &mut String, name: &str, entries: impl Iterator<Item = String>) {
     const INDENT: &str = "        ";
@@ -1522,4 +1771,124 @@ fn render(tokens: TokenStream) -> String {
         Err(_) => tokens.to_string(),
     };
     format!("//{GENERATED}\n{items}")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::declarations::declaration_facts::{InputRow, TypeRow};
+
+    fn input(kind: InputKind, name: &str) -> InputRow {
+        InputRow {
+            kind,
+            name: name.to_owned(),
+            version: None,
+        }
+    }
+
+    /// The first doc line of every table.
+    const FIRST_DOC_LINE: &str = "//! The inputs of the generator, and the input that declared \
+                                  each generated type, field and enum value.";
+
+    /// The lines of the table of `facts` after its generated-file line.
+    fn table_lines(facts: &DeclarationFacts) -> Vec<String> {
+        let text = declaration_table(facts);
+        let mut lines = text.lines();
+        assert_eq!(lines.next(), Some(format!("//{GENERATED}").as_str()));
+        lines.map(str::to_owned).collect()
+    }
+
+    #[test]
+    fn a_table_of_no_type_states_no_default() {
+        let facts = DeclarationFacts {
+            inputs: vec![input(InputKind::Generator, "sf-typegen")],
+            types: Vec::new(),
+        };
+        assert_eq!(facts.default_declarer(), None);
+        assert_eq!(
+            table_lines(&facts),
+            [
+                FIRST_DOC_LINE,
+                "//! Every type has a row, and a row states a field or a value only where",
+                "//! its input is not the type's or an input revised it.",
+                "crate::descriptor::declaration_statics! {",
+                "    inputs {",
+                "        generator \"sf-typegen\",",
+                "    }",
+                "    types {}",
+                "}"
+            ]
+        );
+    }
+
+    #[test]
+    fn a_table_with_a_default_says_that_a_type_of_the_default_has_no_row() {
+        let facts = DeclarationFacts {
+            inputs: vec![input(InputKind::Package, "@zz/widgets")],
+            types: vec![TypeRow {
+                module: "uncategorized".to_owned(),
+                rust_name: "ZzWidget".to_owned(),
+                salesforce_name: Some("ZzWidget".to_owned()),
+                declared_by: Declarer {
+                    input: 0,
+                    basis: None,
+                },
+                fields: BTreeMap::new(),
+                values: BTreeMap::new(),
+            }],
+        };
+        assert_eq!(
+            table_lines(&facts),
+            [
+                FIRST_DOC_LINE,
+                "//! A type that the default input declared has no row, and a row states a field or a value only where",
+                "//! its input is not the type's or an input revised it.",
+                "crate::descriptor::declaration_statics! {",
+                "    inputs {",
+                "        package \"@zz/widgets\",",
+                "    }",
+                "    default 0",
+                "    types {}",
+                "}"
+            ]
+        );
+    }
+
+    #[test]
+    fn a_table_whose_every_type_rests_on_an_omission_states_no_default_and_every_row() {
+        let facts = DeclarationFacts {
+            inputs: vec![
+                input(InputKind::DeclarationDirectory, "tools/declarations"),
+                input(InputKind::Omissions, "tools/omissions.toml"),
+            ],
+            types: vec![TypeRow {
+                module: "uncategorized".to_owned(),
+                rust_name: "ZzOmitted".to_owned(),
+                salesforce_name: Some("ZzOmitted".to_owned()),
+                declared_by: Declarer {
+                    input: 1,
+                    basis: Some(OmissionBasis::Retrieve),
+                },
+                fields: BTreeMap::new(),
+                values: BTreeMap::new(),
+            }],
+        };
+        assert_eq!(facts.default_declarer(), None);
+        assert_eq!(
+            table_lines(&facts),
+            [
+                FIRST_DOC_LINE,
+                "//! Every type has a row, and a row states a field or a value only where",
+                "//! its input is not the type's or an input revised it.",
+                "crate::descriptor::declaration_statics! {",
+                "    inputs {",
+                "        declaration_directory \"tools/declarations\", omissions \"tools/omissions.toml\",",
+                "    }",
+                "    types {",
+                "        \"uncategorized\" \"ZzOmitted\" (1 retrieve),",
+                "    }",
+                "}"
+            ]
+        );
+    }
 }

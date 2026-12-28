@@ -1,9 +1,9 @@
 //! The registry of metadata types and its lookups.
 
 use busbar_sf_types::registry::{
-    child_components, parent_of, strict_directory, type_named, type_with_id, type_with_suffix,
-    types, types_in, Adapter, ChildComponent, Decomposition, RegisteredType, Transformer,
-    CHILDREN_MAX, CHILDREN_MAX_DEPTH, CHILDREN_MAX_NAME_LEN, SOURCE_COMMIT,
+    self, child_components, parent_of, strict_directory, type_named, type_with_id,
+    type_with_suffix, types, types_in, Adapter, ChildComponent, Decomposition, RegisteredType,
+    Transformer, CHILDREN_MAX, CHILDREN_MAX_DEPTH, CHILDREN_MAX_NAME_LEN, SOURCE_COMMIT,
 };
 use busbar_sf_types::traits::XmlError;
 use std::fs;
@@ -198,7 +198,7 @@ fn types_are_sorted_with_unique_names() {
             .all(|pair| pair[0].name() < pair[1].name()),
         "types() is sorted by name with no duplicate"
     );
-    assert_eq!(types().len(), 543);
+    assert_eq!(types().len(), 568);
     assert_eq!(SOURCE_COMMIT.len(), 40);
 }
 
@@ -567,4 +567,24 @@ fn the_child_limit_is_inclusive() {
     assert_eq!(children.len(), CHILDREN_MAX);
     let error = child_components(parent, &document(CHILDREN_MAX + 1)).expect_err("past the limit");
     assert!(message(error).contains(&CHILDREN_MAX.to_string()));
+}
+
+#[test]
+fn the_fields_of_an_enrichment_a_transport_and_a_manifest_exclusion_are_stated() {
+    let enrichment_type =
+        registry::type_named("CustomObject.PilotAIGeneratedDescriptionEnrichment")
+            .expect("the registry lists the enrichment");
+    let enrichment = enrichment_type.enrichment().expect("it is an enrichment");
+    assert_eq!(enrichment.target_type(), "CustomObject");
+    assert_eq!(enrichment.target_directory(), "objects");
+    assert_eq!(enrichment.directory(), "aiGeneratedDescriptions");
+    assert_eq!(enrichment_type.adapter(), Adapter::Enrichment);
+
+    let app = registry::type_named("ComputeApp").expect("the registry lists ComputeApp");
+    assert_eq!(app.transport(), Some(registry::Transport::ComputeApp));
+    assert_eq!(app.enrichment(), None);
+
+    let member = registry::type_named("DataspaceMember").expect("the registry lists it");
+    assert!(member.exclude_from_manifest());
+    assert!(!app.exclude_from_manifest());
 }

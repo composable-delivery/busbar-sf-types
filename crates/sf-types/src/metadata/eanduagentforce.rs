@@ -2,6 +2,7 @@
 //! Components that need the EANDUAGENTFORCE scratch org feature.
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct OmniSpvsrConfigAIAgent {
     #[serde(rename = "botDefinition", default)]
     pub bot_definition: String,
@@ -312,6 +313,7 @@ impl crate::descriptor::Described for OmniSupervisorActionTab {
 /// Salesforce documents it in the [Metadata API Developer Guide](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-omnisupervisorconfig.html).
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct OmniSupervisorConfig {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -702,6 +704,7 @@ impl crate::component::MetadataType for OmniSupervisorConfig {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct OmniSupervisorConfigAction {
     #[serde(rename = "actionName")]
     pub action_name: OmniSupervisorActionName,
@@ -858,6 +861,7 @@ impl crate::descriptor::Described for OmniSupervisorConfigAction {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct OmniSupervisorConfigGroup {
     #[serde(rename = "group", default)]
     pub group: String,
@@ -928,6 +932,7 @@ impl crate::descriptor::Described for OmniSupervisorConfigGroup {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct OmniSupervisorConfigProfile {
     #[serde(rename = "profile", default)]
     pub profile: String,
@@ -998,6 +1003,7 @@ impl crate::descriptor::Described for OmniSupervisorConfigProfile {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct OmniSupervisorConfigQueue {
     #[serde(rename = "queue", default)]
     pub queue: String,
@@ -1068,6 +1074,7 @@ impl crate::descriptor::Described for OmniSupervisorConfigQueue {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct OmniSupervisorConfigSkill {
     #[serde(rename = "skill", default)]
     pub skill: String,
@@ -1138,6 +1145,7 @@ impl crate::descriptor::Described for OmniSupervisorConfigSkill {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct OmniSupervisorConfigTab {
     #[serde(rename = "displayOrder", default)]
     pub display_order: i32,
@@ -1257,6 +1265,7 @@ impl crate::descriptor::Described for OmniSupervisorConfigTab {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct OmniSupervisorConfigUser {
     #[serde(rename = "user", default)]
     pub user: String,
@@ -1422,6 +1431,7 @@ impl crate::descriptor::Described for OmniSupervisorTabType {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct TmshtLaborCostOptimAiSettings {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,

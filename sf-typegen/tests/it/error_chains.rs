@@ -160,6 +160,77 @@ fn the_generator_binary_prints_the_whole_chain_of_a_bad_omissions_file_once() {
 }
 
 #[test]
+fn the_generator_binary_refuses_a_stated_input_that_does_not_exist() {
+    let declarations =
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/additions/metadata.d.ts");
+    for option in [
+        "--declarations",
+        "--overlays",
+        "--documentation-pages",
+        "--registry",
+        "--additions",
+        "--omissions",
+        "--text-kinds",
+        "--api-versions",
+    ] {
+        let text = stderr_of(
+            env!("CARGO_BIN_EXE_generate_from_typescript"),
+            &[
+                "--input-file",
+                &declarations.display().to_string(),
+                option,
+                "absent-input",
+            ],
+        );
+        assert!(
+            text.contains(&format!("{option}: absent-input does not exist")),
+            "{option}: {text}"
+        );
+    }
+}
+
+#[test]
+fn the_generator_binary_refuses_to_name_an_input_outside_the_repository_root() {
+    let directory = tempfile::tempdir().expect("a temporary directory");
+    let omissions = directory.path().join("omissions.toml");
+    std::fs::write(
+        &omissions,
+        "[[type]]\nname = \"ZzOmitted\"\nevidence = \"retrieve\"\n",
+    )
+    .expect("the file is written");
+    let declarations =
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/additions/metadata.d.ts");
+    let workspace = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+    let text = stderr_of(
+        env!("CARGO_BIN_EXE_generate_from_typescript"),
+        &[
+            "--input-file",
+            &declarations.display().to_string(),
+            "--repository-root",
+            &workspace.display().to_string(),
+            "--omissions",
+            &omissions.display().to_string(),
+        ],
+    );
+    assert!(text.contains("--omissions: "), "{text}");
+    assert!(text.contains("is not under the root"), "{text}");
+    // The directory of the file holds it, and is the root of no repository.
+    let text = stderr_of(
+        env!("CARGO_BIN_EXE_generate_from_typescript"),
+        &[
+            "--input-file",
+            &declarations.display().to_string(),
+            "--repository-root",
+            &directory.path().display().to_string(),
+            "--omissions",
+            &omissions.display().to_string(),
+        ],
+    );
+    assert!(text.contains("--repository-root: "), "{text}");
+    assert!(text.contains("has no `.git`"), "{text}");
+}
+
+#[test]
 fn the_baseline_types_binary_prints_the_whole_chain_once() {
     let text = stderr_of(
         env!("CARGO_BIN_EXE_baseline_types"),

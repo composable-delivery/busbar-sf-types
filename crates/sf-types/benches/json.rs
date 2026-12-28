@@ -28,6 +28,7 @@ use serde::de::DeserializeOwned;
 use serde::Serialize;
 
 mod parsing_documents;
+mod sampling;
 
 use parsing_documents::{load_latest, CorpusDocument};
 
@@ -64,35 +65,26 @@ where
     );
 
     let mut group = criterion.benchmark_group(name);
-    group.sample_size(10);
     group.throughput(Throughput::Bytes(xml_bytes as u64));
-    group.bench_function("from_xml", |bencher| {
-        bencher.iter(|| {
-            for text in &xml {
-                black_box(T::from_metadata_xml(black_box(text))).ok();
-            }
-        });
+    sampling::bench(&mut group, "from_xml", || {
+        for text in &xml {
+            black_box(T::from_metadata_xml(black_box(text))).ok();
+        }
     });
-    group.bench_function("to_xml", |bencher| {
-        bencher.iter(|| {
-            for value in &values {
-                black_box(black_box(value).to_metadata_xml()).ok();
-            }
-        });
+    sampling::bench(&mut group, "to_xml", || {
+        for value in &values {
+            black_box(black_box(value).to_metadata_xml()).ok();
+        }
     });
-    group.bench_function("from_json", |bencher| {
-        bencher.iter(|| {
-            for text in &json {
-                black_box(serde_json::from_str::<T>(black_box(text))).ok();
-            }
-        });
+    sampling::bench(&mut group, "from_json", || {
+        for text in &json {
+            black_box(serde_json::from_str::<T>(black_box(text))).ok();
+        }
     });
-    group.bench_function("to_json", |bencher| {
-        bencher.iter(|| {
-            for value in &values {
-                black_box(serde_json::to_string(black_box(value))).ok();
-            }
-        });
+    sampling::bench(&mut group, "to_json", || {
+        for value in &values {
+            black_box(serde_json::to_string(black_box(value))).ok();
+        }
     });
     group.finish();
 }

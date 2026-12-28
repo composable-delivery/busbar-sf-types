@@ -2,6 +2,10 @@
 //!
 //! This example shows how to use the XmlSerializable trait to convert
 //! Salesforce metadata types to/from XML format with proper namespace.
+//!
+//! ```text
+//! cargo run -p busbar-sf-types --example xml_demo --features accountplans
+//! ```
 
 use busbar_sf_types::traits::XmlSerializable;
 use busbar_sf_types::AccountPlanSettings;
@@ -33,12 +37,7 @@ fn main() {
     println!("3. Deserialized back to struct:");
     println!("   {:?}\n", deserialized);
 
-    // Verify roundtrip
-    println!("4. Roundtrip verification:");
-    println!(
-        "   enable_account_plan: {:?} -> {:?} ✓",
-        settings.enable_account_plan, deserialized.enable_account_plan
-    );
-
-    println!("\n=== Success! ===");
+    // The value read back is the value written.
+    assert_eq!(deserialized, settings);
+    println!("4. The roundtrip kept every field.");
 }

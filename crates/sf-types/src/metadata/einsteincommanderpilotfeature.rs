@@ -2,6 +2,7 @@
 //! Components that need the EINSTEINCOMMANDERPILOTFEATURE scratch org feature.
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct CommandAction {
     #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
     pub full_name: Option<String>,
@@ -263,6 +264,7 @@ impl crate::component::MetadataType for CommandAction {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct CommandActionIntent {
     #[serde(rename = "phrase", default)]
     pub phrase: String,
@@ -363,6 +365,7 @@ impl crate::descriptor::Described for CommandActionIntent {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct CommandActionParam {
     #[serde(
         rename = "defaultValue",
@@ -541,6 +544,7 @@ impl crate::descriptor::Described for CommandActionParam {
 }
 #[derive(Debug, Clone, PartialEq, serde::Serialize, Default)]
 #[cfg_attr(feature = "schemars", derive(schemars::JsonSchema))]
+#[cfg_attr(feature = "schemars", schemars(deny_unknown_fields))]
 pub struct CommandActionResponse {
     #[serde(rename = "template", default)]
     pub template: String,

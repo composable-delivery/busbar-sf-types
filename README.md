@@ -25,7 +25,9 @@ Most of `crates/sf-types/src` is generated. A generated file begins with the lin
 | The describe of each listed standard object | the object modules of `sobjects` |
 | What an org answers to `describeMetadata` and `describeValueType` at each API version | the version table of the `api-versions` feature |
 | The sample scratch org definitions of the Metadata Coverage Report and the types an org with no added feature supports (`sf-typegen/schema/type-requirements.json`, `sf-typegen/schema/baseline-types.json`) | the requirement table of the `scratch-org-requirements` feature |
-| Salesforce's index of documentation pages | the link from a type to its page |
+| The Metadata API WSDL of scratch orgs, kept as names and types in `sf-typegen/schema/wsdl-additions.json` | types and elements the declarations do not have |
+| Salesforce's index of documentation pages | the link from a type to its page, in the type's documentation and in the table of the `documentation-links` feature |
+| The names and locked versions of the npm packages, the declarations of `sf-typegen/declarations`, `sf-typegen/schema/wsdl-additions.json`, `sf-typegen/schema/omissions.toml` and `sf-typegen/schema/text-kinds.toml` | the table of the `declaration-sources` feature |
 
 The declarations are incomplete and in places wrong. `sf-typegen/schema/omissions.toml` states each correction. A test proves each by finding a document of the retrieved fixtures that holds it; an entry no such document holds cites a URL instead. The file names no component of an org.
 
@@ -33,7 +35,7 @@ The generator reads which lists are sets from the child types of `sf-typegen/reg
 
 The string fields whose text is the name of an object, the path of a field or a formula are stated in `sf-typegen/schema/text-kinds.toml`, each with the type whose page of the Metadata API Developer Guide states it.
 
-The modules `traits`, `component`, `document`, `dyn_component`, `descriptor`, `registry`, `canonical`, `sobjects`, `values`, `text`, `record_id` and the value types are written by hand, as is the crate documentation in `crates/sf-types/src/lib.md`.
+The modules `traits`, `component`, `document`, `dyn_component`, `descriptor`, `registry`, `canonical`, `values`, `text`, `record_id`, the value types and the framework of `sobjects` (records, relationships, picklists) are written by hand, as is the crate documentation in `crates/sf-types/src/lib.md`. The object modules of `sobjects` are generated. `sf-typegen/overlays.toml` adds descriptions to the generated types.
 
 ## Regenerate
 
@@ -51,7 +53,7 @@ A generation from unchanged inputs changes no file, and CI fails when it would. 
 ```bash
 git submodule update --init
 cargo test --workspace
-cargo test -p busbar-sf-types --features full,dyn-component,registry,scratch-org-settings,canonical
+cargo test -p busbar-sf-types --features all-types,api-versions,scratch-org-requirements,dyn-component,registry,canonical,builders,declaration-sources,documentation-links
 ```
 
 The second test command parses every document of the fixtures. It compiles every category of types, which takes several minutes and several gigabytes of memory.
@@ -59,17 +61,30 @@ The second test command parses every document of the fixtures. It compiles every
 ## Benchmark
 
 ```bash
-cargo bench -p busbar-sf-types --bench corpus --features full,dyn-component          # overall throughput (latest API version)
-cargo bench -p busbar-sf-types --bench corpus_memory --features full,dyn-component   # heap memory + per-feature breakdown
-cargo bench -p busbar-sf-types --bench by_feature --features full,dyn-component      # per-feature throughput
+cargo bench -p busbar-sf-types --bench corpus --features all-types,dyn-component          # overall throughput (latest API version)
+cargo bench -p busbar-sf-types --bench corpus_memory --features all-types,dyn-component   # heap memory + per-feature breakdown
+cargo bench -p busbar-sf-types --bench by_feature --features all-types,dyn-component      # per-feature throughput
+cargo bench -p busbar-sf-types --bench json --features all-types,dyn-component            # JSON read and write
+cargo bench -p busbar-sf-types --bench canonical --features all-types,dyn-component,canonical  # canonical digests
 
 # Fast single-feature benchmark:
 cargo bench -p busbar-sf-types --bench corpus_memory --no-default-features --features permissions,dyn-component
 cargo bench -p busbar-sf-types --bench by_feature --no-default-features --features permissions,dyn-component
 ```
 
-All corpus benchmarks run over the latest default API version (`API_VERSION`) of the fixtures. The `Benchmarks` workflow runs them on a push to `main` and on request (with an optional `features` input to benchmark a subset), and puts the results in the summary of the run.
+These are the five benches. They read the fixtures of the latest API version (`API_VERSION`). `benchmarks/run-release.sh` runs all of them and the compile cost, and renders the [benchmarks page](docs/reference/benchmarks.md) from the results file it writes.
+
+The `Benchmarks` workflow checks the heap memory of a pull request against a committed baseline. Weekly and on request it runs every bench; its `features` input measures a subset instead. See [benchmarks/README.md](benchmarks/README.md).
 
 ## Contributing and licence
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). The project is licensed under BSD-3-Clause; see [LICENSE](LICENSE). [ATTRIBUTION.md](ATTRIBUTION.md) names the sources the types are generated from, with the licence and copyright holder of each.
+See [CONTRIBUTING.md](CONTRIBUTING.md). [ATTRIBUTION.md](ATTRIBUTION.md) names the sources the types are generated from, with the licence and copyright holder of each.
+
+Licensed under either of
+
+- Apache License, Version 2.0 ([LICENSE-APACHE](LICENSE-APACHE) or <http://www.apache.org/licenses/LICENSE-2.0>)
+- MIT license ([LICENSE-MIT](LICENSE-MIT) or <http://opensource.org/licenses/MIT>)
+
+at your option. The Apache-2.0 licence and copyright notice of the Salesforce packages the types are generated from is in [licenses/Salesforce-LICENSE.txt](licenses/Salesforce-LICENSE.txt).
+
+Unless you explicitly state otherwise, any contribution intentionally submitted for inclusion in the work by you, as defined in the Apache-2.0 license, shall be dual licensed as above, without any additional terms or conditions.
